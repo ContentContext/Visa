@@ -1,0 +1,1572 @@
+{
+ "meta": {
+  "title": "The impact of electronic payments on economic growth",
+  "study": "Moody's Analytics, 'The Impact of Electronic Payments on Economic Growth' (2021), sponsored by Visa",
+  "period": "2015–2019",
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019
+  ],
+  "source_url": "https://usa.visa.com/visa-everywhere/global-impact/moodys-graphic.html",
+  "retrieved": "2026-12-17",
+  "source_page_modified": "2023-08-03",
+  "units": {
+   "gdp_bn": "US$ billions, cumulative 2016–2019",
+   "gdp_pct": "average annual contribution, % of GDP",
+   "gdp_by_year": "US$ billions per year",
+   "jobs_k": "thousand jobs, annual average 2016–2019 (unit inferred, see notes)",
+   "jobs_by_year": "thousand jobs per year",
+   "population": "people, 2019",
+   "happiness_score": "World Happiness Report 2021 score (0–10)",
+   "happiness_rank": "World Happiness Report 2021 rank"
+  },
+  "headline_claims": {
+   "gdp_bn": 245,
+   "jobs_per_year_m": 2.1
+  }
+ },
+ "countries": [
+  {
+   "name": "Argentina",
+   "market": "Emerging",
+   "gdp_bn": 1.17,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.11,
+    0.32,
+    0.39,
+    0.35
+   ],
+   "jobs_k": 8.63,
+   "jobs_by_year": [
+    3.06,
+    9.04,
+    11.71,
+    10.73
+   ],
+   "population": 44938712,
+   "happiness_rank": 57,
+   "happiness_score": 6.09
+  },
+  {
+   "name": "Australia",
+   "market": "Developed",
+   "gdp_bn": 4.16,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    1.11,
+    0.93,
+    1.31,
+    0.8
+   ],
+   "jobs_k": 9.8,
+   "jobs_by_year": [
+    10.47,
+    8.79,
+    12.35,
+    7.6
+   ],
+   "population": 25365745,
+   "happiness_rank": 11,
+   "happiness_score": 7.23
+  },
+  {
+   "name": "Austria",
+   "market": "Developed",
+   "gdp_bn": 0.88,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.14,
+    0.29,
+    0.28,
+    0.16
+   ],
+   "jobs_k": 2.34,
+   "jobs_by_year": [
+    1.56,
+    3.11,
+    2.99,
+    1.69
+   ],
+   "population": 8879920,
+   "happiness_rank": 10,
+   "happiness_score": 7.2
+  },
+  {
+   "name": "Azerbaijan",
+   "market": "Emerging",
+   "gdp_bn": 0.02,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.01,
+    0.01
+   ],
+   "jobs_k": 0.61,
+   "jobs_by_year": [
+    0.0,
+    0.0,
+    1.57,
+    0.87
+   ],
+   "population": 10024283,
+   "happiness_rank": 90,
+   "happiness_score": 5.17
+  },
+  {
+   "name": "Belgium",
+   "market": "Developed",
+   "gdp_bn": 0.05,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.05,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 0.13,
+   "jobs_by_year": [
+    0.52,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "population": 11488980,
+   "happiness_rank": 20,
+   "happiness_score": 6.77
+  },
+  {
+   "name": "Brazil",
+   "market": "Emerging",
+   "gdp_bn": 3.35,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.84,
+    0.82,
+    0.85,
+    0.84
+   ],
+   "jobs_k": 42.52,
+   "jobs_by_year": [
+    43.04,
+    41.5,
+    43.03,
+    42.54
+   ],
+   "population": 211049519,
+   "happiness_rank": 35,
+   "happiness_score": 6.45
+  },
+  {
+   "name": "Cambodia",
+   "market": "Emerging",
+   "gdp_bn": 0.01,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 1.04,
+   "jobs_by_year": [
+    0.77,
+    0.74,
+    1.51,
+    1.15
+   ],
+   "population": 16486542,
+   "happiness_rank": 114,
+   "happiness_score": 5.0
+  },
+  {
+   "name": "Canada",
+   "market": "Developed",
+   "gdp_bn": 3.06,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.78,
+    0.98,
+    0.53,
+    0.76
+   ],
+   "jobs_k": 8.62,
+   "jobs_by_year": [
+    8.93,
+    11.05,
+    5.93,
+    8.58
+   ],
+   "population": 37593384,
+   "happiness_rank": 14,
+   "happiness_score": 7.11
+  },
+  {
+   "name": "Chile",
+   "market": "Emerging",
+   "gdp_bn": 0.5,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.05,
+    0.14,
+    0.2,
+    0.12
+   ],
+   "jobs_k": 4.25,
+   "jobs_by_year": [
+    1.65,
+    4.71,
+    6.68,
+    3.97
+   ],
+   "population": 18952035,
+   "happiness_rank": 43,
+   "happiness_score": 5.94
+  },
+  {
+   "name": "China Mainland",
+   "market": "Emerging",
+   "gdp_bn": 27.61,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.35,
+    6.83,
+    8.91,
+    11.52
+   ],
+   "jobs_k": 398.37,
+   "jobs_by_year": [
+    22.94,
+    423.64,
+    517.44,
+    629.46
+   ],
+   "population": 1397715000,
+   "happiness_rank": 84,
+   "happiness_score": 5.14
+  },
+  {
+   "name": "Colombia",
+   "market": "Emerging",
+   "gdp_bn": 0.78,
+   "gdp_pct": 0.06,
+   "gdp_by_year": [
+    0.13,
+    0.17,
+    0.26,
+    0.2
+   ],
+   "jobs_k": 13.87,
+   "jobs_by_year": [
+    9.79,
+    12.74,
+    18.95,
+    14.0
+   ],
+   "population": 50339443,
+   "happiness_rank": 52,
+   "happiness_score": 6.35
+  },
+  {
+   "name": "Czech Republic",
+   "market": "Developed",
+   "gdp_bn": 0.59,
+   "gdp_pct": 0.07,
+   "gdp_by_year": [
+    0.08,
+    0.17,
+    0.16,
+    0.18
+   ],
+   "jobs_k": 3.74,
+   "jobs_by_year": [
+    2.26,
+    4.26,
+    4.06,
+    4.37
+   ],
+   "population": 10671870,
+   "happiness_rank": 18,
+   "happiness_score": null
+  },
+  {
+   "name": "Denmark",
+   "market": "Developed",
+   "gdp_bn": 1.39,
+   "gdp_pct": 0.11,
+   "gdp_by_year": [
+    0.37,
+    0.74,
+    0.14,
+    0.13
+   ],
+   "jobs_k": 2.93,
+   "jobs_by_year": [
+    3.19,
+    6.24,
+    1.19,
+    1.11
+   ],
+   "population": 5814422,
+   "happiness_rank": 2,
+   "happiness_score": 7.69
+  },
+  {
+   "name": "Egypt",
+   "market": "Emerging",
+   "gdp_bn": 0.17,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.05,
+    0.05,
+    0.04,
+    0.04
+   ],
+   "jobs_k": 3.04,
+   "jobs_by_year": [
+    3.42,
+    3.59,
+    2.54,
+    2.6
+   ],
+   "population": 100388076,
+   "happiness_rank": 132,
+   "happiness_score": 4.33
+  },
+  {
+   "name": "Finland",
+   "market": "Developed",
+   "gdp_bn": 0.76,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    0.06,
+    0.12,
+    0.31,
+    0.28
+   ],
+   "jobs_k": 1.89,
+   "jobs_by_year": [
+    0.56,
+    1.17,
+    3.06,
+    2.75
+   ],
+   "population": 5521606,
+   "happiness_rank": 1,
+   "happiness_score": 7.78
+  },
+  {
+   "name": "France",
+   "market": "Developed",
+   "gdp_bn": 5.04,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.96,
+    0.92,
+    1.66,
+    1.5
+   ],
+   "jobs_k": 13.41,
+   "jobs_by_year": [
+    10.4,
+    9.88,
+    17.64,
+    15.73
+   ],
+   "population": 67248926,
+   "happiness_rank": 21,
+   "happiness_score": 6.69
+  },
+  {
+   "name": "Germany",
+   "market": "Developed",
+   "gdp_bn": 6.11,
+   "gdp_pct": 0.04,
+   "gdp_by_year": [
+    0.64,
+    1.6,
+    2.09,
+    1.77
+   ],
+   "jobs_k": 18.28,
+   "jobs_by_year": [
+    7.75,
+    19.04,
+    25.0,
+    21.34
+   ],
+   "population": 83092962,
+   "happiness_rank": 13,
+   "happiness_score": 7.04
+  },
+  {
+   "name": "Ghana",
+   "market": "Emerging",
+   "gdp_bn": 0.0,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.01,
+    0.0
+   ],
+   "jobs_k": 0.56,
+   "jobs_by_year": [
+    0.0,
+    0.39,
+    1.23,
+    0.64
+   ],
+   "population": 30417858,
+   "happiness_rank": 95,
+   "happiness_score": 4.97
+  },
+  {
+   "name": "Greece",
+   "market": "Developed",
+   "gdp_bn": 2.47,
+   "gdp_pct": 0.31,
+   "gdp_by_year": [
+    0.61,
+    0.79,
+    0.61,
+    0.45
+   ],
+   "jobs_k": 11.78,
+   "jobs_by_year": [
+    11.58,
+    15.08,
+    11.78,
+    8.66
+   ],
+   "population": 10721582,
+   "happiness_rank": 68,
+   "happiness_score": 5.95
+  },
+  {
+   "name": "Hong Kong, China",
+   "market": "Developed",
+   "gdp_bn": 1.75,
+   "gdp_pct": 0.13,
+   "gdp_by_year": [
+    0.08,
+    0.48,
+    0.68,
+    0.51
+   ],
+   "jobs_k": 5.05,
+   "jobs_by_year": [
+    0.92,
+    5.63,
+    7.76,
+    5.9
+   ],
+   "population": 7507400,
+   "happiness_rank": 77,
+   "happiness_score": 5.66
+  },
+  {
+   "name": "Hungary",
+   "market": "Emerging",
+   "gdp_bn": 0.47,
+   "gdp_pct": 0.09,
+   "gdp_by_year": [
+    0.14,
+    0.16,
+    0.11,
+    0.06
+   ],
+   "jobs_k": 4.01,
+   "jobs_by_year": [
+    4.96,
+    5.58,
+    3.49,
+    2.0
+   ],
+   "population": 9771141,
+   "happiness_rank": 53,
+   "happiness_score": 6.0
+  },
+  {
+   "name": "India",
+   "market": "Emerging",
+   "gdp_bn": 5.07,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    1.1,
+    1.28,
+    1.16,
+    1.52
+   ],
+   "jobs_k": 230.24,
+   "jobs_by_year": [
+    217.39,
+    239.19,
+    204.54,
+    259.86
+   ],
+   "population": 1366417756,
+   "happiness_rank": 139,
+   "happiness_score": 3.25
+  },
+  {
+   "name": "Indonesia",
+   "market": "Emerging",
+   "gdp_bn": 0.19,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.01,
+    0.02,
+    0.09,
+    0.07
+   ],
+   "jobs_k": 6.05,
+   "jobs_by_year": [
+    0.97,
+    2.55,
+    11.85,
+    8.85
+   ],
+   "population": 270625567,
+   "happiness_rank": 82,
+   "happiness_score": 5.35
+  },
+  {
+   "name": "Ireland",
+   "market": "Developed",
+   "gdp_bn": 0.66,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.2,
+    0.14,
+    0.15,
+    0.17
+   ],
+   "jobs_k": 1.1,
+   "jobs_by_year": [
+    1.44,
+    0.96,
+    0.95,
+    1.05
+   ],
+   "population": 4934340,
+   "happiness_rank": 15,
+   "happiness_score": 7.26
+  },
+  {
+   "name": "Israel",
+   "market": "Developed",
+   "gdp_bn": 0.87,
+   "gdp_pct": 0.07,
+   "gdp_by_year": [
+    0.0,
+    0.38,
+    0.3,
+    0.19
+   ],
+   "jobs_k": 2.55,
+   "jobs_by_year": [
+    0.0,
+    4.46,
+    3.51,
+    2.22
+   ],
+   "population": 9054000,
+   "happiness_rank": 12,
+   "happiness_score": 7.33
+  },
+  {
+   "name": "Italy",
+   "market": "Developed",
+   "gdp_bn": 8.48,
+   "gdp_pct": 0.11,
+   "gdp_by_year": [
+    2.03,
+    2.48,
+    2.23,
+    1.74
+   ],
+   "jobs_k": 25.69,
+   "jobs_by_year": [
+    24.73,
+    29.9,
+    27.03,
+    21.1
+   ],
+   "population": 59729081,
+   "happiness_rank": 28,
+   "happiness_score": 6.45
+  },
+  {
+   "name": "Japan",
+   "market": "Developed",
+   "gdp_bn": 11.93,
+   "gdp_pct": 0.07,
+   "gdp_by_year": [
+    4.57,
+    2.09,
+    2.93,
+    2.36
+   ],
+   "jobs_k": 43.25,
+   "jobs_by_year": [
+    65.94,
+    29.92,
+    42.56,
+    34.57
+   ],
+   "population": 126264931,
+   "happiness_rank": 56,
+   "happiness_score": 5.91
+  },
+  {
+   "name": "Jordan",
+   "market": "Emerging",
+   "gdp_bn": 0.01,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 0.07,
+   "jobs_by_year": [
+    0.17,
+    0.0,
+    0.0,
+    0.11
+   ],
+   "population": 10101697,
+   "happiness_rank": 127,
+   "happiness_score": 4.45
+  },
+  {
+   "name": "Kazakhstan",
+   "market": "Emerging",
+   "gdp_bn": 0.05,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.0,
+    0.01,
+    0.03,
+    0.01
+   ],
+   "jobs_k": 0.58,
+   "jobs_by_year": [
+    0.11,
+    0.23,
+    1.36,
+    0.61
+   ],
+   "population": 18513673,
+   "happiness_rank": 45,
+   "happiness_score": 6.27
+  },
+  {
+   "name": "Kenya",
+   "market": "Emerging",
+   "gdp_bn": 0.04,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.02,
+    0.02
+   ],
+   "jobs_k": 3.3,
+   "jobs_by_year": [
+    0.91,
+    0.0,
+    6.58,
+    5.73
+   ],
+   "population": 52573967,
+   "happiness_rank": 121,
+   "happiness_score": 4.62
+  },
+  {
+   "name": "Kuwait",
+   "market": "Emerging",
+   "gdp_bn": 0.15,
+   "gdp_pct": 0.03,
+   "gdp_by_year": [
+    0.03,
+    0.1,
+    0.02,
+    0.0
+   ],
+   "jobs_k": 0.76,
+   "jobs_by_year": [
+    0.62,
+    2.01,
+    0.47,
+    0.0
+   ],
+   "population": 4207077,
+   "happiness_rank": 47,
+   "happiness_score": 6.11
+  },
+  {
+   "name": "Lebanon",
+   "market": "Emerging",
+   "gdp_bn": 0.08,
+   "gdp_pct": 0.04,
+   "gdp_by_year": [
+    0.01,
+    0.02,
+    0.02,
+    0.03
+   ],
+   "jobs_k": 0.93,
+   "jobs_by_year": [
+    0.49,
+    1.01,
+    0.88,
+    1.33
+   ],
+   "population": 6855709,
+   "happiness_rank": 123,
+   "happiness_score": 4.02
+  },
+  {
+   "name": "Malaysia",
+   "market": "Emerging",
+   "gdp_bn": 0.41,
+   "gdp_pct": 0.03,
+   "gdp_by_year": [
+    0.02,
+    0.02,
+    0.14,
+    0.23
+   ],
+   "jobs_k": 4.3,
+   "jobs_by_year": [
+    0.76,
+    0.69,
+    6.16,
+    9.57
+   ],
+   "population": 31949789,
+   "happiness_rank": 81,
+   "happiness_score": 5.43
+  },
+  {
+   "name": "Mexico",
+   "market": "Emerging",
+   "gdp_bn": 1.24,
+   "gdp_pct": 0.03,
+   "gdp_by_year": [
+    0.31,
+    0.29,
+    0.36,
+    0.29
+   ],
+   "jobs_k": 13.38,
+   "jobs_by_year": [
+    13.18,
+    12.37,
+    15.31,
+    12.66
+   ],
+   "population": 127575529,
+   "happiness_rank": 36,
+   "happiness_score": 6.43
+  },
+  {
+   "name": "Morocco",
+   "market": "Emerging",
+   "gdp_bn": 0.05,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.02,
+    0.01,
+    0.01,
+    0.01
+   ],
+   "jobs_k": 1.24,
+   "jobs_by_year": [
+    1.62,
+    0.9,
+    1.19,
+    1.26
+   ],
+   "population": 36471766,
+   "happiness_rank": 106,
+   "happiness_score": 5.06
+  },
+  {
+   "name": "Myanmar",
+   "market": "Emerging",
+   "gdp_bn": 0.0,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 0.1,
+   "jobs_by_year": [
+    0.13,
+    0.06,
+    0.09,
+    0.13
+   ],
+   "population": 54045422,
+   "happiness_rank": 126,
+   "happiness_score": 4.43
+  },
+  {
+   "name": "Netherlands",
+   "market": "Developed",
+   "gdp_bn": 1.43,
+   "gdp_pct": 0.04,
+   "gdp_by_year": [
+    0.7,
+    0.23,
+    0.22,
+    0.28
+   ],
+   "jobs_k": 3.82,
+   "jobs_by_year": [
+    7.56,
+    2.41,
+    2.34,
+    2.96
+   ],
+   "population": 17344874,
+   "happiness_rank": 5,
+   "happiness_score": 7.43
+  },
+  {
+   "name": "New Zealand",
+   "market": "Developed",
+   "gdp_bn": 0.75,
+   "gdp_pct": 0.1,
+   "gdp_by_year": [
+    0.27,
+    0.15,
+    0.2,
+    0.13
+   ],
+   "jobs_k": 2.52,
+   "jobs_by_year": [
+    3.67,
+    2.08,
+    2.62,
+    1.7
+   ],
+   "population": 4979300,
+   "happiness_rank": 9,
+   "happiness_score": 7.21
+  },
+  {
+   "name": "Nigeria",
+   "market": "Emerging",
+   "gdp_bn": 0.48,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.07,
+    0.21,
+    0.16,
+    0.05
+   ],
+   "jobs_k": 13.11,
+   "jobs_by_year": [
+    7.08,
+    22.17,
+    17.64,
+    5.53
+   ],
+   "population": 200963603,
+   "happiness_rank": 116,
+   "happiness_score": 4.36
+  },
+  {
+   "name": "Norway",
+   "market": "Developed",
+   "gdp_bn": 0.24,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.12,
+    0.0,
+    0.12,
+    0.0
+   ],
+   "jobs_k": 0.41,
+   "jobs_by_year": [
+    0.82,
+    0.0,
+    0.81,
+    0.0
+   ],
+   "population": 5347896,
+   "happiness_rank": 6,
+   "happiness_score": 7.44
+  },
+  {
+   "name": "Oman",
+   "market": "Emerging",
+   "gdp_bn": 0.07,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.03,
+    0.04,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 0.56,
+   "jobs_by_year": [
+    0.86,
+    1.26,
+    0.13,
+    0.0
+   ],
+   "population": 4974992,
+   "happiness_rank": null,
+   "happiness_score": null
+  },
+  {
+   "name": "Peru",
+   "market": "Emerging",
+   "gdp_bn": 0.25,
+   "gdp_pct": 0.03,
+   "gdp_by_year": [
+    0.03,
+    0.07,
+    0.07,
+    0.07
+   ],
+   "jobs_k": 4.93,
+   "jobs_by_year": [
+    2.77,
+    5.42,
+    5.79,
+    5.76
+   ],
+   "population": 32510462,
+   "happiness_rank": 63,
+   "happiness_score": 6.0
+  },
+  {
+   "name": "Philippines",
+   "market": "Emerging",
+   "gdp_bn": 0.68,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.1,
+    0.15,
+    0.26,
+    0.16
+   ],
+   "jobs_k": 19.2,
+   "jobs_by_year": [
+    12.89,
+    17.25,
+    29.2,
+    17.47
+   ],
+   "population": 108116622,
+   "happiness_rank": 61,
+   "happiness_score": 6.27
+  },
+  {
+   "name": "Poland",
+   "market": "Emerging",
+   "gdp_bn": 2.15,
+   "gdp_pct": 0.1,
+   "gdp_by_year": [
+    0.41,
+    0.5,
+    0.64,
+    0.6
+   ],
+   "jobs_k": 16.58,
+   "jobs_by_year": [
+    13.6,
+    16.07,
+    19.39,
+    17.24
+   ],
+   "population": 37965475,
+   "happiness_rank": 44,
+   "happiness_score": 6.24
+  },
+  {
+   "name": "Portugal",
+   "market": "Developed",
+   "gdp_bn": 0.66,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    0.27,
+    0.33,
+    0.02,
+    0.03
+   ],
+   "jobs_k": 3.57,
+   "jobs_by_year": [
+    5.93,
+    7.2,
+    0.45,
+    0.71
+   ],
+   "population": 10286263,
+   "happiness_rank": 58,
+   "happiness_score": 6.1
+  },
+  {
+   "name": "Puerto Rico",
+   "market": "Developed",
+   "gdp_bn": 0.95,
+   "gdp_pct": 0.24,
+   "gdp_by_year": [
+    0.32,
+    0.1,
+    0.25,
+    0.29
+   ],
+   "jobs_k": 2.38,
+   "jobs_by_year": [
+    3.14,
+    0.97,
+    2.45,
+    2.97
+   ],
+   "population": 3193694,
+   "happiness_rank": null,
+   "happiness_score": null
+  },
+  {
+   "name": "Qatar",
+   "market": "Emerging",
+   "gdp_bn": 0.13,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.04,
+    0.05,
+    0.03,
+    0.02
+   ],
+   "jobs_k": 0.41,
+   "jobs_by_year": [
+    0.49,
+    0.61,
+    0.32,
+    0.2
+   ],
+   "population": 2832071,
+   "happiness_rank": null,
+   "happiness_score": null
+  },
+  {
+   "name": "Russia",
+   "market": "Emerging",
+   "gdp_bn": 9.08,
+   "gdp_pct": 0.16,
+   "gdp_by_year": [
+    1.72,
+    2.17,
+    3.62,
+    1.57
+   ],
+   "jobs_k": 115.67,
+   "jobs_by_year": [
+    90.74,
+    111.95,
+    182.74,
+    77.26
+   ],
+   "population": 144406261,
+   "happiness_rank": 76,
+   "happiness_score": 5.44
+  },
+  {
+   "name": "Rwanda",
+   "market": "Emerging",
+   "gdp_bn": 0.02,
+   "gdp_pct": 0.05,
+   "gdp_by_year": [
+    0.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 2.94,
+   "jobs_by_year": [
+    8.55,
+    1.3,
+    1.91,
+    0.0
+   ],
+   "population": 12626938,
+   "happiness_rank": 147,
+   "happiness_score": 3.27
+  },
+  {
+   "name": "Saudi Arabia",
+   "market": "Emerging",
+   "gdp_bn": 1.58,
+   "gdp_pct": 0.06,
+   "gdp_by_year": [
+    0.2,
+    0.11,
+    0.54,
+    0.74
+   ],
+   "jobs_k": 7.77,
+   "jobs_by_year": [
+    3.88,
+    2.18,
+    10.39,
+    14.64
+   ],
+   "population": 34268529,
+   "happiness_rank": 26,
+   "happiness_score": 6.56
+  },
+  {
+   "name": "Serbia",
+   "market": "Emerging",
+   "gdp_bn": 0.06,
+   "gdp_pct": 0.03,
+   "gdp_by_year": [
+    0.0,
+    0.01,
+    0.02,
+    0.02
+   ],
+   "jobs_k": 0.88,
+   "jobs_by_year": [
+    0.0,
+    0.89,
+    1.07,
+    1.54
+   ],
+   "population": 6945235,
+   "happiness_rank": 48,
+   "happiness_score": 6.24
+  },
+  {
+   "name": "Singapore",
+   "market": "Developed",
+   "gdp_bn": 1.08,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    0.32,
+    0.11,
+    0.4,
+    0.25
+   ],
+   "jobs_k": 2.9,
+   "jobs_by_year": [
+    3.65,
+    1.15,
+    4.21,
+    2.58
+   ],
+   "population": 5703569,
+   "happiness_rank": 32,
+   "happiness_score": 6.38
+  },
+  {
+   "name": "Slovakia",
+   "market": "Developed",
+   "gdp_bn": 0.41,
+   "gdp_pct": 0.11,
+   "gdp_by_year": [
+    0.14,
+    0.14,
+    0.04,
+    0.08
+   ],
+   "jobs_k": 2.74,
+   "jobs_by_year": [
+    3.9,
+    3.9,
+    0.97,
+    2.19
+   ],
+   "population": 5454147,
+   "happiness_rank": 34,
+   "happiness_score": 6.24
+  },
+  {
+   "name": "South Africa",
+   "market": "Emerging",
+   "gdp_bn": 0.82,
+   "gdp_pct": 0.06,
+   "gdp_by_year": [
+    0.05,
+    0.13,
+    0.46,
+    0.18
+   ],
+   "jobs_k": 10.3,
+   "jobs_by_year": [
+    2.52,
+    6.45,
+    23.14,
+    9.07
+   ],
+   "population": 58558267,
+   "happiness_rank": 103,
+   "happiness_score": 5.04
+  },
+  {
+   "name": "South Korea",
+   "market": "Developed",
+   "gdp_bn": 9.63,
+   "gdp_pct": 0.15,
+   "gdp_by_year": [
+    4.13,
+    3.66,
+    0.97,
+    0.87
+   ],
+   "jobs_k": 41.4,
+   "jobs_by_year": [
+    72.16,
+    62.8,
+    16.17,
+    14.46
+   ],
+   "population": 25666158,
+   "happiness_rank": 62,
+   "happiness_score": 5.9
+  },
+  {
+   "name": "Spain",
+   "market": "Developed",
+   "gdp_bn": 6.49,
+   "gdp_pct": 0.13,
+   "gdp_by_year": [
+    0.21,
+    1.88,
+    2.44,
+    1.95
+   ],
+   "jobs_k": 24.13,
+   "jobs_by_year": [
+    3.2,
+    27.92,
+    36.34,
+    29.08
+   ],
+   "population": 47133521,
+   "happiness_rank": 27,
+   "happiness_score": 6.46
+  },
+  {
+   "name": "Sri Lanka",
+   "market": "Emerging",
+   "gdp_bn": 0.06,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.0,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "jobs_k": 1.44,
+   "jobs_by_year": [
+    0.29,
+    2.04,
+    1.64,
+    1.79
+   ],
+   "population": 21803000,
+   "happiness_rank": 129,
+   "happiness_score": 4.21
+  },
+  {
+   "name": "Sweden",
+   "market": "Developed",
+   "gdp_bn": 1.78,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    0.5,
+    0.31,
+    0.64,
+    0.32
+   ],
+   "jobs_k": 4.2,
+   "jobs_by_year": [
+    4.8,
+    2.93,
+    6.09,
+    2.99
+   ],
+   "population": 10278887,
+   "happiness_rank": 7,
+   "happiness_score": 7.4
+  },
+  {
+   "name": "Switzerland",
+   "market": "Developed",
+   "gdp_bn": 0.14,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.03,
+    0.0,
+    0.08,
+    0.02
+   ],
+   "jobs_k": 0.21,
+   "jobs_by_year": [
+    0.21,
+    0.0,
+    0.51,
+    0.12
+   ],
+   "population": 8575280,
+   "happiness_rank": 3,
+   "happiness_score": 7.69
+  },
+  {
+   "name": "Taiwan",
+   "market": "Developed",
+   "gdp_bn": 1.82,
+   "gdp_pct": 0.08,
+   "gdp_by_year": [
+    0.5,
+    0.53,
+    0.48,
+    0.31
+   ],
+   "jobs_k": 9.04,
+   "jobs_by_year": [
+    10.35,
+    10.51,
+    9.44,
+    5.86
+   ],
+   "population": 23577460,
+   "happiness_rank": 24,
+   "happiness_score": 6.54
+  },
+  {
+   "name": "Thailand",
+   "market": "Emerging",
+   "gdp_bn": 0.43,
+   "gdp_pct": 0.02,
+   "gdp_by_year": [
+    0.09,
+    0.09,
+    0.17,
+    0.07
+   ],
+   "jobs_k": 9.19,
+   "jobs_by_year": [
+    8.5,
+    8.06,
+    14.35,
+    5.83
+   ],
+   "population": 69625581,
+   "happiness_rank": 54,
+   "happiness_score": 6.02
+  },
+  {
+   "name": "Tunisia",
+   "market": "Emerging",
+   "gdp_bn": 0.01,
+   "gdp_pct": 0.0,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jobs_k": 0.16,
+   "jobs_by_year": [
+    0.07,
+    0.0,
+    0.3,
+    0.25
+   ],
+   "population": 11694721,
+   "happiness_rank": 122,
+   "happiness_score": 4.32
+  },
+  {
+   "name": "Turkey",
+   "market": "Emerging",
+   "gdp_bn": 2.77,
+   "gdp_pct": 0.07,
+   "gdp_by_year": [
+    0.36,
+    0.6,
+    1.31,
+    0.5
+   ],
+   "jobs_k": 20.04,
+   "jobs_by_year": [
+    11.03,
+    17.31,
+    37.76,
+    14.05
+   ],
+   "population": 83429607,
+   "happiness_rank": 104,
+   "happiness_score": 4.87
+  },
+  {
+   "name": "Uganda",
+   "market": "Emerging",
+   "gdp_bn": 0.02,
+   "gdp_pct": 0.01,
+   "gdp_by_year": [
+    0.0,
+    0.0,
+    0.01,
+    0.01
+   ],
+   "jobs_k": 1.92,
+   "jobs_by_year": [
+    0.7,
+    0.0,
+    3.76,
+    3.21
+   ],
+   "population": 44269587,
+   "happiness_rank": 119,
+   "happiness_score": 4.95
+  },
+  {
+   "name": "Ukraine",
+   "market": "Emerging",
+   "gdp_bn": 0.24,
+   "gdp_pct": 0.06,
+   "gdp_by_year": [
+    0.06,
+    0.06,
+    0.06,
+    0.06
+   ],
+   "jobs_k": 10.0,
+   "jobs_by_year": [
+    11.32,
+    9.93,
+    9.6,
+    9.16
+   ],
+   "population": 44386203,
+   "happiness_rank": 110,
+   "happiness_score": 4.7
+  },
+  {
+   "name": "United Arab Emirates",
+   "market": "Emerging",
+   "gdp_bn": 0.62,
+   "gdp_pct": 0.04,
+   "gdp_by_year": [
+    0.21,
+    0.09,
+    0.14,
+    0.17
+   ],
+   "jobs_k": 2.71,
+   "jobs_by_year": [
+    3.79,
+    1.6,
+    2.46,
+    2.99
+   ],
+   "population": 9770526,
+   "happiness_rank": 25,
+   "happiness_score": 6.71
+  },
+  {
+   "name": "United Kingdom",
+   "market": "Developed",
+   "gdp_bn": 18.82,
+   "gdp_pct": 0.15,
+   "gdp_by_year": [
+    4.96,
+    5.15,
+    5.38,
+    3.33
+   ],
+   "jobs_k": 49.71,
+   "jobs_by_year": [
+    52.73,
+    54.37,
+    56.75,
+    35.01
+   ],
+   "population": 66836327,
+   "happiness_rank": 17,
+   "happiness_score": 7.16
+  },
+  {
+   "name": "United States",
+   "market": "Developed",
+   "gdp_bn": 91.46,
+   "gdp_pct": 0.12,
+   "gdp_by_year": [
+    22.69,
+    23.73,
+    29.44,
+    15.6
+   ],
+   "jobs_k": 183.62,
+   "jobs_by_year": [
+    185.2,
+    191.69,
+    234.54,
+    123.07
+   ],
+   "population": 328329953,
+   "happiness_rank": 19,
+   "happiness_score": 6.94
+  },
+  {
+   "name": "Uruguay",
+   "market": "Emerging",
+   "gdp_bn": 0.59,
+   "gdp_pct": 0.25,
+   "gdp_by_year": [
+    0.15,
+    0.05,
+    0.13,
+    0.26
+   ],
+   "jobs_k": 3.96,
+   "jobs_by_year": [
+    4.0,
+    1.44,
+    3.48,
+    6.9
+   ],
+   "population": 3461731,
+   "happiness_rank": 31,
+   "happiness_score": 6.6
+  },
+  {
+   "name": "Vietnam",
+   "market": "Emerging",
+   "gdp_bn": 0.62,
+   "gdp_pct": 0.07,
+   "gdp_by_year": [
+    0.15,
+    0.09,
+    0.21,
+    0.16
+   ],
+   "jobs_k": 38.16,
+   "jobs_by_year": [
+    40.73,
+    24.09,
+    51.43,
+    36.39
+   ],
+   "population": 96462108,
+   "happiness_rank": 79,
+   "happiness_score": 5.47
+  }
+ ]
+}

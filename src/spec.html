@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impact of Electronic Payments</title>
+<meta name="description" content="How do electronic payments contribute to economic growth? Moody's Analytics data for 70 countries/regions, 2015–2019.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/300-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/700.css">
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+   Tokens — values taken from the iibstudio design documents
+   (09_TA_design-amends, 10_TA_design_graph_panel, Moodys_redesign_charts,
+    02_TA_design_intro, Moodys_resdesign_intro). Myriad Pro is the specified
+   face; Source Sans 3 (its open sibling, and the specified numeral face)
+   is the fallback when Myriad Pro is not installed.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  --bg-from:#031D40; --bg-to:#122D98;          /* page gradient */
+  --panel:#021630;                              /* pop-up panel */
+  --panel-inner:#031D40;                        /* chart panel inside pop-up, no stroke */
+  --gold:#F2A900;                               /* title, sources link, headings */
+  --rule-top:#072642; --rule-bottom:#9AA5B3;    /* double divider under the title */
+  --axis-label:#B9B9B9; --grid:#EEEEEE;
+  --label-box:#DEDEDE; --label-ink:#2D2E2F;     /* boxed labels */
+  --white:#FFFFFF;
+  --font-text:"Myriad Pro","Source Sans 3","Source Sans Pro",system-ui,sans-serif;
+  --font-num:"Source Sans 3","Source Sans Pro","Myriad Pro",system-ui,sans-serif;
+  --shadow:0 10px 40px rgb(0 0 0 / .55);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:linear-gradient(to right,var(--bg-from),var(--bg-to)) fixed;
+  color:var(--white);font:300 14px/1.45 var(--font-text);
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums lining-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Host-page strip: the graphic sits under the host site's header; the gold rule is part of the spec */
+.host-rule{height:6px;background:#C8921A}
+
+/* ── Title band ── */
+.frame{max-width:1440px;margin:0 auto;padding:0 90px}
+.top{background:linear-gradient(to bottom,rgb(3 29 64 / .75),rgb(3 29 64 / 0))}
+.title-row{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 0 14px}
+h1{margin:0;font:300 46px/1.15 var(--font-text);color:var(--gold);letter-spacing:.2px}
+.legend{display:grid;gap:12px;padding-top:12px;font-size:14px}
+.legend .row{display:flex;align-items:center;gap:12px}
+.key-bubbles{display:flex;align-items:center;gap:0}
+.key-bubbles span{display:block;border-radius:50%;background:rgb(255 255 255 / .55);margin-right:-3px}
+.legend .cats{display:flex;gap:30px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:9px}
+.sw.dev{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .55)}
+.sw.emg{background:rgb(255 255 255 / .55);border:1px solid #fff}
+.divider{height:2px;border-top:1px solid var(--rule-top);border-bottom:1px solid var(--rule-bottom);opacity:.9}
+
+/* ── Explorer ── */
+.explorer{display:grid;grid-template-columns:225px 1fr;gap:0 90px;padding:22px 0 80px}
+.orderby h2{font:400 20px/1 var(--font-text);margin:6px 0 16px 15px}
+.orderby h2 + h2,.orderby .ob-h{margin-top:30px}
+/* View by: two icon tiles */
+.viewby{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgb(255 255 255 / .1);border-bottom:1px solid rgb(255 255 255 / .1)}
+.vbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-top:4px solid transparent;font:300 15px/1 var(--font-text);color:rgb(255 255 255 / .85);transition:background .2s var(--ease)}
+.vbtn + .vbtn{border-left:1px solid rgb(255 255 255 / .1)}
+.vbtn .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255 / .45);color:#1b2a6b;transition:background .2s}
+.vbtn:hover{background:linear-gradient(to bottom,rgb(255 255 255 / .12),rgb(255 255 255 / .02));font-weight:600;color:#fff}
+.vbtn[aria-pressed="true"]{border-top-color:#fff;background:linear-gradient(to bottom,rgb(255 255 255 / .16),rgb(255 255 255 / .03));font-weight:700;color:#fff}
+.vbtn[aria-pressed="true"] .ic,.vbtn:hover .ic{background:#fff}
+.vbtn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+/* Order by: dropdown */
+.dd{position:relative}
+.dd-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:65px;padding:10px 12px;border-left:4px solid #fff;border-top:1px solid rgb(255 255 255 / .1);border-bottom:1px solid rgb(255 255 255 / .1);background:linear-gradient(to right,rgb(255 255 255 / .16),rgb(255 255 255 / .03));font:700 16px/1.25 var(--font-text);color:#fff}
+.dd-btn .ic{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1b2a6b}
+.dd-btn .chev{margin-left:auto;transition:transform .25s var(--ease)}
+.dd-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.dd-btn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dd-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--panel);box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s var(--ease)}
+.dd-menu.on{opacity:1;transform:none}
+.dd-menu[hidden]{display:none}
+.orderby .dd-menu li:first-child{border-top:0}
+.orderby .dd-menu li:last-child{border-bottom:0}
+/* Index view */
+.index{width:100%;border-collapse:collapse;font:300 15px/1.3 var(--font-text)}
+.index th{font:400 11.5px/1.3 var(--font-text);letter-spacing:.6px;text-transform:uppercase;color:var(--axis-label);text-align:right;vertical-align:bottom;padding:0;border-bottom:1px solid var(--rule-bottom)}
+.index th:nth-child(-n+2){text-align:left}
+.index th button{all:unset;cursor:pointer;display:block;padding:10px 8px 9px;box-sizing:border-box;width:100%}
+.index th button:hover{color:#fff}
+.index th button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.index th[aria-sort] button{color:#fff;font-weight:600}
+.index th .u{display:block;text-transform:none;letter-spacing:0;font-size:11px;opacity:.8}
+.index th > span{display:block;padding:10px}
+.index td{padding:9px 10px;border-bottom:1px solid rgb(255 255 255 / .08);text-align:right;white-space:nowrap}
+.index td:nth-child(-n+3){text-align:left}
+.index td{padding:9px 8px}
+#index-view{overflow-x:auto}
+.index td.rk{color:var(--axis-label);width:44px}
+.index td.nm{font-weight:400}
+.index td.na{color:rgb(255 255 255 / .45)}
+.index tbody tr{cursor:pointer;transition:background .15s}
+.index tbody tr:hover,.index tbody tr:focus-visible{background:rgb(255 255 255 / .06);outline:none}
+.index tbody tr:hover td.nm,.index tbody tr:focus-visible td.nm{font-weight:600}
+.index tbody tr.active{background:rgb(255 255 255 / .12);position:relative;z-index:61}
+.index tbody tr.active td.nm{font-weight:700}
+.index .mk{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.index .mk.emg{background:rgb(255 255 255 / .3);border:1px solid #fff}
+.index .mk.dev{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .3)}
+.index .gbar{display:inline-block;height:10px;vertical-align:-1px;margin-left:10px}
+.index .gbar.emg{background:rgb(255 255 255 / .2);outline:1px solid #fff;outline-offset:-1px}
+.index .gbar.dev{background:rgb(0 0 0 / .3);outline:1px solid rgb(255 255 255 / .3);outline-offset:-1px}
+.index .gcell{display:flex;align-items:center;justify-content:flex-end}
+.index .gcell .v{min-width:62px}
+.index .gtrack{width:90px;display:flex;justify-content:flex-start}
+.index .spark{vertical-align:middle}
+.index-note{margin:12px 0 0;font:300 12px/1.5 var(--font-text);color:var(--axis-label)}
+
+.orderby ul{list-style:none;margin:0;padding:0}
+.orderby li{border-top:1px solid rgb(255 255 255 / .1)}
+.orderby li:last-child{border-bottom:1px solid rgb(255 255 255 / .1)}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:65px;padding:10px 12px;border-left:4px solid transparent;font:300 16px/1.25 var(--font-text);color:rgb(255 255 255 / .85);transition:background .2s var(--ease)}
+.opt .ic{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255 / .45);color:#1b2a6b;transition:background .2s}
+.opt:hover{background:linear-gradient(to right,rgb(255 255 255 / .12),rgb(255 255 255 / .02));font-weight:600;color:#fff}
+.opt[aria-pressed="true"]{border-left-color:#fff;background:linear-gradient(to right,rgb(255 255 255 / .16),rgb(255 255 255 / .03));font-weight:700;color:#fff}
+.opt[aria-pressed="true"] .ic,.opt:hover .ic{background:#fff}
+.opt:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.side-actions{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:start;padding-left:30px}
+.reset{grid-column:1/3;display:grid;grid-template-columns:22px 1fr;column-gap:8px;margin-top:14px;min-height:24px}
+.reset button{all:unset;cursor:pointer;grid-column:2;font:600 14px/24px var(--font-text);color:#fff;text-decoration:underline;text-underline-offset:4px}
+.reset button:focus-visible{outline:2px solid var(--gold)}
+.reset .x{grid-column:1;text-align:center;line-height:24px;color:#fff}
+.reset[hidden]{display:none}
+.src{grid-column:1/3;display:grid;grid-template-columns:22px 1fr;column-gap:8px;margin-top:108px;padding-top:18px;border-top:1px solid rgb(255 255 255 / .1)}
+.src .i{grid-column:1;text-align:center;color:var(--gold);font:700 14px/20px var(--font-text)}
+.src button{all:unset;cursor:pointer;grid-column:2;font:400 12px/20px var(--font-text);font-size:15px;color:var(--gold);text-decoration:underline;text-underline-offset:4px;max-width:9em}
+.src button:hover{font-weight:600}
+.src button[aria-expanded="true"]{font-weight:700}
+
+.view-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;height:30px}
+.sort-label{display:flex;align-items:baseline;gap:10px;flex:1;font:400 14px var(--font-text);color:#fff}
+.sort-label::after{content:"";flex:1;border-bottom:1px dotted rgb(255 255 255 / .45);transform:translateY(-3px)}
+.showing{font:300 14px var(--font-text);color:rgb(255 255 255 / .75);white-space:nowrap}
+.bottom-label{margin-top:4px}
+
+.field{position:relative}
+.rowline{position:absolute;left:0;right:0;height:1px;background:rgb(255 255 255 / .07);pointer-events:none}
+.b{position:absolute;left:0;top:0;width:92px;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;transition:transform .7s var(--ease),opacity .3s}
+.b svg{display:block;overflow:visible}
+.b .c{transition:fill-opacity .15s}
+.b.emg .c{fill:#fff;fill-opacity:.3;stroke:#fff;stroke-opacity:1;stroke-width:1}
+.b.emg:hover .c,.b.emg:focus-visible .c{fill-opacity:.5}
+.b.emg.active .c{fill-opacity:.8}
+.b.dev .c{fill:#000;fill-opacity:.3;stroke:#fff;stroke-opacity:.3;stroke-width:1}
+.b.dev:hover .c,.b.dev:focus-visible .c{fill-opacity:.5}
+.b.dev.active .c{fill-opacity:.8}
+.b .dot{fill:#fff}
+.b .nm{position:absolute;width:118px;left:-13px;text-align:center;font:300 16px/1.2 var(--font-text);color:rgb(255 255 255 / .78)}
+.b:hover .nm,.b.active .nm,.b:focus-visible .nm{color:#fff;font-weight:600}
+.b:focus-visible{outline:none}
+.b:focus-visible .c{stroke:var(--gold);stroke-opacity:1;stroke-width:2}
+.b.active{z-index:62}
+
+/* Boxed hover label */
+.boxlabel{position:absolute;z-index:70;pointer-events:none;background:var(--label-box);border:1px solid var(--label-box);color:var(--label-ink);padding:3px 6px 2px;font:400 13px/1.35 var(--font-text);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .15s}
+.boxlabel b{font:400 14px var(--font-num);letter-spacing:.5px}
+.boxlabel.on{opacity:1}
+
+/* ── Overlay & pop-ups ── */
+.dim{position:fixed;inset:0;z-index:50;background:rgb(2 18 48 / .6);opacity:0;pointer-events:none;transition:opacity .25s}
+.dim.on{opacity:1;pointer-events:auto}
+.pop{position:absolute;z-index:65;width:400px;background:var(--panel);box-shadow:var(--shadow);padding:20px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--ease)}
+.pop.on{opacity:1;transform:none}
+.pop[hidden]{display:none}
+.pop .notch{position:absolute;top:30px;width:0;height:0;border:10px solid transparent}
+.pop .notch.r{right:-20px;border-left-color:var(--panel)}
+.pop .notch.l{left:-20px;border-right-color:var(--panel)}
+.pop .notch.t{top:-20px!important;border-bottom-color:var(--panel)}
+.pop .close{all:unset;cursor:pointer;position:absolute;top:16px;right:16px;width:28px;height:28px;display:grid;place-items:center}
+.pop .close:focus-visible{outline:2px solid var(--gold)}
+.pop h3{display:inline-block;margin:0;padding-bottom:4px;border-bottom:2px solid #fff;font:600 20px/1.1 var(--font-text);letter-spacing:1.2px;text-transform:uppercase}
+.summary{min-height:56px;margin:12px 0 25px;font:300 14px/1.5 var(--font-text);letter-spacing:.4px}
+.summary .k{text-transform:uppercase}
+.summary b{font:600 15px var(--font-num);letter-spacing:.3px}
+.chart{background:var(--panel-inner);padding:15px 15px 15px 20px}
+.chart + .chart{margin-top:10px}
+.chart h4{display:flex;align-items:center;gap:12px;margin:0 0 6px;font:300 14px var(--font-text)}
+.chart h4 strong{font-weight:600}
+.chart h4 .ic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--panel);display:grid;place-items:center}
+.chart svg text{font-family:var(--font-num)}
+.chart .yr{font-size:12px;font-weight:300;letter-spacing:.3px;fill:#fff}
+.chart .yl{font-size:12px;font-weight:300;fill:var(--axis-label)}
+.chart .gl{stroke:var(--grid);stroke-opacity:.2;stroke-width:1}
+.chart .base{stroke:var(--grid);stroke-width:2}
+.chart .bar.emg{fill:#fff;fill-opacity:.2;stroke:#fff;stroke-opacity:1}
+.chart .bar.dev{fill:#000;fill-opacity:.3;stroke:#fff;stroke-opacity:.3}
+.chart .hit{fill:transparent;cursor:default}
+.chart .tag{opacity:0;transition:opacity .15s;pointer-events:none}
+.chart .tag rect{fill:var(--label-box)}
+.chart .tag text{fill:var(--label-ink);font-size:13px}
+.chart g.col:hover .tag,.chart g.col:focus .tag{opacity:1}
+.chart g.col:focus{outline:none}
+.chart g.col:focus .bar{stroke:var(--gold);stroke-opacity:1}
+
+.pop.sources{width:470px;padding:24px 28px 26px}
+.pop.sources h3{border:0;padding:0;margin:0 0 12px;font:600 14px/1.2 var(--font-text);color:var(--gold);letter-spacing:1px;text-decoration:underline;text-underline-offset:4px}
+.pop.sources h3 + p{margin-top:0}
+.pop.sources p{font:300 12.5px/1.6 var(--font-text);color:#e6e9f0;margin:0 0 14px}
+.pop.sources p.note{font-style:italic}
+.pop.sources .sec{margin-top:22px}
+
+/* ── Intro ── */
+.intro{position:fixed;inset:0;z-index:100;background:linear-gradient(to right,var(--bg-from),var(--bg-to));display:flex;flex-direction:column}
+.intro[hidden]{display:none}
+.intro .stage{position:relative;flex:1;overflow:hidden}
+.fade{opacity:0;transition:opacity .9s ease}
+.fade.in{opacity:1}
+.q{position:absolute;left:0;right:0;top:48px;text-align:center;font:400 17px/1.5 var(--font-text)}
+.claim{position:absolute;left:0;right:0;top:122px;text-align:center;font:300 14px/1.5 var(--font-text);letter-spacing:.7px}
+.axis{position:absolute;left:50%;top:210px;width:760px;margin-left:-380px;transition:transform 1.4s var(--ease),opacity 1.4s}
+.axis.out{transform:translateX(120vw);opacity:.2}
+.jobs{position:absolute;left:50%;top:200px;width:760px;margin-left:-380px;transition:transform 1.6s var(--ease)}
+.jobs.out{transform:translateX(120vw)}
+.foot{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:300 11.5px/1.5 var(--font-text);color:rgb(255 255 255 / .55)}
+.skip{all:unset;cursor:pointer;position:absolute;right:28px;bottom:14px;font:300 13px var(--font-text);color:rgb(255 255 255 / .75)}
+.skip:hover{color:#fff;text-decoration:underline}
+.explore-card{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:290px;padding:26px 24px 22px;background:rgb(2 22 48 / .95);box-shadow:var(--shadow);text-align:center;font:300 15px/1.45 var(--font-text)}
+.explore-card button{all:unset;cursor:pointer;display:inline-block;margin-top:18px;padding:6px 12px;background:rgb(0 0 0 / .25);font:700 14px var(--font-text);letter-spacing:1px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.explore-card button:focus-visible{outline:2px solid var(--gold)}
+
+/* ── Mobile splash (spec page 8) ── */
+.splash{display:none;padding:114px 45px;font:300 18px/1.5 var(--font-text);color:#fff}
+@media (max-width:767px){
+  .top,.explorer-wrap,.intro{display:none!important}
+  .splash{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+}
+</style>
+</head>
+<body>
+<div class="host-rule" aria-hidden="true"></div>
+
+<!-- Intro sequence -->
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="top"><div class="frame"><div class="title-row"><p style="margin:0;font:300 46px/1.15 var(--font-text);color:var(--gold)">The Impact of Electronic Payments</p></div><div class="divider"></div></div></div>
+  <div class="stage" id="istage">
+    <p class="q fade" id="i-q"></p>
+    <p class="claim fade" id="i-claim" aria-live="polite"></p>
+    <svg class="axis fade" id="i-axis" viewBox="0 0 760 90" width="760" height="90" aria-hidden="true"></svg>
+    <svg class="jobs fade" id="i-jobs" viewBox="0 0 760 120" width="760" height="120" aria-hidden="true"></svg>
+    <div class="explore-card fade" id="i-explore" hidden>
+      <div>Discover how electronic payments are shaping economies in detail</div>
+      <button type="button" id="explore">EXPLORE</button>
+    </div>
+    <p class="foot fade" id="i-foot"></p>
+    <button type="button" class="skip" id="skip">Skip intro</button>
+  </div>
+</section>
+
+<div class="splash" role="note">This site can only be viewed on a desktop or tablet. If you’re on desktop, try increasing the size of your browser.</div>
+
+<!-- Explorer -->
+<header class="top">
+  <div class="frame">
+    <div class="title-row">
+      <h1 tabindex="-1" style="outline:none">The Impact of Electronic Payments</h1>
+      <div class="legend" aria-label="Legend">
+        <div class="row"><span class="key-bubbles" aria-hidden="true"><span style="width:12px;height:12px"></span><span style="width:16px;height:16px"></span><span style="width:24px;height:24px"></span><span style="width:34px;height:34px"></span></span><span>Cumulative Contribution to GDP</span></div>
+        <div class="cats"><span><span class="sw dev" aria-hidden="true"></span>Developed countries</span><span><span class="sw emg" aria-hidden="true"></span>Developing countries</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</header>
+
+<main class="frame explorer-wrap">
+  <div class="explorer">
+    <nav class="orderby" aria-label="Explorer controls">
+      <h2 id="vb">View by:</h2>
+      <div class="viewby" role="group" aria-labelledby="vb">
+        <button type="button" class="vbtn" data-view="data" aria-pressed="true"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><circle cx="17.5" cy="7" r="3"/><circle cx="16" cy="17" r="4"/><circle cx="5.5" cy="19" r="2"/></svg></span><span>Data</span></button>
+        <button type="button" class="vbtn" data-view="index" aria-pressed="false"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="3" height="3"/><rect x="8" y="4" width="13" height="3"/><rect x="3" y="10.5" width="3" height="3"/><rect x="8" y="10.5" width="10" height="3"/><rect x="3" y="17" width="3" height="3"/><rect x="8" y="17" width="7" height="3"/></svg></span><span>Index</span></button>
+      </div>
+      <h2 id="ob" class="ob-h">Order by:</h2>
+      <div class="dd">
+        <button type="button" class="dd-btn" id="dd-btn" aria-expanded="false" aria-controls="opts" aria-labelledby="ob dd-val"><span class="ic" id="dd-ic"></span><span id="dd-val">A - Z</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+        <ul id="opts" class="dd-menu" hidden></ul>
+      </div>
+      <div class="side-actions">
+        <div class="reset" id="reset" hidden><span class="x" aria-hidden="true">×</span><button type="button">Reset</button></div>
+        <div class="src"><span class="i" aria-hidden="true">i</span><button type="button" id="src-btn" aria-expanded="false" aria-controls="src-pop">Sources and methodology</button></div>
+      </div>
+    </nav>
+    <section aria-labelledby="sort-label">
+      <div class="view-head"><div class="sort-label" id="sort-label"></div><div class="showing" id="showing" aria-live="polite"></div></div>
+      <div class="field" id="field" role="list" aria-label="Countries"></div>
+      <div id="index-view" hidden></div>
+      <div class="view-head bottom-label"><div class="sort-label" id="sort-label-bottom"></div></div>
+    </section>
+  </div>
+</main>
+
+<div class="dim" id="dim"></div>
+<div class="boxlabel" id="boxlabel" role="tooltip"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title" hidden></div>
+<div class="pop sources" id="src-pop" role="dialog" aria-modal="true" aria-labelledby="src-title" hidden></div>
+
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+(() => {
+'use strict';
+const DATA = JSON.parse(document.getElementById('dataset').textContent);
+const YEARS = DATA.meta.years;                     // [2016, 2017, 2018, 2019]
+const Y0 = YEARS[0], Y1 = YEARS[YEARS.length - 1];
+const PERIOD = `${Y0 - 1}–${Y1}`;                  // study window 2015–2019
+const C = DATA.countries.map(c => ({ ...c, id: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── Formatting ── */
+const en = d => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const bn = v => '$' + en(2).format(v) + 'bn';
+const bnShort = v => '$' + en(1).format(v) + 'bn';
+const tick = v => v === 0 ? '0' : (v < 0 ? '$-' : '$') + trim(Math.abs(v)) + 'bn';
+const trim = v => (Math.round(v * 100) / 100).toString();
+
+/* ── Order-by definitions (spec: amends p.2 order; labels p.5, 8, 10, 11, 14) ── */
+const OPTS = [
+  { k: null, label: 'A - Z', icon: 'az', top: 'A - Z', bottom: '', val: c => c.name, dir: 1 },
+  { k: 'gdp_bn', label: 'Contribution<br>to GDP ($)', icon: 'dollar',
+    top: 'Highest cumulative contribution to GDP', bottom: 'Lowest cumulative contribution to GDP',
+    val: c => c.gdp_bn, dir: -1 },
+  { k: 'gdp_pct', label: 'Contribution<br>to GDP (%)', icon: 'card',
+    top: 'Highest contribution to GDP', bottom: 'Lowest contribution to GDP',
+    val: c => c.gdp_pct, dir: -1 },
+  { k: 'jobs_k', label: 'Employment', icon: 'emp',
+    top: 'Highest number of jobs added', bottom: 'Lowest number of jobs added',
+    val: c => c.jobs_k, dir: -1 },
+  { k: 'population', label: 'Population', icon: 'globe',
+    top: 'Highest population', bottom: 'Lowest population',
+    val: c => c.population, dir: -1 },
+  { k: 'happiness', label: 'Happiness', icon: 'smile',
+    top: 'Highest ranked of our countries for happiness', bottom: 'Lowest ranked of our countries for happiness',
+    val: c => c.happiness_rank, dir: 1 },   // rank 1 = happiest; missing ranks sort last
+];
+const ICONS = {
+  az: '<svg width="20" height="16" viewBox="0 0 26 20" aria-hidden="true"><text x="13" y="15" text-anchor="middle" font-size="13" font-weight="700" font-family="Source Sans 3, sans-serif" fill="currentColor">A–Z</text></svg>',
+  card: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" transform="rotate(-30 12 12)"/><path d="M4 12.5 19 4" transform="translate(0 3)"/></svg>',
+  emp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6l-1.4 3 2.4 13-4 4-4-4 2.4-13z"/><circle cx="18" cy="8" r="2.4"/></svg>',
+  globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="10" r="7"/><rect x="11" y="17" width="2" height="4"/><rect x="7" y="20.5" width="10" height="1.8" rx=".9"/></svg>',
+  smile: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.5" cy="9" r="1.8"/><circle cx="15.5" cy="9" r="1.8"/><path d="M6.5 13.5a6 6 0 0 0 11 0z"/></svg>',
+  dollar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6.5c-1-1.5-3-2.3-5-2.3-2.9 0-5 1.5-5 3.8 0 5.2 10 2.8 10 8 0 2.3-2.2 3.8-5 3.8-2.2 0-4.2-.9-5.2-2.6"/></svg>',
+  close: '<svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M3 3l18 18M21 3 3 21"/></svg>',
+};
+
+/* ── State ── */
+let sortKey = null;      // null = landing screen, A–Z, no filter selected
+let activeId = null;
+
+/* ── Order-by menu ── */
+$('#opts').innerHTML = OPTS.map(o => `<li><button type="button" class="opt" data-k="${o.k ?? ''}" aria-pressed="false"><span class="ic">${ICONS[o.icon]}</span><span>${o.label}</span></button></li>`).join('');
+$('#opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { setSort(b.dataset.k || null); toggleMenu(false); ddBtn.focus(); } });
+/* Order-by dropdown: opens and closes in place */
+const ddBtn = $('#dd-btn'), menu = $('#opts');
+function toggleMenu(open = menu.hidden){
+  ddBtn.setAttribute('aria-expanded', open);
+  if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('on')); (menu.querySelector('[aria-pressed="true"]') || menu.querySelector('.opt')).focus(); }
+  else { menu.classList.remove('on'); setTimeout(() => { if (!menu.classList.contains('on')) menu.hidden = true; }, 200); }
+}
+ddBtn.addEventListener('click', () => toggleMenu());
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.dd')) toggleMenu(false); });
+menu.addEventListener('keydown', e => {
+  const items = [...menu.querySelectorAll('.opt')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  if (e.key === 'Escape') { e.stopPropagation(); toggleMenu(false); ddBtn.focus(); }
+});
+/* View by: data (bubbles) or index (ranked table) */
+let view = 'data';
+document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+function setView(v){
+  view = v; closePop();
+  document.querySelectorAll('.vbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  field.hidden = v !== 'data'; $('#index-view').hidden = v !== 'index';
+  if (v === 'data') layout(); else renderIndex();
+  const h = new URLSearchParams(location.hash.slice(1)); v === 'index' ? h.set('view', 'index') : h.delete('view');
+  history.replaceState(null, '', h.toString() ? '#' + h : location.pathname);
+}
+$('#reset button').addEventListener('click', () => setSort(null));
+
+function sorted(){
+  const o = OPTS.find(x => x.k === sortKey);
+  const list = [...C];
+  if (!o || !o.k) return list.sort((a, b) => a.name.localeCompare(b.name));
+  return list.sort((a, b) => {
+    const va = o.val(a), vb = o.val(b);
+    if (va == null && vb == null) return a.name.localeCompare(b.name);
+    if (va == null) return 1; if (vb == null) return -1;
+    return o.dir * (va - vb) || a.name.localeCompare(b.name);
+  });
+}
+
+/* ── Bubble field: rows of fixed pitch, bubbles may overlap (as in the design) ── */
+const COL = 92, ROW = 157, R_MAX = 68, R_MIN = 4;
+const maxGdp = Math.max(...C.map(c => c.gdp_bn));
+const radius = v => Math.max(R_MIN, Math.sqrt(v / maxGdp) * R_MAX);   // area ∝ cumulative GDP
+const field = $('#field');
+const els = new Map();
+for (const c of C) {
+  const cls = c.market === 'Developed' ? 'dev' : 'emg';
+  const r = radius(c.gdp_bn);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'b ' + cls; b.dataset.id = c.id; b.setAttribute('role', 'listitem');
+  b.setAttribute('aria-label', `${c.name}, ${cls === 'dev' ? 'developed' : 'developing'} country. Contribution to GDP ${bn(c.gdp_bn)}. Open details`);
+  b.innerHTML = `<svg width="92" height="${2 * R_MAX}" viewBox="-46 ${-R_MAX} 92 ${2 * R_MAX}"><circle class="c" r="${r}"/><circle class="dot" r="2"/></svg><span class="nm">${c.name.replace('China Mainland','China').replace('Hong Kong, China','Hong Kong')}</span>`;
+  els.set(c.id, b);
+  field.appendChild(b);
+}
+field.addEventListener('click', e => { const b = e.target.closest('.b'); if (b) openCountry(b.dataset.id, b); });
+field.addEventListener('pointerover', e => { const b = e.target.closest('.b'); if (b && !activeId) showBox(b); });
+field.addEventListener('pointerout', e => { if (e.target.closest('.b')) hideBox(); });
+field.addEventListener('focusin', e => { const b = e.target.closest('.b'); if (b && !activeId) showBox(b); });
+field.addEventListener('focusout', hideBox);
+
+function layout(){
+  const cols = Math.max(6, Math.floor(field.clientWidth / COL));
+  const list = sorted();
+  const pitch = field.clientWidth / cols;
+  field.querySelectorAll('.rowline').forEach(n => n.remove());
+  const rows = Math.ceil(list.length / cols);
+  for (let r = 0; r < rows; r++) { const l = document.createElement('div'); l.className = 'rowline'; l.style.top = (r * ROW + R_MAX + 10) + 'px'; field.prepend(l); }
+  const rowMax = [];                              // labels share one baseline per row, just under that row's largest bubble
+  list.forEach((c, i) => { const r = Math.floor(i / cols); rowMax[r] = Math.max(rowMax[r] || 0, radius(c.gdp_bn)); });
+  list.forEach((c, i) => {
+    const x = (i % cols) * pitch + (pitch - COL) / 2, y = Math.floor(i / cols) * ROW + 10;
+    els.get(c.id).querySelector('.nm').style.top = (R_MAX + Math.max(rowMax[Math.floor(i / cols)], 10) + 8) + 'px';
+    const el = els.get(c.id);
+    el.style.transform = `translate(${x}px,${y}px)`;
+    el.dataset.cx = x + COL / 2; el.dataset.cy = y + R_MAX;
+    field.appendChild(el);                       // DOM order follows visual order for keyboard users
+  });
+  field.style.height = rows * ROW + 20 + 'px';
+}
+new ResizeObserver(() => { if (view === 'data') layout(); }).observe(field);
+
+function setSort(k){
+  sortKey = k;
+  const o = OPTS.find(x => x.k === k);
+  document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k || null) === k));
+  $('#dd-val').textContent = o.label.replace('<br>', ' '); $('#dd-ic').innerHTML = ICONS[o.icon];
+  $('#reset').hidden = !k;
+  $('#sort-label').textContent = o.top;
+  $('#sort-label-bottom').textContent = o.bottom;
+  $('#sort-label-bottom').parentElement.style.visibility = k ? 'visible' : 'hidden';
+  $('#showing').textContent = `Showing ${C.length} countries`;
+  closePop();
+  if (view === 'data') layout(); else renderIndex();
+}
+
+/* ── Index view: every country ranked by the current order, all fields ── */
+const COLS = [
+  { k: null, h: 'Country' },
+  { k: 'gdp_bn', h: 'Contribution to GDP', u: `US$bn, ${Y0}–${Y1}` },
+  { k: 'trend', h: 'By year', u: `${Y0}–${Y1}`, nosort: true },
+  { k: 'gdp_pct', h: 'Contribution to GDP', u: '% a year' },
+  { k: 'jobs_k', h: 'Jobs supported', u: 'average a year' },
+  { k: 'population', h: 'Population', u: '2019' },
+  { k: 'happiness', h: 'Happiness', u: 'score (rank)' },
+];
+function spark(vals, cls){                // 4 yearly bars, each row on its own scale
+  const m = Math.max(...vals) || 1, w = 9, g = 3, H = 18;
+  return `<svg class="spark" width="${4 * w + 3 * g}" height="${H}" aria-hidden="true">${vals.map((v, i) => { const h = Math.max(v > 0 ? 1 : 0, v / m * (H - 1)); return `<rect class="gbar ${cls}" x="${i * (w + g) + .5}" y="${H - h - .5}" width="${w - 1}" height="${h}" fill="${cls === 'emg' ? 'rgb(255 255 255 / .2)' : 'rgb(0 0 0 / .3)'}" stroke="${cls === 'emg' ? '#fff' : 'rgb(255 255 255 / .3)'}"/>`; }).join('')}<line x1="0" x2="${4 * w + 3 * g}" y1="${H - .5}" y2="${H - .5}" stroke="#EEEEEE" stroke-opacity=".4"/></svg>`;
+}
+function renderIndex(){
+  const list = sorted(), o = OPTS.find(x => x.k === sortKey);
+  const th = COLS.map(col => {
+    if (col.k === null) return `<th scope="col" colspan="2" ${!sortKey ? 'aria-sort="ascending"' : ''}><button type="button" data-k="">#&nbsp;&nbsp; ${col.h}${!sortKey ? ' ▲' : ''}<span class="u">&nbsp;</span></button></th>`;
+    if (col.nosort) return `<th scope="col"><span>${col.h}<span class="u">${col.u || '&nbsp;'}</span></span></th>`;
+    const on = sortKey === col.k, dir = col.k === 'happiness' ? '▲' : '▼';
+    return `<th scope="col" ${on ? `aria-sort="${col.k === 'happiness' ? 'ascending' : 'descending'}"` : ''}><button type="button" data-k="${col.k}">${col.h}${on ? ' ' + dir : ''}<span class="u">${col.u}</span></button></th>`;
+  }).join('');
+  let rank = 0;
+  const rows = list.map(c => {
+    const cls = c.market === 'Developed' ? 'dev' : 'emg', v = o.k ? o.val(c) : 1;
+    if (v != null) rank++;
+    return `<tr tabindex="0" data-id="${c.id}" class="${activeId === c.id ? 'active' : ''}" aria-label="${c.name}, open details">
+      <td class="rk num">${v == null ? '–' : rank}</td>
+      <td class="nm"><span class="mk ${cls}" title="${c.market === 'Developed' ? 'Developed' : 'Developing'} country"></span>${c.name.replace('China Mainland', 'China').replace('Hong Kong, China', 'Hong Kong')}<span class="visually-hidden">, ${c.market === 'Developed' ? 'developed' : 'developing'}</span></td>
+      <td><div class="gcell"><span class="v num">${bn(c.gdp_bn)}</span><span class="gtrack"><span class="gbar ${cls}" style="width:${Math.max(1, c.gdp_bn / maxGdp * 90)}px"></span></span></div></td>
+      <td>${spark(c.gdp_by_year, cls)}</td>
+      <td class="num">${en(2).format(c.gdp_pct)}%</td>
+      <td class="num">${en(0).format(Math.round(c.jobs_k * 1000))}</td>
+      <td class="num">${en(0).format(c.population)}</td>
+      <td class="num ${c.happiness_score == null ? 'na' : ''}">${c.happiness_score == null ? 'n/a' : en(2).format(c.happiness_score)}${c.happiness_rank ? ` <span style="opacity:.6">(${c.happiness_rank})</span>` : ''}</td></tr>`;
+  }).join('');
+  const iv = $('#index-view');
+  iv.innerHTML = `<table class="index"><caption class="visually-hidden">All 70 countries, ${o.top.toLowerCase()}. Select a row for year-by-year detail.</caption><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="index-note">“By year” bars show each country’s ${Y0}–${Y1} pattern on its own scale; compare sizes across countries with the cumulative bars. Jobs are the source’s yearly average, read as thousands. Happiness: World Happiness Report 2021 score, world rank in brackets.</p>`;
+  iv.querySelector('thead').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) setSort(b.dataset.k || null); });
+  const tb = iv.querySelector('tbody');
+  tb.addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) openCountry(tr.dataset.id, tr); });
+  tb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr')) { e.preventDefault(); openCountry(e.target.dataset.id, e.target); } });
+}
+
+/* ── Hover boxed label ── */
+const box = $('#boxlabel');
+function showBox(b){
+  const c = C.find(x => x.id === b.dataset.id);
+  box.innerHTML = `Contribution<br>to GDP: <b>${bnShort(c.gdp_bn)}</b>`;
+  const rect = b.getBoundingClientRect(), r = radius(c.gdp_bn);
+  box.style.left = (rect.left + window.scrollX + 46 + r * .5) + 'px';
+  box.style.top = (rect.top + window.scrollY + R_MAX - r * .9 - 34) + 'px';
+  box.classList.add('on');
+}
+function hideBox(){ box.classList.remove('on'); }
+
+/* ── Bar chart (spec: Moodys_redesign_charts p.1–5) ── */
+function niceMaxGdp(v){            // round max: <1 → 1, <2 → 2, <3 → 3, else next ten
+  if (v <= 1) return 1; if (v <= 2) return 2; if (v <= 3) return 3; return Math.ceil(v / 10) * 10;
+}
+const niceMaxJobs = v => Math.max(5, Math.ceil(v / 5) * 5);   // next five
+function barChart(values, kind, cls){
+  const max = kind === 'gdp' ? niceMaxGdp(Math.max(...values)) : niceMaxJobs(Math.max(...values));
+  const fmt = kind === 'gdp' ? tick : v => trim(v);
+  const valFmt = kind === 'gdp' ? bn : v => en(2).format(v);
+  const W = 325, top = 30, H = 70, neg = 35, ax = 52, x0 = ax + 17, bw = 35, step = 46;
+  const yv = v => top + H * (1 - v / max);
+  const base = top + H, end = x0 + step * (values.length - 1) + bw + 25;
+  let s = `<svg width="${W}" height="${base + neg + 6}" viewBox="0 0 ${W} ${base + neg + 6}" role="img" aria-label="${kind === 'gdp' ? 'Contribution to GDP growth' : 'Jobs supported, thousands'}: ${values.map((v, i) => YEARS[i] + ' ' + valFmt(v)).join(', ')}">`;
+  // gridlines: max, median, negative (1px #EEE 20%), baseline 2px #EEE
+  [[max, 'gl'], [max / 2, 'gl'], [-max / 2, 'gl']].forEach(([v, c]) => {
+    const y = v < 0 ? base + neg : yv(v);
+    s += `<line class="${c}" x1="${ax}" x2="${end}" y1="${y}" y2="${y}"/><text class="yl" x="${ax - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`;
+  });
+  s += `<text class="yl" x="${ax - 8}" y="${base + 4}" text-anchor="end">0</text>`;
+  values.forEach((v, i) => {
+    const x = x0 + i * step, y = yv(Math.max(v, 0)), h = Math.max(0, base - y);
+    const lbl = valFmt(v), lw = lbl.length * 7 + 10;
+    s += `<text class="yr" x="${x + bw / 2}" y="12" text-anchor="middle">${YEARS[i]}</text>`;
+    s += `<g class="col" tabindex="0" aria-label="${YEARS[i]}: ${lbl}"><rect class="hit" x="${x - 4}" y="${top - 10}" width="${bw + 8}" height="${H + neg + 10}"/>`;
+    s += `<rect class="bar ${cls}" x="${x + .5}" y="${y}" width="${bw - 1}" height="${h}"/>`;
+    s += `<g class="tag"><rect x="${x + bw / 2 - lw / 2}" y="${y - 24}" width="${lw}" height="19" rx="1"/><text x="${x + bw / 2}" y="${y - 10}" text-anchor="middle">${lbl}</text></g></g>`;
+  });
+  s += `<line class="base" x1="${ax}" x2="${end}" y1="${base}" y2="${base}"/>`;
+  return s + '</svg>';
+}
+
+/* ── Country pop-up (spec 09 p.3–12, 10, charts 1a–3a) ── */
+const pop = $('#pop'), dim = $('#dim');
+let lastTrigger = null;
+function summaryLines(c){
+  const L = [`<span class="k">Contribution to GDP:</span> <b>+${bn(c.gdp_bn)}</b>`];
+  if (sortKey === 'gdp_pct') L.push(`<span class="k">Contribution to GDP from electronic payments:</span> <b>${en(2).format(c.gdp_pct)}%</b> <span class="k" style="text-transform:none">a year, which equals</span> <b>${bn(c.gdp_bn)}</b> over ${Y0} to ${Y1}`);
+  if (sortKey === 'jobs_k') L.push(`<span class="k">Jobs supported average (${Y0}-${Y1}):</span> <b>${en(0).format(Math.round(c.jobs_k * 1000))}</b>`);
+  if (sortKey === 'population') L.push(`<span class="k">Population:</span> <b>${en(0).format(c.population)}</b>`);
+  if (sortKey === 'happiness') L.push(`<span class="k">Happiness:</span> <b>${c.happiness_score == null ? 'N/A' : en(2).format(c.happiness_score)}</b>${c.happiness_rank ? ` <span style="opacity:.75">(rank ${c.happiness_rank})</span>` : ''}`);
+  return L.join('<br>');
+}
+function openCountry(id, trigger){
+  const c = C.find(x => x.id === id);
+  const cls = c.market === 'Developed' ? 'dev' : 'emg';
+  hideBox(); closeSources(true);
+  els.forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.index tr.active').forEach(r => r.classList.remove('active'));
+  const el = els.get(id);
+  if (view === 'data') el.classList.add('active'); else trigger.classList.add('active');
+  activeId = id; lastTrigger = trigger || el;
+  const charts = [`<div class="chart"><h4><span class="ic">${ICONS.dollar}</span><span><strong>Economy</strong> | Contribution to GDP growth</span></h4>${barChart(c.gdp_by_year, 'gdp', cls)}</div>`];
+  if (sortKey === 'jobs_k') charts.push(`<div class="chart"><h4><span class="ic" style="color:var(--panel)">${ICONS.emp.replace('18','15').replace('18','15')}</span><span><strong>Employment</strong> | Jobs supported, 000s</span></h4>${barChart(c.jobs_by_year, 'jobs', cls)}</div>`);
+  pop.innerHTML = `<span class="notch"></span><button type="button" class="close" aria-label="Close">${ICONS.close}</button>
+    <h3 id="pop-title">${c.name.replace('China Mainland','China')}</h3><div class="summary">${summaryLines(c)}</div>${charts.join('')}`;
+  pop.hidden = false;
+  // position beside the bubble, notch pointing at it
+  let cx, cy, r, w = pop.offsetWidth, right, left;
+  if (view === 'data') {
+    const fr = field.getBoundingClientRect();
+    cx = fr.left + window.scrollX + +el.dataset.cx; cy = fr.top + window.scrollY + +el.dataset.cy; r = radius(c.gdp_bn);
+    right = cx + r + 22 + w < window.scrollX + innerWidth - 10;
+    left = right ? cx + r + 22 : cx - r - 22 - w;
+  } else {                                     // index: panel opens under the row, notch pointing up at the country
+    const nr = trigger.querySelector('td.nm').getBoundingClientRect();
+    left = nr.left + window.scrollX; cy = nr.bottom + window.scrollY + 14; r = 0; right = null;
+  }
+  const top = right === null ? cy : Math.max(window.scrollY + 70, cy - 42);
+  pop.style.left = Math.max(10, left) + 'px'; pop.style.top = top + 'px';
+  const n = pop.querySelector('.notch');
+  if (right === null) { n.className = 'notch t'; n.style.left = '30px'; }
+  else { n.className = 'notch ' + (right ? 'l' : 'r'); n.style.top = Math.max(16, cy - top - 10) + 'px'; }
+  dim.classList.add('on');
+  requestAnimationFrame(() => pop.classList.add('on'));
+  pop.querySelector('.close').addEventListener('click', closePop);
+  const pr = pop.getBoundingClientRect();
+  if (pr.bottom > innerHeight - 10) window.scrollBy({ top: pr.bottom - innerHeight + 24, behavior: reduce ? 'auto' : 'smooth' });
+  pop.querySelector('.close').focus({ preventScroll: true });
+}
+function closePop(){
+  if (pop.hidden) return;
+  pop.classList.remove('on'); dim.classList.remove('on');
+  els.forEach(e => e.classList.remove('active'));
+  activeId = null;
+  setTimeout(() => { if (!pop.classList.contains('on')) pop.hidden = true; }, 250);
+  lastTrigger?.focus({ preventScroll: true });
+}
+
+/* ── Sources & methodology pop-up (spec 09 p.13) ── */
+const srcBtn = $('#src-btn'), srcPop = $('#src-pop');
+const total = C.reduce((a, c) => a + c.gdp_bn, 0), totalJobs = C.reduce((a, c) => a + c.jobs_k, 0) / 1000;
+srcPop.innerHTML = `<span class="notch l" style="top:${'auto'};bottom:40px"></span><button type="button" class="close" aria-label="Close">${ICONS.close}</button>
+  <h3 id="src-title">SOURCES</h3>
+  <p>Moody’s Analytics study, ‘The Impact of Electronic Payments on Economic Growth’ (2021). Sustainable Development Solutions Network, ‘World Happiness Report’ (2021). International Monetary Fund, ‘Fiscal Monitor: A Fair Shot’ (2021).* World Bank Data, Total Population (2019). Index Mundi, Taiwan demographics profile (2019).</p>
+  <p class="note">*Please note that countries classified as ‘In transition’ have been denoted here as ‘Developing’ countries.</p>
+  <div class="sec"><h3>STUDY METHODOLOGY</h3>
+  <p>Moody’s Analytics study looked at the impact of increased card penetration on the private consumption of 70 countries/regions over five years, ${PERIOD}. Real private consumption was modeled as a function of real disposable income, real interest rates, and spending using cards as a share of overall consumer expenditure (the last defined as “card penetration”).</p>
+  <p>The data were pooled for all countries to create a data set with over 360 observations; a statistical technique called “pooled cross-section time series estimation” was used to estimate the model parameters. Once the model is specified, this study calculates various measures to isolate the impact of card use on consumption, labor, and GDP.</p>
+  <p>Certain economic impact information in this report was provided by Moody’s Analytics, Inc. (Moody’s). Moody’s makes no representations and warranties to any party about the acceptability, accuracy, fitness, utility, or application of the information presented in this report, even if Moody’s has been informed of such purpose. Moody’s further disclaims any and all representations and warranties arising from course of performance, course of dealing, or usage of trade.</p>
+  <p class="note">Data note: country figures sum to ${bnShort(total)} and about ${en(1).format(totalJobs)} million jobs a year (job counts read as thousands; the source gives no unit). Values are rounded to two decimals in the source.</p></div>`;
+function openSources(){
+  closePop();
+  srcPop.hidden = false;
+  const r = srcBtn.getBoundingClientRect();
+  srcPop.style.left = (r.right + window.scrollX + 40) + 'px';
+  const h = srcPop.offsetHeight;
+  srcPop.style.top = Math.max(window.scrollY + 70, r.bottom + window.scrollY - h + 30) + 'px';
+  dim.classList.add('on'); srcBtn.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => srcPop.classList.add('on'));
+  srcPop.querySelector('.close').focus({ preventScroll: true });
+}
+function closeSources(silent){
+  if (srcPop.hidden) return;
+  srcPop.classList.remove('on'); srcBtn.setAttribute('aria-expanded', 'false');
+  if (!activeId) dim.classList.remove('on');
+  setTimeout(() => { if (!srcPop.classList.contains('on')) srcPop.hidden = true; }, 250);
+  if (!silent) srcBtn.focus({ preventScroll: true });
+}
+srcBtn.addEventListener('click', () => srcPop.hidden ? openSources() : closeSources());
+srcPop.querySelector('.close').addEventListener('click', () => closeSources());
+dim.addEventListener('click', () => { closePop(); closeSources(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#intro').hidden) return endIntro();
+  if (!menu.hidden) { toggleMenu(false); return ddBtn.focus(); }
+  closePop(); closeSources();
+});
+// keep focus inside an open dialog
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const d = !pop.hidden ? pop : !srcPop.hidden ? srcPop : null; if (!d) return;
+  const f = [...d.querySelectorAll('button,[tabindex="0"]')]; if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+});
+
+/* ── Intro sequence (spec: 02_TA_design_intro + Moodys_resdesign_intro) ── */
+const HEAD_BN = DATA.meta.headline_claims.gdp_bn;          // Visa's published headline ($245bn)
+const HEAD_JOBS = DATA.meta.headline_claims.jobs_per_year_m; // Visa's published headline (2.1m)
+const intro = $('#intro');
+$('#i-q').innerHTML = 'How do electronic payments contribute to economic growth?<br>We analyzed its impact on 70 countries around the world.';
+$('#i-foot').innerHTML = `Based on a study conducted by Moody's Analytics and sponsored by Visa that analyzed the impact of electronic<br>payments on gross domestic product (GDP) in 70 countries in the five years between ${Y0 - 1} and ${Y1}`;
+// axis 0 → $300bn, ticks every $100bn; bar draws to the headline value
+(function axis(){
+  const x0 = 40, x1 = 700, max = 300, sx = v => x0 + (x1 - x0) * v / max, y = 40;
+  let s = `<line x1="0" x2="760" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".12"/>`;
+  [0, 100, 200, 300].forEach(v => s += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${y - 4}" y2="${y + 4}" stroke="#fff"/><text x="${sx(v)}" y="${y + 24}" fill="#fff" font-size="12" font-weight="300" text-anchor="middle" font-family="Source Sans 3, sans-serif">${v ? '$' + v + 'bn' : '0'}</text>`);
+  s += `<rect id="i-bar" x="${x0}" y="${y - 3}" width="0" height="6" fill="#fff" fill-opacity=".2" stroke="#fff"/>`;
+  s += `<g id="i-tag" opacity="0" style="transition:opacity .6s"><rect x="${sx(HEAD_BN) + 1}" y="${y - 27}" width="52" height="20" fill="#DEDEDE"/><text x="${sx(HEAD_BN) + 27}" y="${y - 12}" fill="#2D2E2F" font-size="13" text-anchor="middle" font-family="Source Sans 3, sans-serif">$${HEAD_BN}bn</text><line x1="${sx(HEAD_BN)}" x2="${sx(HEAD_BN)}" y1="${y - 12}" y2="${y - 3}" stroke="#fff"/></g>`;
+  $('#i-axis').innerHTML = s; $('#i-axis').dataset.target = sx(HEAD_BN) - x0;
+})();
+// jobs: one bubble per million, the last partially filled (spec: "change the number and dimension of the bubble")
+(function jobs(){
+  const n = Math.ceil(HEAD_JOBS), r = 18, gap = 100, w = (n - 1) * gap, x0 = 380 - w / 2, y = 60;
+  let s = `<defs>`; let body = `<line x1="0" x2="760" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".12"/>`;
+  for (let i = 0; i < n; i++) {
+    const frac = Math.min(1, HEAD_JOBS - i), cx = x0 + i * gap;
+    if (frac >= 1) body += `<circle cx="${cx}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".3" stroke="#fff"/>`;
+    else {
+      s += `<clipPath id="part"><rect x="${cx - r}" y="${y - r}" width="${2 * r * frac}" height="${2 * r}"/></clipPath>`;
+      body += `<circle cx="${cx}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-dasharray="2 3" stroke-opacity=".8"/><circle cx="${cx}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".3" stroke="#fff" clip-path="url(#part)"/>`;
+    }
+  }
+  $('#i-jobs').innerHTML = s + '</defs>' + body;
+})();
+const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
+let introDone = false;
+async function runIntro(){
+  const show = (id, on = true) => $(id).classList.toggle('in', on);
+  await wait(300); show('#i-q');                                   // question fades in
+  await wait(1400); $('#i-claim').textContent = `Greater usage of electronic payment products added $${HEAD_BN} billion to GDP...`; show('#i-claim'); show('#i-foot');
+  await wait(700); show('#i-axis');
+  const bar = document.getElementById('i-bar'), target = +$('#i-axis').dataset.target, t0 = performance.now(), dur = reduce ? 1 : 1800;
+  await new Promise(res => { (function f(t){ const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); bar.setAttribute('width', target * e); p < 1 ? requestAnimationFrame(f) : res(); })(t0); }); // bar draws left → right
+  document.getElementById('i-tag').setAttribute('opacity', 1);    // boxed label fades in
+  await wait(1800); if (introDone) return;
+  show('#i-claim', false); show('#i-foot', false);                // text fades out, bar moves off right
+  $('#i-axis').classList.add('out');
+  await wait(900); if (introDone) return;
+  $('#i-claim').textContent = `This additional GDP growth is equivalent to creating ${HEAD_JOBS} million jobs per year`;
+  show('#i-claim'); show('#i-jobs');                               // jobs copy + bubbles fade in
+  await wait(2600); if (introDone) return;
+  show('#i-claim', false); show('#i-q', false);                    // texts fade out, bubbles move off right
+  $('#i-jobs').classList.add('out');
+  await wait(1300); if (introDone) return;
+  $('#i-explore').hidden = false; requestAnimationFrame(() => show('#i-explore'));
+  $('#explore').focus({ preventScroll: true });
+}
+function endIntro(){
+  if (introDone) return; introDone = true;
+  intro.style.transition = 'opacity .6s'; intro.style.opacity = '0';
+  setTimeout(() => { intro.hidden = true; document.querySelector('h1').focus({ preventScroll: true }); }, reduce ? 0 : 600);
+}
+$('#skip').addEventListener('click', endIntro);
+$('#explore').addEventListener('click', endIntro);
+const H = new URLSearchParams(location.hash.slice(1));
+if (H.has('skip-intro') || H.has('view')) { introDone = true; intro.hidden = true; } else runIntro();
+
+setSort(null);
+if (H.get('view') === 'index') setView('index');
+})();
+</script>
+</body>
+</html>

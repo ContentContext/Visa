@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronic payments and economic growth · 70 economies, 2015–2019</title>
+<meta name="description" content="How much did wider card use add to GDP and jobs in 70 countries and regions? Moody's Analytics data for 2015–2019, rebuilt as an open, accessible explorer.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+/* ── Tokens ────────────────────────────────────────────────────────────
+   Direction: editorial but not stuffy · precise but not cold · warm paper, not corporate glass.
+   Primitive → semantic. Components only use semantic tokens. */
+:root{
+  --paper-50:#FBF9F4; --paper-100:#F3EFE6; --paper-200:#E9E3D6; --paper-300:#D8D1C3;
+  --ink-900:#1C1A17; --ink-700:#3E3A33; --ink-500:#6B645A;
+  --cobalt-600:#2F5BA8; --vermilion-600:#D9572B;
+
+  --surface:var(--paper-100); --surface-raised:var(--paper-50); --surface-sunk:var(--paper-200);
+  --text:var(--ink-900); --text-muted:var(--ink-500); --text-soft:var(--ink-700);
+  --rule:var(--paper-300); --focus:#1C1A17;
+  --series-developed:var(--cobalt-600); --series-emerging:var(--vermilion-600);
+  --accent:var(--vermilion-600);
+
+  --font-display:"Fraunces Variable","Fraunces",Georgia,"Times New Roman",serif;
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --text-xs:.75rem; --text-sm:.875rem; --text-base:1rem; --text-lg:1.2rem; --text-xl:1.44rem;
+  --text-2xl:clamp(1.7rem,1.2rem + 1.6vw,2.2rem); --text-hero:clamp(2.1rem,1.3rem + 3vw,3.6rem);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px;
+  --radius-s:4px; --radius-m:8px;
+  --dur-fast:150ms; --dur-med:320ms; --ease-out:cubic-bezier(.2,.7,.2,1); --ease-std:cubic-bezier(.4,0,.2,1);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --surface:#161A20; --surface-raised:#1E232B; --surface-sunk:#11151A;
+    --text:#ECE7DD; --text-muted:#9AA1AB; --text-soft:#C9C3B8; --rule:#2E3540; --focus:#ECE7DD;
+    --series-developed:#5B8BE0; --series-emerging:#E0693A; --accent:#E0693A;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--text);font:400 var(--text-base)/1.55 var(--font-ui);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums lining-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.kicker{font:400 var(--text-xs)/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0}
+
+/* ── Masthead ── */
+.masthead{padding-block:var(--space-6) var(--space-5);border-bottom:1px solid var(--rule)}
+.masthead h1{font:400 var(--text-hero)/1.04 var(--font-display);font-variation-settings:"opsz" 144,"SOFT" 30;letter-spacing:-.02em;margin:var(--space-3) 0 var(--space-4);max-width:22ch;text-wrap:balance}
+.masthead h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:var(--text-lg);line-height:1.5;color:var(--text-soft);max-width:60ch;margin:0}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5);margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--rule)}
+.figure .value{font:400 var(--text-2xl)/1.1 var(--font-display);font-variation-settings:"opsz" 72;display:block}
+.figure .label{font-size:var(--text-sm);color:var(--text-muted);display:block;margin-top:var(--space-1);max-width:30ch}
+.figure sup a{font-size:.7em;color:var(--accent);text-decoration:none}
+
+/* ── Controls ── */
+.controls{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.controls .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);padding-block:var(--space-3)}
+.group{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.group-label{font:400 var(--text-xs)/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--radius-m);padding:2px;background:var(--surface-raised)}
+.seg button{all:unset;cursor:pointer;font-size:var(--text-sm);padding:6px 11px;border-radius:6px;color:var(--text-soft);min-height:24px;line-height:24px;transition:background var(--dur-fast) var(--ease-std),color var(--dur-fast)}
+.seg button:hover{background:var(--surface-sunk);color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--surface);font-weight:500}
+.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.dot.dev{background:var(--series-developed)} .dot.emg{background:var(--series-emerging)}
+.search{position:relative}
+.search input{font:inherit;font-size:var(--text-sm);color:var(--text);background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 12px 8px 32px;width:190px;min-height:40px}
+.search input::placeholder{color:var(--text-muted)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.push{margin-left:auto}
+
+/* ── Layout ── */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--space-6);padding-block:var(--space-6) var(--space-8);align-items:start}
+.status-line{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-4)}
+.status-line p{margin:0;font-size:var(--text-sm);color:var(--text-muted)}
+.status-line strong{color:var(--text);font-weight:600}
+.key{display:flex;align-items:flex-end;gap:var(--space-4);font-size:var(--text-xs);color:var(--text-muted)}
+.key figure{margin:0;display:flex;align-items:flex-end;gap:10px}
+.key .k{display:flex;flex-direction:column;align-items:center;gap:3px}
+.key svg circle{fill:none;stroke:var(--text-muted);stroke-width:1}
+
+/* Grid of economies */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.grid li{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:var(--space-2) var(--space-2) var(--space-3);position:relative;transition:background var(--dur-fast) var(--ease-std)}
+.cell:hover{background:var(--surface-raised)}
+.cell:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cell[aria-current="true"]{background:var(--surface-raised);box-shadow:inset 0 -3px 0 var(--text)}
+.cell .rank{position:absolute;top:6px;left:8px;font:400 10px/1 var(--font-mono);color:var(--text-muted)}
+.cell svg{display:block;overflow:visible}
+.cell circle.mark{transition:r var(--dur-med) var(--ease-out),opacity var(--dur-fast)}
+.cell .name{font-size:var(--text-sm);line-height:1.25;text-align:center;margin-top:2px;min-height:2.5em;display:flex;align-items:flex-start;justify-content:center;text-wrap:balance}
+.cell .metric{font:500 var(--text-sm)/1.2 var(--font-ui);color:var(--text)}
+.cell .metric.na{color:var(--text-muted);font-weight:400}
+.mark.dev{fill:var(--series-developed)} .mark.emg{fill:var(--series-emerging)}
+.mark-ring{fill:none;stroke:var(--surface);stroke-width:2}
+.grid.dim .cell:not(:hover) circle.mark{opacity:.9}
+.empty{padding:var(--space-7) var(--space-5);text-align:center;color:var(--text-muted);border:1px dashed var(--rule);border-radius:var(--radius-m)}
+.empty button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+
+/* Table view */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--surface-raised)}
+table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
+thead th{position:sticky;top:0;background:var(--surface-raised);text-align:right;font-weight:500;color:var(--text-muted);padding:0;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th:first-child,thead th:nth-child(2){text-align:left}
+th button{all:unset;cursor:pointer;display:block;padding:10px 12px;width:100%;box-sizing:border-box}
+th button:hover{color:var(--text)} th[aria-sort] button{color:var(--text)}
+th button .unit{display:block;font:400 10px/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.05em}
+td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td:first-child,td:nth-child(2){text-align:left}
+tbody tr{cursor:pointer} tbody tr:hover{background:var(--surface-sunk)}
+tbody tr[aria-selected="true"]{background:var(--surface-sunk);box-shadow:inset 3px 0 0 var(--text)}
+td.na{color:var(--text-muted)}
+.table-tools{display:flex;justify-content:flex-end;margin-top:var(--space-3)}
+.btn{all:unset;cursor:pointer;font-size:var(--text-sm);border:1px solid var(--rule);border-radius:var(--radius-m);padding:7px 12px;background:var(--surface-raised)}
+.btn:hover{border-color:var(--text-muted)}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Detail panel */
+.panel{position:sticky;top:76px;background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-m);padding:var(--space-5);max-height:calc(100vh - 100px);overflow:auto}
+.panel h2{font:400 var(--text-xl)/1.15 var(--font-display);font-variation-settings:"opsz" 48;margin:var(--space-2) 0 var(--space-1)}
+.panel .market{font-size:var(--text-sm);color:var(--text-muted)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3)}
+.icon-btn{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--text-muted)}
+.icon-btn:hover{background:var(--surface-sunk);color:var(--text)}
+.icon-btn:focus-visible{outline:2px solid var(--focus)}
+.icon-btn[disabled]{opacity:.35;cursor:default}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-4);margin:var(--space-5) 0;padding:var(--space-4) 0;border-block:1px solid var(--rule)}
+.stat dt{font-size:var(--text-xs);color:var(--text-muted);line-height:1.35}
+.stat dd{margin:2px 0 0;font:400 var(--text-lg)/1.2 var(--font-display);font-variation-settings:"opsz" 36}
+.stat dd small{display:block;font:400 var(--text-xs)/1.35 var(--font-ui);color:var(--text-muted);margin-top:2px}
+.chart-block{margin-top:var(--space-5)}
+.chart-block h3{font:600 var(--text-sm)/1.3 var(--font-ui);margin:0}
+.chart-block p{margin:2px 0 var(--space-3);font-size:var(--text-xs);color:var(--text-muted)}
+.bars text{font:400 11px var(--font-ui);fill:var(--text-muted)}
+.bars text.v{fill:var(--text);font-weight:500}
+.bars line{stroke:var(--rule)}
+.bars rect.hit{fill:transparent}
+.bars rect.bar.dev{fill:var(--series-developed)} .bars rect.bar.emg{fill:var(--series-emerging)}
+.share{margin-top:var(--space-4)}
+.share-bar{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px;background:var(--surface)}
+.share-bar span{display:block;height:100%}
+.share-legend{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--text-muted);margin-top:6px}
+.toplist{list-style:none;padding:0;margin:var(--space-3) 0 0;counter-reset:t}
+.toplist li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule);font-size:var(--text-sm)}
+.toplist li::before{counter-increment:t;content:counter(t);font:400 11px var(--font-mono);color:var(--text-muted)}
+.toplist button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.toplist button:hover{text-decoration-color:currentColor}
+.hint{font-size:var(--text-sm);color:var(--text-muted);margin:0}
+.panel .close-mobile{display:none}
+
+/* Tooltip */
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--text);color:var(--surface);font-size:var(--text-xs);line-height:1.45;padding:8px 10px;border-radius:var(--radius-s);max-width:240px;opacity:0;transform:translateY(4px);transition:opacity var(--dur-fast),transform var(--dur-fast) var(--ease-out)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600;font-size:var(--text-sm)}
+
+/* Notes */
+.notes{border-top:1px solid var(--rule);padding-block:var(--space-7) var(--space-8);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-6)}
+.notes h2{font:400 var(--text-xl)/1.2 var(--font-display);margin:var(--space-2) 0 var(--space-3)}
+.notes p,.notes li{font-size:var(--text-sm);color:var(--text-soft);max-width:65ch}
+.notes ul{padding-left:1.1em;margin:0}
+.notes li{margin-bottom:var(--space-2)}
+.notes .flag{list-style:none;margin-left:-1.1em;border-left:3px solid var(--accent);padding-left:calc(1.1em - 3px)}
+footer{border-top:1px solid var(--rule);padding-block:var(--space-5);font-size:var(--text-xs);color:var(--text-muted)}
+
+/* Responsive */
+@media (max-width:1040px){
+  .stage{grid-template-columns:1fr}
+  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;max-height:72vh;border-radius:14px 14px 0 0;border-bottom:0;box-shadow:0 -12px 40px rgb(0 0 0 / .18);transform:translateY(105%);transition:transform var(--dur-med) var(--ease-out)}
+  .panel.open{transform:none}
+  .panel .close-mobile{display:grid}
+  .panel.overview{display:none}
+}
+@media (max-width:640px){
+  .controls .wrap{gap:var(--space-2)}
+  .search input{width:100%}
+  .search,.push{flex:1 1 100%;margin-left:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .key{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+}
+@media print{
+  .controls,.panel,.tip{display:none!important} .stage{display:block} body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="visually-hidden" href="#explorer">Skip to the explorer</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Moody's Analytics for Visa · 70 economies · 2015–2019</p>
+    <h1>Wider card use added <em id="h-total">$246bn</em> to GDP in four years</h1>
+    <p class="lede">Moody's Analytics modelled how rising card payments fed private consumption, and through it GDP and employment, in 70 countries and regions. Each circle below is one economy, sized by its four-year GDP gain.</p>
+    <div class="figures" id="figures"></div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Explorer controls">
+  <div class="wrap">
+    <div class="group" role="group" aria-labelledby="lbl-sort">
+      <span class="group-label" id="lbl-sort">Sort</span>
+      <div class="seg" id="sort-seg"></div>
+    </div>
+    <div class="group" role="group" aria-labelledby="lbl-market">
+      <span class="group-label" id="lbl-market">Market</span>
+      <div class="seg" id="market-seg"></div>
+    </div>
+    <div class="group push" role="group" aria-label="View">
+      <div class="seg" id="view-seg">
+        <button type="button" data-view="grid" aria-pressed="true">Circles</button>
+        <button type="button" data-view="table" aria-pressed="false">Table</button>
+      </div>
+    </div>
+    <label class="search">
+      <span class="visually-hidden">Find a country or region</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Find a country" autocomplete="off">
+    </label>
+  </div>
+</nav>
+
+<main class="wrap stage" id="explorer">
+  <section aria-labelledby="view-title">
+    <div class="status-line">
+      <p id="view-title" aria-live="polite"></p>
+      <div class="key" aria-hidden="true">
+        <figure id="size-key"></figure>
+        <span><span class="dot dev"></span>Developed</span>
+        <span><span class="dot emg"></span>Emerging</span>
+      </div>
+    </div>
+    <div id="view"></div>
+  </section>
+  <aside class="panel overview" id="panel" aria-live="polite" aria-label="Details"></aside>
+</main>
+
+<section class="wrap notes" id="notes" aria-label="Sources, methodology and data notes">
+  <div>
+    <p class="kicker">Sources</p>
+    <h2>Where the numbers come from</h2>
+    <ul>
+      <li>Economic impact: Moody's Analytics, <i>The Impact of Electronic Payments on Economic Growth</i> (2021), a study sponsored by Visa.</li>
+      <li>Happiness: Sustainable Development Solutions Network, <i>World Happiness Report</i> (2021).</li>
+      <li>Developed / emerging split: International Monetary Fund, <i>Fiscal Monitor: A Fair Shot</i> (2021). Economies the IMF lists as "in transition" are counted as emerging here, as in the source.</li>
+      <li>Population: World Bank, total population (2019); Taiwan from Index Mundi (2019).</li>
+      <li>Values retrieved from <a id="src-link" href="https://usa.visa.com/visa-everywhere/global-impact/moodys-graphic.html">Visa's published graphic</a> on <span id="retrieved"></span>. <a href="data/data.csv" id="csv-link">Download the data (CSV)</a>.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="kicker">Methodology</p>
+    <h2>How the effect was estimated</h2>
+    <p>The study treats "card penetration" as card spending's share of all consumer spending. It models real private consumption as a function of real disposable income, real interest rates and card penetration, pooling all 70 economies across 2015–2019 (360+ observations) in a pooled cross-section time-series regression. From that model it isolates the part of consumption, GDP and employment growth attributable to card use.</p>
+    <p>Where card use fell during the period, the model attributes a fall in consumption too; those figures indicate how much higher growth might have been. This is a model estimate, not a measured outcome, and the study was paid for by a card network.</p>
+  </div>
+  <div>
+    <p class="kicker">Data notes</p>
+    <h2>Read the numbers carefully</h2>
+    <ul>
+      <li><b>GDP gain</b> is the sum of four yearly figures (2016–2019) in US$ billions. Country totals add up to <span id="n-gdp"></span>, consistent with the headline $245bn.</li>
+      <li><b>% of GDP</b> is the source's average annual contribution as a share of each economy's GDP.</li>
+      <li class="flag"><b>Jobs</b> are the yearly average across 2016–2019. The source gives no unit; we read it as thousands of jobs, which makes the 70 economies sum to <span id="n-jobs"></span> a year. Visa's page claims 2.1 million a year. We can't reconcile the two from the published data, so treat job figures as indicative.</li>
+      <li>All values are rounded to two decimals in the source, so "$0.00bn" means less than $5m, not necessarily zero. No negative values appear in the published data.</li>
+      <li>Happiness scores are missing for <span id="n-na"></span>; they're shown as "n/a" and sorted last, never as zero.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">Independent rebuild of Visa's "Moody's graphic", for analysis and design review. Not affiliated with or endorsed by Visa or Moody's. Data © their respective owners.</div></footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script type="application/json" id="dataset">{"meta":{"title":"The impact of electronic payments on economic growth","study":"Moody's Analytics, 'The Impact of Electronic Payments on Economic Growth' (2021), sponsored by Visa","period":"2015–2019","years":[2016,2017,2018,2019],"source_url":"https://usa.visa.com/visa-everywhere/global-impact/moodys-graphic.html","retrieved":"2026-12-17","source_page_modified":"2023-08-03","units":{"gdp_bn":"US$ billions, cumulative 2016–2019","gdp_pct":"average annual contribution, % of GDP","gdp_by_year":"US$ billions per year","jobs_k":"thousand jobs, annual average 2016–2019 (unit inferred, see notes)","jobs_by_year":"thousand jobs per year","population":"people, 2019","happiness_score":"World Happiness Report 2021 score (0–10)","happiness_rank":"World Happiness Report 2021 rank"},"headline_claims":{"gdp_bn":245,"jobs_per_year_m":2.1}},"countries":[{"name":"Argentina","market":"Emerging","gdp_bn":1.17,"gdp_pct":0.05,"gdp_by_year":[0.11,0.32,0.39,0.35],"jobs_k":8.63,"jobs_by_year":[3.06,9.04,11.71,10.73],"population":44938712,"happiness_rank":57,"happiness_score":6.09},{"name":"Australia","market":"Developed","gdp_bn":4.16,"gdp_pct":0.08,"gdp_by_year":[1.11,0.93,1.31,0.8],"jobs_k":9.8,"jobs_by_year":[10.47,8.79,12.35,7.6],"population":25365745,"happiness_rank":11,"happiness_score":7.23},{"name":"Austria","market":"Developed","gdp_bn":0.88,"gdp_pct":0.05,"gdp_by_year":[0.14,0.29,0.28,0.16],"jobs_k":2.34,"jobs_by_year":[1.56,3.11,2.99,1.69],"population":8879920,"happiness_rank":10,"happiness_score":7.2},{"name":"Azerbaijan","market":"Emerging","gdp_bn":0.02,"gdp_pct":0.01,"gdp_by_year":[0.0,0.0,0.01,0.01],"jobs_k":0.61,"jobs_by_year":[0.0,0.0,1.57,0.87],"population":10024283,"happiness_rank":90,"happiness_score":5.17},{"name":"Belgium","market":"Developed","gdp_bn":0.05,"gdp_pct":0.0,"gdp_by_year":[0.05,0.0,0.0,0.0],"jobs_k":0.13,"jobs_by_year":[0.52,0.0,0.0,0.0],"population":11488980,"happiness_rank":20,"happiness_score":6.77},{"name":"Brazil","market":"Emerging","gdp_bn":3.35,"gdp_pct":0.05,"gdp_by_year":[0.84,0.82,0.85,0.84],"jobs_k":42.52,"jobs_by_year":[43.04,41.5,43.03,42.54],"population":211049519,"happiness_rank":35,"happiness_score":6.45},{"name":"Cambodia","market":"Emerging","gdp_bn":0.01,"gdp_pct":0.01,"gdp_by_year":[0.0,0.0,0.0,0.0],"jobs_k":1.04,"jobs_by_year":[0.77,0.74,1.51,1.15],"population":16486542,"happiness_rank":114,"happiness_score":5.0},{"name":"Canada","market":"Developed","gdp_bn":3.06,"gdp_pct":0.05,"gdp_by_year":[0.78,0.98,0.53,0.76],"jobs_k":8.62,"jobs_by_year":[8.93,11.05,5.93,8.58],"population":37593384,"happiness_rank":14,"happiness_score":7.11},{"name":"Chile","market":"Emerging","gdp_bn":0.5,"gdp_pct":0.05,"gdp_by_year":[0.05,0.14,0.2,0.12],"jobs_k":4.25,"jobs_by_year":[1.65,4.71,6.68,3.97],"population":18952035,"happiness_rank":43,"happiness_score":5.94},{"name":"China Mainland","market":"Emerging","gdp_bn":27.61,"gdp_pct":0.05,"gdp_by_year":[0.35,6.83,8.91,11.52],"jobs_k":398.37,"jobs_by_year":[22.94,423.64,517.44,629.46],"population":1397715000,"happiness_rank":84,"happiness_score":5.14},{"name":"Colombia","market":"Emerging","gdp_bn":0.78,"gdp_pct":0.06,"gdp_by_year":[0.13,0.17,0.26,0.2],"jobs_k":13.87,"jobs_by_year":[9.79,12.74,18.95,14.0],"population":50339443,"happiness_rank":52,"happiness_score":6.35},{"name":"Czech Republic","market":"Developed","gdp_bn":0.59,"gdp_pct":0.07,"gdp_by_year":[0.08,0.17,0.16,0.18],"jobs_k":3.74,"jobs_by_year":[2.26,4.26,4.06,4.37],"population":10671870,"happiness_rank":18,"happiness_score":null},{"name":"Denmark","market":"Developed","gdp_bn":1.39,"gdp_pct":0.11,"gdp_by_year":[0.37,0.74,0.14,0.13],"jobs_k":2.93,"jobs_by_year":[3.19,6.24,1.19,1.11],"population":5814422,"happiness_rank":2,"happiness_score":7.69},{"name":"Egypt","market":"Emerging","gdp_bn":0.17,"gdp_pct":0.01,"gdp_by_year":[0.05,0.05,0.04,0.04],"jobs_k":3.04,"jobs_by_year":[3.42,3.59,2.54,2.6],"population":100388076,"happiness_rank":132,"happiness_score":4.33},{"name":"Finland","market":"Developed","gdp_bn":0.76,"gdp_pct":0.08,"gdp_by_year":[0.06,0.12,0.31,0.28],"jobs_k":1.89,"jobs_by_year":[0.56,1.17,3.06,2.75],"population":5521606,"happiness_rank":1,"happiness_score":7.78},{"name":"France","market":"Developed","gdp_bn":5.04,"gdp_pct":0.05,"gdp_by_year":[0.96,0.92,1.66,1.5],"jobs_k":13.41,"jobs_by_year":[10.4,9.88,17.64,15.73],"population":67248926,"happiness_rank":21,"happiness_score":6.69},{"name":"Germany","market":"Developed","gdp_bn":6.11,"gdp_pct":0.04,"gdp_by_year":[0.64,1.6,2.09,1.77],"jobs_k":18.28,"jobs_by_year":[7.75,19.04,25.0,21.34],"population":83092962,"happiness_rank":13,"happiness_score":7.04},{"name":"Ghana","market":"Emerging","gdp_bn":0.0,"gdp_pct":0.0,"gdp_by_year":[0.0,0.0,0.01,0.0],"jobs_k":0.56,"jobs_by_year":[0.0,0.39,1.23,0.64],"population":30417858,"happiness_rank":95,"happiness_score":4.97},{"name":"Greece","market":"Developed","gdp_bn":2.47,"gdp_pct":0.31,"gdp_by_year":[0.61,0.79,0.61,0.45],"jobs_k":11.78,"jobs_by_year":[11.58,15.08,11.78,8.66],"population":10721582,"happiness_rank":68,"happiness_score":5.95},{"name":"Hong Kong, China","market":"Developed","gdp_bn":1.75,"gdp_pct":0.13,"gdp_by_year":[0.08,0.48,0.68,0.51],"jobs_k":5.05,"jobs_by_year":[0.92,5.63,7.76,5.9],"population":7507400,"happiness_rank":77,"happiness_score":5.66},{"name":"Hungary","market":"Emerging","gdp_bn":0.47,"gdp_pct":0.09,"gdp_by_year":[0.14,0.16,0.11,0.06],"jobs_k":4.01,"jobs_by_year":[4.96,5.58,3.49,2.0],"population":9771141,"happiness_rank":53,"happiness_score":6.0},{"name":"India","market":"Emerging","gdp_bn":5.07,"gdp_pct":0.05,"gdp_by_year":[1.1,1.28,1.16,1.52],"jobs_k":230.24,"jobs_by_year":[217.39,239.19,204.54,259.86],"population":1366417756,"happiness_rank":139,"happiness_score":3.25},{"name":"Indonesia","market":"Emerging","gdp_bn":0.19,"gdp_pct":0.0,"gdp_by_year":[0.01,0.02,0.09,0.07],"jobs_k":6.05,"jobs_by_year":[0.97,2.55,11.85,8.85],"population":270625567,"happiness_rank":82,"happiness_score":5.35},{"name":"Ireland","market":"Developed","gdp_bn":0.66,"gdp_pct":0.05,"gdp_by_year":[0.2,0.14,0.15,0.17],"jobs_k":1.1,"jobs_by_year":[1.44,0.96,0.95,1.05],"population":4934340,"happiness_rank":15,"happiness_score":7.26},{"name":"Israel","market":"Developed","gdp_bn":0.87,"gdp_pct":0.07,"gdp_by_year":[0.0,0.38,0.3,0.19],"jobs_k":2.55,"jobs_by_year":[0.0,4.46,3.51,2.22],"population":9054000,"happiness_rank":12,"happiness_score":7.33},{"name":"Italy","market":"Developed","gdp_bn":8.48,"gdp_pct":0.11,"gdp_by_year":[2.03,2.48,2.23,1.74],"jobs_k":25.69,"jobs_by_year":[24.73,29.9,27.03,21.1],"population":59729081,"happiness_rank":28,"happiness_score":6.45},{"name":"Japan","market":"Developed","gdp_bn":11.93,"gdp_pct":0.07,"gdp_by_year":[4.57,2.09,2.93,2.36],"jobs_k":43.25,"jobs_by_year":[65.94,29.92,42.56,34.57],"population":126264931,"happiness_rank":56,"happiness_score":5.91},{"name":"Jordan","market":"Emerging","gdp_bn":0.01,"gdp_pct":0.0,"gdp_by_year":[0.0,0.0,0.0,0.0],"jobs_k":0.07,"jobs_by_year":[0.17,0.0,0.0,0.11],"population":10101697,"happiness_rank":127,"happiness_score":4.45},{"name":"Kazakhstan","market":"Emerging","gdp_bn":0.05,"gdp_pct":0.01,"gdp_by_year":[0.0,0.01,0.03,0.01],"jobs_k":0.58,"jobs_by_year":[0.11,0.23,1.36,0.61],"population":18513673,"happiness_rank":45,"happiness_score":6.27},{"name":"Kenya","market":"Emerging","gdp_bn":0.04,"gdp_pct":0.01,"gdp_by_year":[0.0,0.0,0.02,0.02],"jobs_k":3.3,"jobs_by_year":[0.91,0.0,6.58,5.73],"population":52573967,"happiness_rank":121,"happiness_score":4.62},{"name":"Kuwait","market":"Emerging","gdp_bn":0.15,"gdp_pct":0.03,"gdp_by_year":[0.03,0.1,0.02,0.0],"jobs_k":0.76,"jobs_by_year":[0.62,2.01,0.47,0.0],"population":4207077,"happiness_rank":47,"happiness_score":6.11},{"name":"Lebanon","market":"Emerging","gdp_bn":0.08,"gdp_pct":0.04,"gdp_by_year":[0.01,0.02,0.02,0.03],"jobs_k":0.93,"jobs_by_year":[0.49,1.01,0.88,1.33],"population":6855709,"happiness_rank":123,"happiness_score":4.02},{"name":"Malaysia","market":"Emerging","gdp_bn":0.41,"gdp_pct":0.03,"gdp_by_year":[0.02,0.02,0.14,0.23],"jobs_k":4.3,"jobs_by_year":[0.76,0.69,6.16,9.57],"population":31949789,"happiness_rank":81,"happiness_score":5.43},{"name":"Mexico","market":"Emerging","gdp_bn":1.24,"gdp_pct":0.03,"gdp_by_year":[0.31,0.29,0.36,0.29],"jobs_k":13.38,"jobs_by_year":[13.18,12.37,15.31,12.66],"population":127575529,"happiness_rank":36,"happiness_score":6.43},{"name":"Morocco","market":"Emerging","gdp_bn":0.05,"gdp_pct":0.01,"gdp_by_year":[0.02,0.01,0.01,0.01],"jobs_k":1.24,"jobs_by_year":[1.62,0.9,1.19,1.26],"population":36471766,"happiness_rank":106,"happiness_score":5.06},{"name":"Myanmar","market":"Emerging","gdp_bn":0.0,"gdp_pct":0.0,"gdp_by_year":[0.0,0.0,0.0,0.0],"jobs_k":0.1,"jobs_by_year":[0.13,0.06,0.09,0.13],"population":54045422,"happiness_rank":126,"happiness_score":4.43},{"name":"Netherlands","market":"Developed","gdp_bn":1.43,"gdp_pct":0.04,"gdp_by_year":[0.7,0.23,0.22,0.28],"jobs_k":3.82,"jobs_by_year":[7.56,2.41,2.34,2.96],"population":17344874,"happiness_rank":5,"happiness_score":7.43},{"name":"New Zealand","market":"Developed","gdp_bn":0.75,"gdp_pct":0.1,"gdp_by_year":[0.27,0.15,0.2,0.13],"jobs_k":2.52,"jobs_by_year":[3.67,2.08,2.62,1.7],"population":4979300,"happiness_rank":9,"happiness_score":7.21},{"name":"Nigeria","market":"Emerging","gdp_bn":0.48,"gdp_pct":0.02,"gdp_by_year":[0.07,0.21,0.16,0.05],"jobs_k":13.11,"jobs_by_year":[7.08,22.17,17.64,5.53],"population":200963603,"happiness_rank":116,"happiness_score":4.36},{"name":"Norway","market":"Developed","gdp_bn":0.24,"gdp_pct":0.02,"gdp_by_year":[0.12,0.0,0.12,0.0],"jobs_k":0.41,"jobs_by_year":[0.82,0.0,0.81,0.0],"population":5347896,"happiness_rank":6,"happiness_score":7.44},{"name":"Oman","market":"Emerging","gdp_bn":0.07,"gdp_pct":0.02,"gdp_by_year":[0.03,0.04,0.0,0.0],"jobs_k":0.56,"jobs_by_year":[0.86,1.26,0.13,0.0],"population":4974992,"happiness_rank":null,"happiness_score":null},{"name":"Peru","market":"Emerging","gdp_bn":0.25,"gdp_pct":0.03,"gdp_by_year":[0.03,0.07,0.07,0.07],"jobs_k":4.93,"jobs_by_year":[2.77,5.42,5.79,5.76],"population":32510462,"happiness_rank":63,"happiness_score":6.0},{"name":"Philippines","market":"Emerging","gdp_bn":0.68,"gdp_pct":0.05,"gdp_by_year":[0.1,0.15,0.26,0.16],"jobs_k":19.2,"jobs_by_year":[12.89,17.25,29.2,17.47],"population":108116622,"happiness_rank":61,"happiness_score":6.27},{"name":"Poland","market":"Emerging","gdp_bn":2.15,"gdp_pct":0.1,"gdp_by_year":[0.41,0.5,0.64,0.6],"jobs_k":16.58,"jobs_by_year":[13.6,16.07,19.39,17.24],"population":37965475,"happiness_rank":44,"happiness_score":6.24},{"name":"Portugal","market":"Developed","gdp_bn":0.66,"gdp_pct":0.08,"gdp_by_year":[0.27,0.33,0.02,0.03],"jobs_k":3.57,"jobs_by_year":[5.93,7.2,0.45,0.71],"population":10286263,"happiness_rank":58,"happiness_score":6.1},{"name":"Puerto Rico","market":"Developed","gdp_bn":0.95,"gdp_pct":0.24,"gdp_by_year":[0.32,0.1,0.25,0.29],"jobs_k":2.38,"jobs_by_year":[3.14,0.97,2.45,2.97],"population":3193694,"happiness_rank":null,"happiness_score":null},{"name":"Qatar","market":"Emerging","gdp_bn":0.13,"gdp_pct":0.02,"gdp_by_year":[0.04,0.05,0.03,0.02],"jobs_k":0.41,"jobs_by_year":[0.49,0.61,0.32,0.2],"population":2832071,"happiness_rank":null,"happiness_score":null},{"name":"Russia","market":"Emerging","gdp_bn":9.08,"gdp_pct":0.16,"gdp_by_year":[1.72,2.17,3.62,1.57],"jobs_k":115.67,"jobs_by_year":[90.74,111.95,182.74,77.26],"population":144406261,"happiness_rank":76,"happiness_score":5.44},{"name":"Rwanda","market":"Emerging","gdp_bn":0.02,"gdp_pct":0.05,"gdp_by_year":[0.01,0.0,0.0,0.0],"jobs_k":2.94,"jobs_by_year":[8.55,1.3,1.91,0.0],"population":12626938,"happiness_rank":147,"happiness_score":3.27},{"name":"Saudi Arabia","market":"Emerging","gdp_bn":1.58,"gdp_pct":0.06,"gdp_by_year":[0.2,0.11,0.54,0.74],"jobs_k":7.77,"jobs_by_year":[3.88,2.18,10.39,14.64],"population":34268529,"happiness_rank":26,"happiness_score":6.56},{"name":"Serbia","market":"Emerging","gdp_bn":0.06,"gdp_pct":0.03,"gdp_by_year":[0.0,0.01,0.02,0.02],"jobs_k":0.88,"jobs_by_year":[0.0,0.89,1.07,1.54],"population":6945235,"happiness_rank":48,"happiness_score":6.24},{"name":"Singapore","market":"Developed","gdp_bn":1.08,"gdp_pct":0.08,"gdp_by_year":[0.32,0.11,0.4,0.25],"jobs_k":2.9,"jobs_by_year":[3.65,1.15,4.21,2.58],"population":5703569,"happiness_rank":32,"happiness_score":6.38},{"name":"Slovakia","market":"Developed","gdp_bn":0.41,"gdp_pct":0.11,"gdp_by_year":[0.14,0.14,0.04,0.08],"jobs_k":2.74,"jobs_by_year":[3.9,3.9,0.97,2.19],"population":5454147,"happiness_rank":34,"happiness_score":6.24},{"name":"South Africa","market":"Emerging","gdp_bn":0.82,"gdp_pct":0.06,"gdp_by_year":[0.05,0.13,0.46,0.18],"jobs_k":10.3,"jobs_by_year":[2.52,6.45,23.14,9.07],"population":58558267,"happiness_rank":103,"happiness_score":5.04},{"name":"South Korea","market":"Developed","gdp_bn":9.63,"gdp_pct":0.15,"gdp_by_year":[4.13,3.66,0.97,0.87],"jobs_k":41.4,"jobs_by_year":[72.16,62.8,16.17,14.46],"population":25666158,"happiness_rank":62,"happiness_score":5.9},{"name":"Spain","market":"Developed","gdp_bn":6.49,"gdp_pct":0.13,"gdp_by_year":[0.21,1.88,2.44,1.95],"jobs_k":24.13,"jobs_by_year":[3.2,27.92,36.34,29.08],"population":47133521,"happiness_rank":27,"happiness_score":6.46},{"name":"Sri Lanka","market":"Emerging","gdp_bn":0.06,"gdp_pct":0.02,"gdp_by_year":[0.0,0.02,0.02,0.02],"jobs_k":1.44,"jobs_by_year":[0.29,2.04,1.64,1.79],"population":21803000,"happiness_rank":129,"happiness_score":4.21},{"name":"Sweden","market":"Developed","gdp_bn":1.78,"gdp_pct":0.08,"gdp_by_year":[0.5,0.31,0.64,0.32],"jobs_k":4.2,"jobs_by_year":[4.8,2.93,6.09,2.99],"population":10278887,"happiness_rank":7,"happiness_score":7.4},{"name":"Switzerland","market":"Developed","gdp_bn":0.14,"gdp_pct":0.0,"gdp_by_year":[0.03,0.0,0.08,0.02],"jobs_k":0.21,"jobs_by_year":[0.21,0.0,0.51,0.12],"population":8575280,"happiness_rank":3,"happiness_score":7.69},{"name":"Taiwan","market":"Developed","gdp_bn":1.82,"gdp_pct":0.08,"gdp_by_year":[0.5,0.53,0.48,0.31],"jobs_k":9.04,"jobs_by_year":[10.35,10.51,9.44,5.86],"population":23577460,"happiness_rank":24,"happiness_score":6.54},{"name":"Thailand","market":"Emerging","gdp_bn":0.43,"gdp_pct":0.02,"gdp_by_year":[0.09,0.09,0.17,0.07],"jobs_k":9.19,"jobs_by_year":[8.5,8.06,14.35,5.83],"population":69625581,"happiness_rank":54,"happiness_score":6.02},{"name":"Tunisia","market":"Emerging","gdp_bn":0.01,"gdp_pct":0.0,"gdp_by_year":[0.0,0.0,0.0,0.0],"jobs_k":0.16,"jobs_by_year":[0.07,0.0,0.3,0.25],"population":11694721,"happiness_rank":122,"happiness_score":4.32},{"name":"Turkey","market":"Emerging","gdp_bn":2.77,"gdp_pct":0.07,"gdp_by_year":[0.36,0.6,1.31,0.5],"jobs_k":20.04,"jobs_by_year":[11.03,17.31,37.76,14.05],"population":83429607,"happiness_rank":104,"happiness_score":4.87},{"name":"Uganda","market":"Emerging","gdp_bn":0.02,"gdp_pct":0.01,"gdp_by_year":[0.0,0.0,0.01,0.01],"jobs_k":1.92,"jobs_by_year":[0.7,0.0,3.76,3.21],"population":44269587,"happiness_rank":119,"happiness_score":4.95},{"name":"Ukraine","market":"Emerging","gdp_bn":0.24,"gdp_pct":0.06,"gdp_by_year":[0.06,0.06,0.06,0.06],"jobs_k":10.0,"jobs_by_year":[11.32,9.93,9.6,9.16],"population":44386203,"happiness_rank":110,"happiness_score":4.7},{"name":"United Arab Emirates","market":"Emerging","gdp_bn":0.62,"gdp_pct":0.04,"gdp_by_year":[0.21,0.09,0.14,0.17],"jobs_k":2.71,"jobs_by_year":[3.79,1.6,2.46,2.99],"population":9770526,"happiness_rank":25,"happiness_score":6.71},{"name":"United Kingdom","market":"Developed","gdp_bn":18.82,"gdp_pct":0.15,"gdp_by_year":[4.96,5.15,5.38,3.33],"jobs_k":49.71,"jobs_by_year":[52.73,54.37,56.75,35.01],"population":66836327,"happiness_rank":17,"happiness_score":7.16},{"name":"United States","market":"Developed","gdp_bn":91.46,"gdp_pct":0.12,"gdp_by_year":[22.69,23.73,29.44,15.6],"jobs_k":183.62,"jobs_by_year":[185.2,191.69,234.54,123.07],"population":328329953,"happiness_rank":19,"happiness_score":6.94},{"name":"Uruguay","market":"Emerging","gdp_bn":0.59,"gdp_pct":0.25,"gdp_by_year":[0.15,0.05,0.13,0.26],"jobs_k":3.96,"jobs_by_year":[4.0,1.44,3.48,6.9],"population":3461731,"happiness_rank":31,"happiness_score":6.6},{"name":"Vietnam","market":"Emerging","gdp_bn":0.62,"gdp_pct":0.07,"gdp_by_year":[0.15,0.09,0.21,0.16],"jobs_k":38.16,"jobs_by_year":[40.73,24.09,51.43,36.39],"population":96462108,"happiness_rank":79,"happiness_score":5.47}]}</script>
+<script>
+(() => {
+'use strict';
+const DATA = JSON.parse(document.getElementById('dataset').textContent);
+const C = DATA.countries.map((c, i) => ({ ...c, id: slug(c.name) }));
+const YEARS = DATA.meta.years;
+const $ = (s, el = document) => el.querySelector(s);
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ── Formatting (en-GB style separators; tabular numerals via CSS) ── */
+const nf = (d) => new Intl.NumberFormat('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = {
+  bn: (v) => '$' + nf(v >= 10 ? 1 : 2).format(v) + 'bn',
+  pct: (v) => nf(2).format(v) + '%',
+  jobs: (v) => v >= 1000 ? nf(2).format(v / 1000) + 'm' : nf(v >= 100 ? 0 : 1).format(v) + 'k',
+  pop: (v) => v >= 1e9 ? nf(2).format(v / 1e9) + 'bn' : v >= 1e6 ? nf(1).format(v / 1e6) + 'm' : nf(0).format(v),
+  happy: (v) => v == null ? 'n/a' : nf(2).format(v),
+};
+
+/* ── Metric definitions: one source of truth for sort, labels, units ── */
+const METRICS = {
+  gdp_bn:   { label: 'GDP gain',  unit: 'US$ bn, 2016–19', get: c => c.gdp_bn, f: fmt.bn, dir: -1, long: 'four-year GDP gain' },
+  gdp_pct:  { label: '% of GDP',  unit: 'avg per year',    get: c => c.gdp_pct, f: fmt.pct, dir: -1, long: 'share of GDP (average per year)' },
+  jobs_k:   { label: 'Jobs',      unit: 'k per year',      get: c => c.jobs_k, f: v => fmt.jobs(v), dir: -1, long: 'jobs supported (average per year)' },
+  population:{ label: 'Population',unit: '2019',           get: c => c.population, f: fmt.pop, dir: -1, long: 'Population' },
+  happiness_score:{ label: 'Happiness', unit: 'WHR score 0–10', get: c => c.happiness_score, f: fmt.happy, dir: -1, long: 'World Happiness score' },
+  name:     { label: 'A–Z',       unit: '',                get: c => c.name, f: v => v, dir: 1, long: 'Name' },
+};
+const SORT_ORDER = ['gdp_bn','gdp_pct','jobs_k','population','happiness_score','name'];
+const MARKETS = { all: 'All', Developed: 'Developed', Emerging: 'Emerging' };
+
+/* ── State, mirrored in the URL hash so any view can be shared ── */
+const state = { sort: 'gdp_bn', market: 'all', q: '', view: 'grid', sel: null };
+function readHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (METRICS[p.get('sort')]) state.sort = p.get('sort');
+  if (MARKETS[p.get('market')]) state.market = p.get('market');
+  if (['grid','table'].includes(p.get('view'))) state.view = p.get('view');
+  state.q = p.get('q') || '';
+  state.sel = C.find(c => c.id === p.get('c'))?.id || null;
+}
+function writeHash(){
+  const p = new URLSearchParams();
+  if (state.sort !== 'gdp_bn') p.set('sort', state.sort);
+  if (state.market !== 'all') p.set('market', state.market);
+  if (state.view !== 'grid') p.set('view', state.view);
+  if (state.q) p.set('q', state.q);
+  if (state.sel) p.set('c', state.sel);
+  const h = p.toString();
+  history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+}
+
+/* ── Derived figures ── */
+const total = C.reduce((a, c) => a + c.gdp_bn, 0);
+const totalJobs = C.reduce((a, c) => a + c.jobs_k, 0);
+const maxGdp = Math.max(...C.map(c => c.gdp_bn));
+const rankOf = {}; // rank per metric, nulls excluded
+for (const k of ['gdp_bn','gdp_pct','jobs_k','population','happiness_score']) {
+  const s = C.filter(c => METRICS[k].get(c) != null).sort((a, b) => METRICS[k].get(b) - METRICS[k].get(a));
+  rankOf[k] = new Map(s.map((c, i) => [c.id, i + 1]));
+}
+const byMarket = m => C.filter(c => c.market === m).reduce((a, c) => a + c.gdp_bn, 0);
+const devTotal = byMarket('Developed'), emgTotal = byMarket('Emerging');
+
+/* Masthead figures */
+$('#h-total').textContent = '$' + Math.round(total) + 'bn';
+const naList = C.filter(c => c.happiness_score == null).map(c => c.name);
+$('#figures').innerHTML = `
+  <div class="figure"><span class="value num">$${nf(1).format(total)}bn</span><span class="label">added to GDP across 70 economies, 2016–2019</span></div>
+  <div class="figure"><span class="value num">${nf(0).format(Math.round(devTotal / total * 100))}%</span><span class="label">of that went to developed markets; ${C.filter(c=>c.market==='Developed').length} of the 70</span></div>
+  <div class="figure"><span class="value num">${nf(0).format(Math.round(C.find(c=>c.name==='United States').gdp_bn / total * 100))}%</span><span class="label">to the United States alone, the largest single share</span></div>
+  <div class="figure"><span class="value num">≈${nf(1).format(totalJobs / 1000)}m<sup><a href="#notes" aria-label="See data note on jobs">*</a></sup></span><span class="label">jobs a year by the country figures; Visa's page says 2.1m</span></div>`;
+$('#n-gdp').textContent = '$' + nf(1).format(total) + 'bn';
+$('#n-jobs').textContent = 'about ' + nf(2).format(totalJobs / 1000) + ' million';
+$('#n-na').textContent = naList.join(', ');
+$('#retrieved').textContent = new Date(DATA.meta.retrieved + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/* ── Controls ── */
+const sortSeg = $('#sort-seg');
+sortSeg.innerHTML = SORT_ORDER.map(k => `<button type="button" data-sort="${k}" aria-pressed="false">${METRICS[k].label}</button>`).join('');
+const marketSeg = $('#market-seg');
+marketSeg.innerHTML = Object.entries(MARKETS).map(([k, v]) => {
+  const n = k === 'all' ? C.length : C.filter(c => c.market === k).length;
+  const dot = k === 'Developed' ? '<span class="dot dev" aria-hidden="true"></span>' : k === 'Emerging' ? '<span class="dot emg" aria-hidden="true"></span>' : '';
+  return `<button type="button" data-market="${k}" aria-pressed="false">${dot}${v} <span class="num" style="opacity:.6">${n}</span></button>`;
+}).join('');
+sortSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.sort = b.dataset.sort; update(true); } });
+marketSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.market = b.dataset.market; update(true); } });
+$('#view-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.view = b.dataset.view; update(false); } });
+let qTimer; const qInput = $('#q');
+qInput.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = qInput.value.trim(); update(true); }, 250); });
+
+/* ── Size key (small → large, values labelled) ── */
+const R_MAX = 46, R_MIN = 2.5, BOX = 100;
+const r = v => Math.max(R_MIN, Math.sqrt(v / maxGdp) * R_MAX); // area ∝ value
+(function sizeKey(){
+  const vals = [1, 10, 50];
+  $('#size-key').innerHTML = vals.map(v => {
+    const rr = r(v); const d = rr * 2 + 2;
+    return `<span class="k"><svg width="${d}" height="${d}"><circle cx="${d/2}" cy="${d/2}" r="${rr}"/></svg><span class="num">$${v}bn</span></span>`;
+  }).join('') + '<span style="align-self:center;max-width:9ch;line-height:1.3">Circle area = GDP gain</span>';
+})();
+
+/* ── Filtering & sorting ── */
+function visible(){
+  const q = state.q.toLowerCase();
+  const m = METRICS[state.sort];
+  return C.filter(c => (state.market === 'all' || c.market === state.market) && (!q || c.name.toLowerCase().includes(q)))
+    .sort((a, b) => {
+      const va = m.get(a), vb = m.get(b);
+      if (va == null && vb == null) return a.name.localeCompare(b.name);
+      if (va == null) return 1; if (vb == null) return -1; // missing always last
+      if (state.sort === 'name') return va.localeCompare(vb);
+      return (vb - va) || a.name.localeCompare(b.name);
+    });
+}
+
+/* ── Grid view ── */
+let gridEl = null; const cellEls = new Map();
+function buildGrid(){
+  gridEl = document.createElement('ul'); gridEl.className = 'grid'; gridEl.setAttribute('role', 'list');
+  for (const c of C) {
+    const li = document.createElement('li'); li.dataset.id = c.id;
+    const cls = c.market === 'Developed' ? 'dev' : 'emg';
+    const rr = r(c.gdp_bn);
+    li.innerHTML = `<button type="button" class="cell" data-id="${c.id}">
+      <span class="rank num" aria-hidden="true"></span>
+      <svg width="${BOX}" height="${BOX}" viewBox="0 0 ${BOX} ${BOX}" aria-hidden="true">
+        <circle class="mark ${cls}" cx="${BOX/2}" cy="${BOX/2}" r="${rr}"/>
+      </svg>
+      <span class="name">${c.name}</span>
+      <span class="metric num"></span>
+    </button>`;
+    cellEls.set(c.id, li);
+    gridEl.appendChild(li);
+  }
+  gridEl.addEventListener('click', e => { const b = e.target.closest('.cell'); if (b) select(b.dataset.id, true); });
+  gridEl.addEventListener('pointerover', e => { const b = e.target.closest('.cell'); if (b && e.pointerType === 'mouse') showTip(b, C.find(c => c.id === b.dataset.id)); });
+  gridEl.addEventListener('pointerout', e => { if (e.target.closest('.cell')) hideTip(); });
+  gridEl.addEventListener('focusin', e => { const b = e.target.closest('.cell'); if (b && b.matches(':focus-visible')) showTip(b, C.find(c => c.id === b.dataset.id)); });
+  gridEl.addEventListener('focusout', hideTip);
+}
+function renderGrid(list, animate){
+  if (!gridEl) buildGrid();
+  const view = $('#view');
+  if (gridEl.parentNode !== view) { view.replaceChildren(gridEl); animate = false; }
+  // FLIP: record positions, reorder, then play the move
+  const first = new Map();
+  if (animate && !reduceMotion.matches) for (const [id, li] of cellEls) if (li.isConnected) first.set(id, li.getBoundingClientRect());
+  const m = METRICS[state.sort];
+  const showMetric = state.sort === 'name' ? METRICS.gdp_bn : m;
+  const frag = document.createDocumentFragment();
+  list.forEach((c, i) => {
+    const li = cellEls.get(c.id);
+    const btn = li.firstElementChild;
+    const v = showMetric.get(c);
+    const mEl = btn.querySelector('.metric');
+    mEl.textContent = v == null ? 'n/a' : showMetric.f(v);
+    mEl.classList.toggle('na', v == null);
+    btn.querySelector('.rank').textContent = state.sort === 'name' ? '' : (v == null ? '–' : i + 1);
+    btn.setAttribute('aria-current', state.sel === c.id ? 'true' : 'false');
+    btn.setAttribute('aria-label', `${c.name}, ${c.market.toLowerCase()} market. GDP gain ${fmt.bn(c.gdp_bn)}${state.sort !== 'gdp_bn' && state.sort !== 'name' ? `; ${m.long} ${v == null ? 'not available' : m.f(v)}` : ''}. Show details.`);
+    frag.appendChild(li);
+  });
+  for (const [id, li] of cellEls) if (!list.some(c => c.id === id)) li.remove();
+  gridEl.appendChild(frag);
+  if (first.size) {
+    for (const c of list) {
+      const li = cellEls.get(c.id), a = first.get(c.id); if (!a) continue;
+      const b = li.getBoundingClientRect(); const dx = a.left - b.left, dy = a.top - b.top;
+      if (!dx && !dy) continue;
+      li.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    }
+  }
+}
+
+/* ── Table view ── */
+const COLS = [
+  { k: 'name', h: 'Country / region', u: '' },
+  { k: 'market', h: 'Market', u: '', nosort: true },
+  { k: 'gdp_bn', h: 'GDP gain', u: 'US$ bn, 2016–19' },
+  { k: 'gdp_pct', h: '% of GDP', u: 'avg per year' },
+  { k: 'jobs_k', h: 'Jobs', u: 'thousand / yr' },
+  { k: 'population', h: 'Population', u: '2019' },
+  { k: 'happiness_score', h: 'Happiness', u: 'WHR 2021' },
+];
+function renderTable(list){
+  const th = COLS.map(col => {
+    const sorted = state.sort === col.k;
+    const aria = sorted ? ` aria-sort="${col.k === 'name' ? 'ascending' : 'descending'}"` : '';
+    const inner = `${col.h}${sorted ? (col.k === 'name' ? ' ↑' : ' ↓') : ''}<span class="unit">${col.u || '&nbsp;'}</span>`;
+    return `<th scope="col"${aria}>${col.nosort ? `<span style="display:block;padding:10px 12px">${inner}</span>` : `<button type="button" data-sort="${col.k}">${inner}</button>`}</th>`;
+  }).join('');
+  const rows = list.map(c => `<tr data-id="${c.id}" aria-selected="${state.sel === c.id}">
+    <th scope="row" style="text-align:left;font-weight:500;padding:8px 12px;border-bottom:1px solid var(--rule)">${c.name}</th>
+    <td><span class="dot ${c.market === 'Developed' ? 'dev' : 'emg'}" aria-hidden="true"></span>${c.market}</td>
+    <td class="num">${nf(2).format(c.gdp_bn)}</td>
+    <td class="num">${nf(2).format(c.gdp_pct)}</td>
+    <td class="num">${nf(2).format(c.jobs_k)}</td>
+    <td class="num">${nf(0).format(c.population)}</td>
+    <td class="num ${c.happiness_score == null ? 'na' : ''}">${fmt.happy(c.happiness_score)}</td></tr>`).join('');
+  $('#view').innerHTML = `<div class="table-wrap"><table><caption class="visually-hidden">Estimated economic effect of card payments by economy, 2016–2019. Sorted by ${METRICS[state.sort].long}.</caption><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="table-tools"><button type="button" class="btn" id="dl">Download these ${list.length} rows (CSV)</button></div>`;
+  $('#view thead').addEventListener('click', e => { const b = e.target.closest('button[data-sort]'); if (b) { state.sort = b.dataset.sort; update(false); } });
+  $('#view tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) select(tr.dataset.id, true); });
+  $('#dl').addEventListener('click', () => downloadCSV(list));
+}
+function downloadCSV(list){
+  const head = ['name','market','gdp_bn_2016_19','gdp_pct_avg',...YEARS.map(y=>'gdp_bn_'+y),'jobs_k_avg',...YEARS.map(y=>'jobs_k_'+y),'population_2019','happiness_rank','happiness_score'];
+  const q = s => /[",]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  const lines = [head.join(','), ...list.map(c => [q(c.name), c.market, c.gdp_bn, c.gdp_pct, ...c.gdp_by_year, c.jobs_k, ...c.jobs_by_year, c.population, c.happiness_rank ?? '', c.happiness_score ?? ''].join(','))];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }));
+  a.download = 'card-payments-growth-' + state.market.toLowerCase() + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ── Tooltip ── */
+const tip = $('#tip');
+function showTip(el, c){
+  tip.innerHTML = `<b>${c.name}</b><br>${c.market} market<br>GDP gain ${fmt.bn(c.gdp_bn)} · ${fmt.pct(c.gdp_pct)} of GDP a year<br>${fmt.jobs(c.jobs_k)} jobs a year · rank ${rankOf.gdp_bn.get(c.id)} of 70`;
+  const b = el.getBoundingClientRect();
+  tip.classList.add('on');
+  const t = tip.getBoundingClientRect();
+  let x = b.left + b.width / 2 - t.width / 2; x = Math.max(8, Math.min(innerWidth - t.width - 8, x));
+  let y = b.top - t.height - 6; if (y < 70) y = b.bottom + 6;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+
+/* ── Bar chart (zero-based, one series, direct value labels on 4 bars) ── */
+function bars(values, f, cls, title){
+  const W = 330, H = 150, padT = 22, padB = 24, padL = 4, gap = 14;
+  const max = Math.max(...values, 0) || 1;
+  const bw = (W - padL * 2 - gap * (values.length - 1)) / values.length;
+  const y = v => padT + (H - padT - padB) * (1 - v / max);
+  let s = `<svg class="bars" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}: ${values.map((v,i)=>YEARS[i]+' '+f(v)).join(', ')}">`;
+  s += `<line x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}"/>`;
+  values.forEach((v, i) => {
+    const x = padL + i * (bw + gap), top = y(v), h = (H - padB) - top;
+    if (h > 0.5) {
+      const rr = Math.min(4, h, bw / 2);
+      s += `<path class="bar-p" d="M${x},${H - padB}V${top + rr}Q${x},${top} ${x + rr},${top}H${x + bw - rr}Q${x + bw},${top} ${x + bw},${top + rr}V${H - padB}Z" fill="var(--series-${cls === 'dev' ? 'developed' : 'emerging'})"/>`;
+    }
+    s += `<text class="v num" x="${x + bw / 2}" y="${top - 6}" text-anchor="middle">${f(v)}</text>`;
+    s += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${YEARS[i]}</text>`;
+  });
+  return s + '</svg>';
+}
+
+/* ── Panel ── */
+const panel = $('#panel');
+function renderPanel(list){
+  const c = C.find(x => x.id === state.sel);
+  if (!c) {
+    panel.classList.add('overview'); panel.classList.remove('open');
+    const top = [...C].sort((a, b) => b.gdp_bn - a.gdp_bn).slice(0, 5);
+    const topShare = top.reduce((a, x) => a + x.gdp_bn, 0) / total;
+    panel.innerHTML = `<p class="kicker">Overview</p>
+      <h2>Gains are concentrated</h2>
+      <p class="hint">Five economies account for ${Math.round(topShare * 100)}% of the ${fmt.bn(total)}. Measured against their own size, the picture changes: sort by <button type="button" class="linkish" data-go="gdp_pct" style="all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--text)">% of GDP</button> to see Greece, Uruguay and Puerto Rico lead.</p>
+      <div class="share" role="img" aria-label="Developed markets ${fmt.bn(devTotal)} (${Math.round(devTotal/total*100)}%), emerging markets ${fmt.bn(emgTotal)} (${Math.round(emgTotal/total*100)}%)">
+        <div class="share-bar"><span style="width:${devTotal / total * 100}%;background:var(--series-developed)"></span><span style="flex:1;background:var(--series-emerging)"></span></div>
+        <div class="share-legend"><span><span class="dot dev"></span>Developed ${fmt.bn(devTotal)}</span><span><span class="dot emg"></span>Emerging ${fmt.bn(emgTotal)}</span></div>
+      </div>
+      <ol class="toplist">${top.map(x => `<li><button type="button" data-id="${x.id}">${x.name}</button><span class="num">${fmt.bn(x.gdp_bn)}</span></li>`).join('')}</ol>
+      <p class="hint" style="margin-top:var(--space-4)">Select any economy for its year-by-year figures.</p>`;
+    panel.querySelectorAll('.toplist button').forEach(b => b.addEventListener('click', () => select(b.dataset.id, true)));
+    panel.querySelector('[data-go]').addEventListener('click', () => { state.sort = 'gdp_pct'; update(true); });
+    return;
+  }
+  panel.classList.remove('overview');
+  const cls = c.market === 'Developed' ? 'dev' : 'emg';
+  const idx = list.findIndex(x => x.id === c.id);
+  const prev = idx > 0 ? list[idx - 1] : null, next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  const hr = c.happiness_score == null
+    ? `n/a<small>${c.happiness_rank ? `ranked ${c.happiness_rank} in WHR, score not published here` : 'not covered by the report'}</small>`
+    : `${fmt.happy(c.happiness_score)}<small>rank ${c.happiness_rank} worldwide</small>`;
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div><p class="kicker"><span class="dot ${cls}" aria-hidden="true"></span>${c.market} market</p><h2 id="panel-title" tabindex="-1">${c.name}</h2></div>
+      <div style="display:flex;gap:2px">
+        <button type="button" class="icon-btn" data-nav="prev" ${prev ? '' : 'disabled'} aria-label="${prev ? 'Previous: ' + prev.name : 'No previous'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="icon-btn" data-nav="next" ${next ? '' : 'disabled'} aria-label="${next ? 'Next: ' + next.name : 'No next'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="icon-btn" data-nav="close" aria-label="Close details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>GDP gain, 2016–19</dt><dd class="num">${fmt.bn(c.gdp_bn)}<small>rank ${rankOf.gdp_bn.get(c.id)} of 70</small></dd></div>
+      <div class="stat"><dt>Share of GDP, avg per year</dt><dd class="num">${fmt.pct(c.gdp_pct)}<small>rank ${rankOf.gdp_pct.get(c.id)} of 70</small></dd></div>
+      <div class="stat"><dt>Jobs supported, avg per year</dt><dd class="num">${fmt.jobs(c.jobs_k)}<small>rank ${rankOf.jobs_k.get(c.id)} of 70 · unit inferred</small></dd></div>
+      <div class="stat"><dt>Population, 2019</dt><dd class="num">${fmt.pop(c.population)}<small>${nf(0).format(c.population)}</small></dd></div>
+      <div class="stat"><dt>Happiness score, 2021</dt><dd class="num">${hr}</dd></div>
+      <div class="stat"><dt>Share of the 70-economy total</dt><dd class="num">${nf(1).format(c.gdp_bn / total * 100)}%<small>of ${fmt.bn(total)}</small></dd></div>
+    </dl>
+    <div class="chart-block"><h3>GDP gain by year</h3><p>US$ billions</p>${bars(c.gdp_by_year, v => '$' + nf(2).format(v), cls, 'GDP gain by year, US$ billions')}</div>
+    <div class="chart-block"><h3>Jobs supported by year</h3><p>Thousands of jobs (unit inferred)</p>${bars(c.jobs_by_year, v => nf(v >= 100 ? 0 : 1).format(v), cls, 'Jobs by year, thousands')}</div>`;
+  panel.querySelector('[data-nav=prev]')?.addEventListener('click', () => prev && select(prev.id, false));
+  panel.querySelector('[data-nav=next]')?.addEventListener('click', () => next && select(next.id, false));
+  panel.querySelector('[data-nav=close]').addEventListener('click', () => { const id = state.sel; select(null); focusCell(id); });
+  panel.classList.add('open');
+}
+function focusCell(id){ const el = state.view === 'grid' ? cellEls.get(id)?.firstElementChild : document.querySelector(`tr[data-id="${id}"]`); el?.focus({ preventScroll: false }); }
+function select(id, moveFocus){
+  state.sel = state.sel === id && moveFocus ? null : id;
+  update(false);
+  if (state.sel && moveFocus && matchMedia('(max-width:1040px)').matches) $('#panel-title')?.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sel) { const id = state.sel; select(null); focusCell(id); } });
+
+/* ── Update cycle ── */
+function update(animate){
+  const list = visible();
+  sortSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === state.sort));
+  marketSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.market === state.market));
+  $('#view-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+  if (qInput.value.trim() !== state.q) qInput.value = state.q;
+  const m = METRICS[state.sort];
+  const scope = state.market === 'all' ? '' : ' ' + state.market.toLowerCase();
+  $('#view-title').innerHTML = `Showing <strong>${list.length}</strong> of 70${scope} economies${state.q ? ` matching “${escapeHTML(state.q)}”` : ''} · ${state.sort === 'name' ? 'alphabetical' : `sorted by ${m.long.charAt(0).toLowerCase() + m.long.slice(1)}, highest first`}`;
+  $('.key').style.visibility = state.view === 'grid' ? 'visible' : 'hidden';
+  if (!list.length) {
+    $('#view').innerHTML = `<div class="empty">No economies match “${escapeHTML(state.q)}”${scope ? ` in${scope} markets` : ''}. <button type="button" id="clear">Clear the search</button></div>`;
+    $('#clear').addEventListener('click', () => { state.q = ''; state.market = 'all'; update(false); qInput.focus(); });
+  } else if (state.view === 'grid') renderGrid(list, animate);
+  else renderTable(list);
+  renderPanel(list);
+  writeHash();
+}
+function escapeHTML(s){ return s.replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch])); }
+
+readHash();
+update(false);
+addEventListener('hashchange', () => { readHash(); update(false); });
+})();
+</script>
+</body>
+</html>

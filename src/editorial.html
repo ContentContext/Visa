@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impact of Electronic Payments</title>
+<meta name="description" content="How much did wider card use add to GDP and jobs in 70 countries and regions? Moody's Analytics data for 2015–2019.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/700.css">
+<style>
+/* ─────────────────────────────────────────────────────────────────────
+   Direction C · Calm editorial — Material 3 structure, the piece's own look.
+   Tokens follow M3 roles (surface / on-surface / primary / secondary-container…);
+   values come from the navy gradient + gold of the original design.
+   ───────────────────────────────────────────────────────────────────── */
+:root{
+  --bg-from:#031D40; --bg-to:#122D98; --rule:#C8921A;
+  --gold:#F2A900;                         /* tertiary: title, emphasis */
+  --primary:#B8C4FF; --on-primary:#10205C;
+  --sec-container:#2B3F8F; --on-sec-container:#DCE1FF;
+  --on-surface:#E3E5F7; --on-surface-var:#C4C8E6; --muted:#9AA3CC;
+  --outline:#8E93B8; --outline-var:#2E3A66; --divider:#22336A;
+  --card:rgb(5 18 52 / .5); --sheet:#1B2B66; --sheet-inner:#10205C; --menu:#23399C;
+  --tooltip:#DCE1FF; --on-tooltip:#10205C;
+  --axis:#B9B9B9; --grid:#EEEEEE;
+  --font:"Myriad Pro","Source Sans 3","Source Sans Pro",system-ui,sans-serif;
+  /* M3 motion */
+  --ease-std:cubic-bezier(.2,0,0,1); --ease-dec:cubic-bezier(.05,.7,.1,1); --ease-acc:cubic-bezier(.3,0,.8,.15);
+  --d-short:150ms; --d-med:300ms; --d-long:450ms;
+  --shadow-2:0 6px 18px rgb(0 0 0 / .4); --shadow-3:0 12px 36px rgb(0 0 0 / .5);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;overflow-x:hidden;background:linear-gradient(90deg,var(--bg-from),var(--bg-to)) fixed;color:var(--on-surface);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,6.5vw,96px)}
+.rule{height:6px;background:var(--rule)}
+
+/* State layers (M3): 8% hover, 12% focus/press */
+.sl{position:relative;isolation:isolate}
+.sl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transition:opacity var(--d-short) var(--ease-std);pointer-events:none;z-index:-1}
+.sl:hover::after{opacity:.08}.sl:active::after,.sl:focus-visible::after{opacity:.12}
+
+/* Buttons & chips */
+.btn-text{all:unset;cursor:pointer;height:40px;padding:0 14px;border-radius:3px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--primary)}
+.btn-text:focus-visible{outline:2px solid var(--gold)}
+.btn-filled{all:unset;cursor:pointer;height:48px;padding:0 26px;border-radius:3px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;background:var(--gold);color:#2A1B00}
+.btn-filled:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn-outline{all:unset;cursor:pointer;height:40px;padding:0 18px;border-radius:3px;border:1px solid var(--outline);display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--primary)}
+.btn-outline[disabled]{opacity:.38;cursor:default}
+.btn-outline:focus-visible{outline:2px solid var(--gold)}
+.icon-btn{all:unset;cursor:pointer;width:48px;height:48px;border-radius:3px;display:grid;place-items:center;color:var(--on-surface)}
+.icon-btn:focus-visible{outline:2px solid var(--gold)}
+.chip{all:unset;cursor:pointer;height:36px;padding:0 14px;border-radius:2px;border:1px solid var(--outline);display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap;transition:background var(--d-short) var(--ease-std),border-color var(--d-short)}
+.chip[aria-pressed="true"],.chip.tonal{background:var(--sec-container);border-color:var(--sec-container);color:var(--on-sec-container)}
+.chip .chk{width:0;overflow:hidden;transition:width var(--d-short) var(--ease-std)}
+.chip[aria-pressed="true"] .chk{width:16px}
+.chip:focus-visible{outline:2px solid var(--gold)}
+
+/* ═════════════ Story intro (scroll-driven, never autoplays) ═════════════ */
+.story-top{display:flex;justify-content:space-between;align-items:center;padding-top:24px}
+.story-top p{margin:0;font-size:22px;font-weight:300;color:var(--gold)}
+.story{position:relative;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.chapters{position:fixed;left:clamp(8px,2.4vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;transition:opacity var(--d-med)}
+.chapters.gone{opacity:0;pointer-events:none}
+.chapters button{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center}
+.chapters button span{display:block;width:10px;height:10px;border-radius:1px;background:#46558F;transition:height var(--d-med) var(--ease-dec),background var(--d-med)}
+.chapters button.done span{background:var(--primary)}
+.chapters button[aria-current="step"] span{height:36px;width:12px;border-radius:1px;background:var(--gold)}
+.chapters button:focus-visible{outline:2px solid var(--gold);border-radius:2px}
+.chapter{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:12vh 0}
+.chapter .k{margin:0;font-size:14px;font-weight:600;letter-spacing:2px;color:var(--primary)}
+.chapter h2{margin:16px 0 0;font-size:clamp(34px,3.8vw,54px);line-height:1.08;font-weight:300;letter-spacing:-.6px}
+.chapter h2 em{font-style:normal;color:var(--gold);font-weight:600}
+.chapter p.body{margin:24px 0 0;font-size:19px;line-height:1.55;font-weight:300;color:var(--on-surface-var)}
+.chapter .note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fact{padding:14px 18px;border-radius:3px;background:rgb(184 196 255 / .12)}
+.fact small{display:block;font-size:13px;color:var(--on-surface-var)}
+.fact b{font-size:24px;font-weight:600}
+.stage-col{position:relative}
+.stage{position:sticky;top:12vh;height:76vh;min-height:460px;border-radius:4px;background:var(--card);border:1px solid var(--outline-var);overflow:hidden}
+.scene{position:absolute;inset:0;padding:28px 32px;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);transition:opacity var(--d-long) var(--ease-std),transform var(--d-long) var(--ease-dec);pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene figcaption{font-size:16px;font-weight:600}
+.scene figcaption span{font-weight:400;color:var(--on-surface-var)}
+.scene svg{flex:1;width:100%;min-height:0}
+.scene text{font-family:var(--font)}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s var(--ease-std)}
+.scene.on .draw{stroke-dashoffset:0}
+.pt{opacity:0;transition:opacity .4s}
+.scene.on .pt{opacity:1}
+.scene.on .pt:nth-of-type(2){transition-delay:.5s}.scene.on .pt:nth-of-type(3){transition-delay:1s}.scene.on .pt:nth-of-type(4){transition-delay:1.5s}.scene.on .pt:nth-of-type(5){transition-delay:2s}
+.grow{transform-box:fill-box;transform-origin:center;transform:scale(.2);opacity:0;transition:transform .9s var(--ease-dec),opacity .5s}
+.scene.on .grow{transform:none;opacity:1}
+.scene.on .grow.d1{transition-delay:.15s}.scene.on .grow.d2{transition-delay:.3s}
+.dotfield circle{transition:opacity .6s var(--ease-std),transform .8s var(--ease-dec);transform-box:fill-box;transform-origin:center}
+.scene:not(.on) .dotfield circle{opacity:0;transform:scale(.3)}
+.cta-scene{justify-content:center;align-items:center;text-align:center;gap:18px}
+.cta-scene p{margin:0;max-width:30ch;font-size:20px;font-weight:300;color:var(--on-surface-var)}
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0!important}.scene,.grow,.pt,.dotfield circle{transition:none!important}}
+
+/* ═════════════ Explorer ═════════════ */
+.explorer{padding-top:24px;scroll-margin-top:0}
+.key{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--on-surface-var);padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgb(184 196 255 / .14)}
+.key .sw{display:inline-block;width:14px;height:14px;border-radius:7px;vertical-align:-2px;margin-right:8px}
+.key .kc{display:inline-flex;align-items:center;gap:10px}
+.key .kb{display:inline-flex;align-items:center;gap:4px}
+.key .kb i{display:block;border-radius:50%;border:1px solid var(--on-surface-var)}
+.sw.dev{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .5)}
+.sw.emg{background:rgb(255 255 255 / .3);border:1px solid #fff}
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,rgb(3 29 64 / .96),rgb(18 45 152 / .96));backdrop-filter:blur(8px);margin-inline:calc(50% - 50vw);padding:18px calc(max(0px, (100vw - 1440px) / 2) + clamp(20px,6.5vw,96px)) 0;border-bottom:1px solid transparent;transition:border-color var(--d-med),box-shadow var(--d-med)}
+.bar.stuck{border-bottom-color:rgb(184 196 255 / .14);box-shadow:0 8px 24px rgb(0 0 0 / .25)}
+h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);line-height:1.15;transition:font-size var(--d-med) var(--ease-std)}
+.bar.stuck h1{font-size:clamp(22px,1.8vw,26px)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0}
+.seg{display:inline-flex;height:36px;border:1px solid var(--outline);border-radius:3px;overflow:hidden}
+.tab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:0 16px;font-weight:600;font-size:14px;color:var(--on-surface);transition:background var(--d-short) var(--ease-std),color var(--d-short)}
+.tab + .tab{border-left:1px solid var(--outline)}
+.tab[aria-selected="true"]{background:var(--gold);color:#2A1B00}
+.tab:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.vr{width:1px;height:24px;background:var(--outline-var);margin:0 6px}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(300px,100%);height:44px;padding:0 16px;border-radius:3px;background:rgb(184 196 255 / .12);color:var(--on-surface-var)}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--on-surface);font-size:15px}
+.search input::placeholder{color:var(--on-surface-var)}
+.search:focus-within{outline:2px solid var(--gold)}
+
+.menu-wrap{position:relative}
+.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:280px;padding:8px;border-radius:3px;background:var(--menu);box-shadow:var(--shadow-3);list-style:none;margin:0;transform-origin:top left;opacity:0;transform:scale(.92) translateY(-4px);transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.menu.on{opacity:1;transform:none}
+.menu[hidden]{display:none}
+.menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 14px;border-radius:2px;font-size:15px}
+.menu button[aria-checked="true"]{background:var(--sec-container);color:var(--on-sec-container);font-weight:600}
+.menu button .tick{margin-left:auto;visibility:hidden}
+.menu button[aria-checked="true"] .tick{visibility:visible}
+.menu button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+.panel{border-radius:4px;background:var(--card);border:1px solid var(--outline-var);padding:22px clamp(14px,2vw,28px) 28px;margin:6px 0 80px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.panel{margin-top:10px}
+.panel-head b{font-weight:600}
+.panel-head span{color:var(--on-surface-var)}
+.view{transition:opacity var(--d-med) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.view.out-l{opacity:0;transform:translateX(-30px)}.view.out-r{opacity:0;transform:translateX(30px)}
+
+/* Bubble field */
+.field{position:relative;margin-top:10px}
+.bub{all:unset;cursor:pointer;position:absolute;left:0;top:0;width:var(--pitch);display:flex;flex-direction:column;align-items:center;transition:transform var(--d-long) var(--ease-std),opacity var(--d-med)}
+.bub .disc{display:grid;place-items:center;height:130px}
+.bub .c{display:grid;place-items:center;border-radius:50%;transition:transform var(--d-short) var(--ease-std),box-shadow var(--d-short)}
+.bub.emg .c{background:rgb(255 255 255 / .3);border:1px solid #fff}
+.bub.dev .c{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .45)}
+.bub:hover .c,.bub:focus-visible .c{transform:scale(1.06);box-shadow:0 0 0 6px rgb(242 169 0 / .35)}
+.bub.dev:hover .c,.bub.dev:focus-visible .c{background:rgb(0 0 0 / .5);border-color:#fff}
+.bub.emg:hover .c,.bub.emg:focus-visible .c{background:rgb(255 255 255 / .5)}
+.bub.active .c{box-shadow:0 0 0 6px var(--gold)}
+.bub .c::after{content:"";width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
+.row .av i{display:grid;place-items:center}
+.row .av i::after{content:"";width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
+.bub .nm{font-size:15px;text-align:center;line-height:1.2;max-width:100%;padding:0 4px}
+.bub .v{font-size:14px;color:var(--on-surface-var)}
+.bub:hover .nm,.bub:focus-visible .nm,.bub.active .nm{font-weight:700}
+.bub:focus-visible{outline:none}
+
+.tip{position:fixed;z-index:40;width:260px;padding:16px 18px;border-radius:3px;background:var(--tooltip);color:var(--on-tooltip);box-shadow:var(--shadow-3);pointer-events:none;opacity:0;transform:translateY(6px) scale(.98);transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:16px}
+.tip .s{font-size:14px;margin-top:2px}
+.tip .mini{display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px;border-bottom:2px solid var(--on-tooltip)}
+.tip .mini div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;font-size:12px;font-weight:600}
+.tip .mini i{display:block;width:100%;background:#23399C;border-radius:1px 1px 0 0}
+.tip .yrs{display:flex;gap:8px;font-size:12px;margin-top:4px}.tip .yrs span{flex:1;text-align:center}
+.tip .hint{font-size:12px;margin-top:10px;opacity:.75}
+
+/* Index list */
+.list{list-style:none;margin:10px 0 0;padding:0}
+.row{all:unset;cursor:pointer;box-sizing:border-box;display:grid;grid-template-columns:34px 56px minmax(0,1fr) minmax(80px,240px) 104px;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 16px;border-bottom:1px solid var(--divider);border-radius:2px;transition:transform var(--d-long) var(--ease-std),background var(--d-short)}
+.row:hover{background:rgb(255 255 255 / .05)}
+.row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.row.active{background:rgb(184 196 255 / .16)}
+.row .rk{font-size:14px;color:var(--muted)}
+.row .av{width:56px;height:56px;display:grid;place-items:center}
+.row .av i{display:block;border-radius:50%}
+.row .t{display:flex;flex-direction:column;min-width:0}
+.row .t b{font-size:17px;font-weight:600}
+.row .t span{font-size:14px;color:var(--on-surface-var);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .track{height:8px;border-radius:1px;background:rgb(184 196 255 / .12);overflow:hidden}
+.row .track i{display:block;height:100%;border-radius:1px;background:var(--primary);transform-origin:left;transform:scaleX(var(--w));animation:grow var(--d-long) var(--ease-dec) both;animation-delay:inherit}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.list.anim .row{animation:fadeup var(--d-med) var(--ease-dec) both}
+.row .val{text-align:right;font-size:17px;font-weight:600}
+.row .val.na{color:var(--muted);font-weight:400}
+.list-note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.empty{padding:60px 20px;text-align:center;color:var(--on-surface-var)}
+
+/* Bottom sheet */
+.scrim{position:fixed;inset:0;z-index:50;background:rgb(2 14 40 / .5);opacity:0;pointer-events:none;transition:opacity var(--d-med) var(--ease-std)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;left:50%;bottom:0;width:min(1248px,100%);height:min(680px,92vh);transform:translate(-50%,105%);border-radius:4px 4px 0 0;background:var(--sheet);box-shadow:var(--shadow-3);padding:0 clamp(18px,3vw,36px) 24px;transition:transform var(--d-long) var(--ease-dec),height var(--d-long) var(--ease-dec);overflow:auto;overscroll-behavior:contain}
+.sheet.on{transform:translate(-50%,0)}
+.sheet.full{height:88vh}
+.sheet.dragging{transition:none}
+.handle{all:unset;cursor:grab;display:block;width:100%;height:30px;position:sticky;top:0;background:var(--sheet);z-index:1;touch-action:none}
+.handle::before{content:"";display:block;width:40px;height:3px;border-radius:1px;background:var(--outline);margin:14px auto 0}
+.handle:focus-visible::before{background:var(--gold)}
+.sh-sentence{margin:0 0 22px;max-width:62ch;font-size:clamp(19px,1.7vw,24px);line-height:1.45;font-weight:300}
+.sh-sentence b{font-weight:600;color:#fff}
+.sh-sentence b.g{color:var(--gold)}
+.sh-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sh-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid rgb(184 196 255 / .16)}
+.sh-pos{font-size:13px;color:var(--muted);text-align:center}
+.nb{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 20px 0 12px;border-radius:3px;background:rgb(184 196 255 / .08);transition:background var(--d-short) var(--ease-std)}
+.nb:hover{background:rgb(184 196 255 / .14)}
+.nb.next{padding:0 12px 0 20px}
+.nb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nb[disabled]{opacity:.38;cursor:default}
+.nb .o{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;color:#fff;transition:transform var(--d-short) var(--ease-std)}
+.nb:hover .o{transform:translateX(-2px)}.nb.next:hover .o{transform:translateX(2px)}
+.nb .o.dev{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .5)}
+.nb .o.emg{background:rgb(255 255 255 / .3);border:1px solid #fff}
+.nb .lbl,.nb .num{display:flex;flex-direction:column;line-height:1.2}
+.nb .lbl small{font-size:11px;font-weight:600;letter-spacing:1.2px;color:var(--muted)}
+.nb .lbl b{font-size:16px;font-weight:600}
+.nb .num b{font-size:15px;font-weight:600}
+.nb .num span{font-size:13px;color:var(--on-surface-var)}
+.nb .vl{width:1px;height:32px;background:rgb(184 196 255 / .3)}
+.nb.next .lbl,.nb.next .num{text-align:right}
+.sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sh-close{flex:none;margin:2px -8px 0 0;z-index:2}
+.sh-top{position:relative;z-index:2}
+.chartcard{margin:0;padding:18px 20px;border-radius:3px;background:var(--sheet-inner)}
+.chartcard figcaption{font-size:15px;font-weight:600}
+.chartcard figcaption span{font-weight:400;color:var(--on-surface-var)}
+.chartcard svg{display:block;width:100%;height:auto;margin-top:8px}
+.chartcard text{font-family:var(--font)}
+.chartcard .b{fill:var(--primary);transition:transform var(--d-long) var(--ease-dec);transform-box:fill-box;transform-origin:bottom}
+.sheet:not(.on) .chartcard .b{transform:scaleY(0)}
+
+/* Dialog */
+.dialog{position:fixed;z-index:70;left:50%;top:50%;width:min(620px,calc(100% - 32px));max-height:min(80vh,760px);overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;border-radius:4px;background:var(--sheet);box-shadow:var(--shadow-3);padding:28px 30px;transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.dialog.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.dialog h2{margin:0;font-size:24px;font-weight:400}
+.dialog h3{margin:22px 0 8px;font-size:14px;font-weight:600;letter-spacing:1px;color:var(--gold)}
+.dialog p{margin:0 0 12px;font-size:15px;line-height:1.6;font-weight:300;color:var(--on-surface-var)}
+.dialog .foot{display:flex;justify-content:flex-end;margin-top:12px}
+
+footer{padding:0 0 40px;font-size:13px;color:var(--muted)}
+footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* State-layer anchor: declared after the `all:unset` button styles so it always wins */
+.sl.sl{position:relative;isolation:isolate}
+.row.sl,.bub.sl{position:relative}
+
+@media (max-width:900px){
+  .story{grid-template-columns:1fr}
+  .stage-col{order:-1;position:sticky;top:0;z-index:2;height:52vh}
+  .stage{top:8px;height:calc(52vh - 16px);min-height:0}
+  .chapter{min-height:80vh;padding:6vh 0}
+  .chapters{display:none}
+  .sh-charts{grid-template-columns:1fr}
+  .sh-nav{flex-wrap:wrap}.sh-pos{order:3;width:100%}
+  .nb .num,.nb .vl{display:none}
+  .row{grid-template-columns:22px 36px minmax(0,1fr) auto;gap:10px;padding:8px 6px}
+  .row .av{width:36px;height:36px}.row .av i{max-width:36px;max-height:36px}
+  .row .track{display:none}
+  .search{margin-left:0;width:100%}
+  .vr{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:150ms!important;transition-delay:0s!important;animation:none!important}.bub,.row{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="rule" aria-hidden="true"></div>
+
+<!-- ═══ Story ═══ -->
+<div class="wrap">
+  <div class="story-top">
+    <p>The Impact of Electronic Payments</p>
+    <a class="btn-text sl" href="#explorer" id="skip">Skip to explorer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</div>
+<nav class="chapters" id="dots" aria-label="Story chapters"></nav>
+<main class="wrap">
+  <section class="story" aria-label="Story">
+    <div id="chapters">
+      <article class="chapter" data-scene="0">
+        <p class="k">CHAPTER 01 OF 05</p>
+        <h2>How do electronic payments contribute to economic growth?</h2>
+        <p class="body">Moody’s Analytics, in a study sponsored by Visa, modelled how rising card use fed private consumption, and through it GDP and jobs, in 70 countries and regions between 2015 and 2019.</p>
+        <p class="note">Scroll to read on, or skip straight to the explorer.</p>
+      </article>
+      <article class="chapter" data-scene="1">
+        <p class="k">CHAPTER 02 OF 05</p>
+        <h2>Card payments added <em id="c2-total">$245bn</em> to GDP in four years</h2>
+        <p class="body" id="c2-body"></p>
+        <div class="facts" id="c2-facts"></div>
+      </article>
+      <article class="chapter" data-scene="2">
+        <p class="k">CHAPTER 03 OF 05</p>
+        <h2>That growth is equivalent to <em>2.1 million</em> jobs a year</h2>
+        <p class="body">Each circle is a million jobs, the figure Visa publishes for the study. China, India, the United States and Russia account for most of them.</p>
+        <p class="note" id="c3-note"></p>
+      </article>
+      <article class="chapter" data-scene="3">
+        <p class="k">CHAPTER 04 OF 05</p>
+        <h2>Three-quarters went to <em>developed</em> markets</h2>
+        <p class="body" id="c4-body"></p>
+      </article>
+      <article class="chapter" data-scene="4">
+        <p class="k">CHAPTER 05 OF 05</p>
+        <h2>Now explore all <em>70 economies</em></h2>
+        <p class="body">Compare them as circles sized by their gain, or as a ranked index. Order by GDP, jobs, population or happiness, and open any country for its year-by-year figures.</p>
+      </article>
+    </div>
+    <div class="stage-col">
+      <div class="stage" aria-hidden="true">
+        <figure class="scene" data-scene="0"><svg viewBox="0 0 600 440" class="dotfield" id="sc0"></svg></figure>
+        <figure class="scene" data-scene="1"><figcaption>GDP added, cumulative <span>· US$bn, sum of the 70 economies</span></figcaption><svg viewBox="0 0 600 440" id="sc1"></svg></figure>
+        <figure class="scene" data-scene="2"><figcaption>Jobs a year <span>· one circle = 1 million</span></figcaption><svg viewBox="0 0 600 440" id="sc2"></svg></figure>
+        <figure class="scene" data-scene="3"><figcaption>GDP added by market <span>· circle area = US$bn, 2016–2019</span></figcaption><svg viewBox="0 0 600 440" id="sc3"></svg></figure>
+        <figure class="scene cta-scene" data-scene="4"><svg viewBox="0 0 600 220" class="dotfield" id="sc4" style="flex:none;height:auto;max-height:46%"></svg><p>Every country and region in the study, sized by what card payments added.</p><a class="btn-filled" href="#explorer" tabindex="-1">Explore the data</a></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Explorer ═══ -->
+  <section class="explorer" id="explorer" aria-labelledby="ex-title">
+    <div class="bar" id="bar">
+      <h1 id="ex-title" tabindex="-1" style="outline:none">The Impact of Electronic Payments</h1>
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="View">
+          <button class="tab sl" role="tab" id="tab-data" aria-controls="panel" aria-selected="true" data-view="data"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><circle cx="17.5" cy="7" r="3"/><circle cx="16" cy="17" r="4"/><circle cx="5.5" cy="19" r="2"/></svg>Data</button>
+          <button class="tab sl" role="tab" id="tab-index" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="index"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="3" height="3"/><rect x="8" y="5" width="13" height="3"/><rect x="3" y="11" width="3" height="3"/><rect x="8" y="11" width="10" height="3"/><rect x="3" y="17" width="3" height="3"/><rect x="8" y="17" width="7" height="3"/></svg>Index</button>
+        </div>
+        <span class="vr" aria-hidden="true"></span>
+        <div class="menu-wrap">
+          <button class="chip tonal sl" id="order-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="order-menu"><span id="order-label">Order by: A – Z</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+          <ul class="menu" id="order-menu" role="menu" aria-label="Order by" hidden></ul>
+        </div>
+        <button class="chip sl" aria-pressed="false" data-market="Developed"><svg class="chk" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Developed</button>
+        <button class="chip sl" aria-pressed="false" data-market="Emerging"><svg class="chk" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Developing</button>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Find a country</span><input id="q" type="search" placeholder="Find a country" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-data">
+      <div class="key" aria-label="Key"><span><span class="sw dev" aria-hidden="true"></span>Developed</span><span><span class="sw emg" aria-hidden="true"></span>Developing</span><span class="kc"><span class="kb" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:14px;height:14px"></i><i style="width:22px;height:22px"></i></span>Circle area = GDP gain, 2016–19</span></div>
+      <div class="panel-head"><b id="sort-title">A – Z</b><span id="showing" aria-live="polite"></span></div>
+      <div class="view" id="view"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Source: Moody’s Analytics for Visa (2021), retrieved from Visa’s published graphic on <span id="retrieved"></span>. <button type="button" id="src-btn">Sources and methodology</button></footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name" aria-hidden="true"></section>
+<section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-hidden="true"></section>
+
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+(() => {
+'use strict';
+const DATA = JSON.parse(document.getElementById('dataset').textContent);
+const YEARS = DATA.meta.years, Y0 = YEARS[0], Y1 = YEARS[YEARS.length - 1];
+const short = n => n.replace('China Mainland', 'China').replace('Hong Kong, China', 'Hong Kong');
+const C = DATA.countries.map(c => ({ ...c, id: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label: short(c.name), dev: c.market === 'Developed' }));
+const $ = s => document.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const nf = d => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const bn = v => '$' + nf(2).format(v) + 'bn';
+const total = C.reduce((a, c) => a + c.gdp_bn, 0);
+const devT = C.filter(c => c.dev).reduce((a, c) => a + c.gdp_bn, 0), emgT = total - devT;
+const yearTotals = YEARS.map((_, i) => C.reduce((a, c) => a + c.gdp_by_year[i], 0));
+const maxGdp = Math.max(...C.map(c => c.gdp_bn));
+const svgNS = 'http://www.w3.org/2000/svg';
+$('#retrieved').textContent = new Date(DATA.meta.retrieved + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/* ═════════ Story ═════════ */
+const HEAD_BN = DATA.meta.headline_claims.gdp_bn, HEAD_JOBS = DATA.meta.headline_claims.jobs_per_year_m;
+const big = yearTotals.indexOf(Math.max(...yearTotals));
+$('#c2-body').textContent = `Adding up the 70 country figures gives ${bn(total)}, in line with Visa’s headline of $${HEAD_BN}bn. The gain grew each year to ${YEARS[big]}, then eased in ${Y1}.`;
+$('#c2-facts').innerHTML = `<div class="fact"><small>Biggest year</small><b>${YEARS[big]} · $${nf(1).format(yearTotals[big])}bn</b></div><div class="fact"><small>Largest share</small><b>US · ${Math.round(C.find(c => c.name === 'United States').gdp_bn / total * 100)}%</b></div>`;
+$('#c3-note').textContent = `Note: the per-country job figures in the published data add up to about ${nf(1).format(C.reduce((a, c) => a + c.jobs_k, 0) / 1000)} million a year (read as thousands; the source gives no unit).`;
+const nDev = C.filter(c => c.dev).length;
+$('#c4-body').textContent = `${nDev} developed economies took ${bn(devT)}, ${Math.round(devT / total * 100)}% of the total; the ${C.length - nDev} developing economies took ${bn(emgT)}. As a share of their own GDP, though, the spread is narrower: Greece, Uruguay and Puerto Rico gained most.`;
+
+function el(tag, attrs, parent){ const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function txt(x, y, s, attrs, parent){ const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
+// scene 0 & 4: all 70 bubbles, packed loosely by a seeded spiral
+function dotField(svg, w, h, scale){
+  const list = [...C].sort((a, b) => b.gdp_bn - a.gdp_bn);
+  list.forEach((c, i) => {
+    const r = Math.max(2.5, Math.sqrt(c.gdp_bn / maxGdp) * 46 * scale), a = i * 2.39996, d = Math.sqrt(i) * 25 * scale;
+    const cx = w / 2 + Math.cos(a) * d * 1.5, cy = h / 2 + Math.sin(a) * d, st = `transition-delay:${Math.min(i * 12, 700)}ms`;
+    el('circle', { cx, cy, r, fill: c.dev ? 'rgb(0 0 0 / .3)' : 'rgb(255 255 255 / .3)', stroke: '#fff', 'stroke-opacity': c.dev ? .45 : 1, style: st }, svg);
+    if (r > 4) el('circle', { cx, cy, r: 1, fill: '#fff', 'fill-opacity': .5, style: st }, svg);
+  });
+}
+dotField($('#sc0'), 600, 440, 1);
+dotField($('#sc4'), 600, 220, .55);
+// scene 1: cumulative line
+(function(){
+  const s = $('#sc1'); let cum = 0;
+  const pts = yearTotals.map((v, i) => (cum += v, { v: cum, yr: YEARS[i] }));
+  const x = i => 110 + i * 150, y = v => 380 - v / 300 * 330;
+  [0, 100, 200, 300].forEach(v => { el('line', { x1: 56, x2: 590, y1: y(v), y2: y(v), stroke: '#EEEEEE', 'stroke-opacity': v ? .2 : 1, 'stroke-width': v ? 1 : 2 }, s); txt(44, y(v) + 4, v ? '$' + v + 'bn' : '0', { 'text-anchor': 'end', 'font-size': 13, fill: '#B9B9B9' }, s); });
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(p.v)).join(' ');
+  el('path', { d: d + ` L${x(3)} 380 L${x(0)} 380 Z`, fill: '#B8C4FF', 'fill-opacity': .14 }, s);
+  el('path', { d, fill: 'none', stroke: '#B8C4FF', 'stroke-width': 3, class: 'draw' }, s);
+  pts.forEach((p, i) => { const g = el('g', { class: 'pt' }, s); el('circle', { cx: x(i), cy: y(p.v), r: 6, fill: '#031D40', stroke: '#B8C4FF', 'stroke-width': 3 }, g); txt(x(i), y(p.v) - 16, '$' + nf(1).format(p.v) + 'bn', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#E3E5F7' }, g); txt(x(i), 412, p.yr, { 'text-anchor': 'middle', 'font-size': 14, fill: '#C4C8E6' }, s); });
+})();
+// scene 2: one circle per million jobs, last one partial
+(function(){
+  const s = $('#sc2'), n = Math.ceil(HEAD_JOBS), R = 70, gap = 180, x0 = 300 - (n - 1) * gap / 2;
+  for (let i = 0; i < n; i++) {
+    const f = Math.min(1, HEAD_JOBS - i), cx = x0 + i * gap, g = el('g', { class: 'grow d' + i }, s);
+    if (f < 1) {
+      const cp = el('clipPath', { id: 'jp' }, el('defs', {}, s)); el('rect', { x: cx - R, y: 200 - R, width: 2 * R * f, height: 2 * R }, cp);
+      el('circle', { cx, cy: 200, r: R, fill: 'none', stroke: '#fff', 'stroke-dasharray': '3 5', 'stroke-opacity': .8 }, g);
+      el('circle', { cx, cy: 200, r: R, fill: 'rgb(255 255 255 / .3)', stroke: '#fff', 'clip-path': 'url(#jp)' }, g);
+    } else el('circle', { cx, cy: 200, r: R, fill: 'rgb(255 255 255 / .3)', stroke: '#fff' }, g);
+    if (f >= 1) el('circle', { cx, cy: 200, r: 1.25, fill: '#fff', 'fill-opacity': .5 }, g);
+    txt(cx, 310, f < 1 ? '+' + nf(1).format(f) + ' million' : (i + 1) + ' million', { 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#E3E5F7' }, s);
+  }
+})();
+// scene 3: developed vs developing, area ∝ $bn
+(function(){
+  const s = $('#sc3'), R = 150, rD = R, rE = R * Math.sqrt(emgT / devT);
+  const gd = el('g', { class: 'grow' }, s); el('circle', { cx: 210, cy: 200, r: rD, fill: 'rgb(0 0 0 / .3)', stroke: '#fff', 'stroke-opacity': .45 }, gd);
+  const ge = el('g', { class: 'grow d1' }, s); el('circle', { cx: 470, cy: 200 + rD - rE, r: rE, fill: 'rgb(255 255 255 / .3)', stroke: '#fff' }, ge);
+  txt(210, 196, bn(devT), { 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 600, fill: '#F2A900' }, s);
+  txt(210, 222, `Developed · ${nDev}`, { 'text-anchor': 'middle', 'font-size': 15, fill: '#E3E5F7' }, s);
+  txt(470, 200 + rD - rE - 4, bn(emgT), { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 600, fill: '#E3E5F7' }, s);
+  txt(470, 200 + rD - rE + 20, `Developing · ${C.length - nDev}`, { 'text-anchor': 'middle', 'font-size': 14, fill: '#E3E5F7' }, s);
+})();
+
+// scroll-driven: the chapter nearest the viewport centre drives the stage
+const chapters = [...document.querySelectorAll('.chapter')], scenes = [...document.querySelectorAll('.scene')];
+const dots = $('#dots');
+dots.innerHTML = chapters.map((c, i) => `<button type="button" aria-label="Chapter ${i + 1}"><span></span></button>`).join('');
+dots.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => chapters[i].scrollIntoView({ block: 'center' })));
+let cur = -1;
+function setScene(i){
+  if (i === cur) return; cur = i;
+  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
+  dots.querySelectorAll('button').forEach((b, j) => { b.toggleAttribute('aria-current', j === i); if (j === i) b.setAttribute('aria-current', 'step'); b.classList.toggle('done', j < i); });
+}
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setScene(+e.target.dataset.scene); }); }, { rootMargin: '-45% 0px -45% 0px' });
+chapters.forEach(c => io.observe(c));
+setScene(0);
+new IntersectionObserver(([e]) => dots.classList.toggle('gone', e.isIntersecting), { rootMargin: '0px 0px -60% 0px' }).observe($('#explorer'));
+$('#skip').addEventListener('click', () => setTimeout(() => $('#ex-title').focus({ preventScroll: true }), 400));
+
+/* ═════════ Explorer ═════════ */
+const OPTS = [
+  { k: 'name', label: 'A – Z', title: 'A – Z', val: c => c.label, dir: 1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
+  { k: 'gdp_bn', label: 'Contribution to GDP ($)', title: 'Highest contribution to GDP ($)', val: c => c.gdp_bn, dir: -1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
+  { k: 'gdp_pct', label: 'Contribution to GDP (%)', title: 'Highest contribution to GDP (%)', val: c => c.gdp_pct, dir: -1, fmt: c => nf(2).format(c.gdp_pct) + '%', bar: c => c.gdp_pct / 0.31 },
+  { k: 'jobs_k', label: 'Employment', title: 'Highest number of jobs added', val: c => c.jobs_k, dir: -1, fmt: c => nf(0).format(Math.round(c.jobs_k * 1000)), bar: c => c.jobs_k / 398.37 },
+  { k: 'population', label: 'Population', title: 'Highest population', val: c => c.population, dir: -1, fmt: c => c.population >= 1e9 ? nf(2).format(c.population / 1e9) + 'bn' : nf(1).format(c.population / 1e6) + 'm', bar: c => c.population / 1397715000 },
+  { k: 'happiness', label: 'Happiness', title: 'Highest ranked for happiness', val: c => c.happiness_rank, dir: 1, fmt: c => c.happiness_score == null ? 'n/a' : nf(2).format(c.happiness_score), bar: c => (c.happiness_score || 0) / 8 },
+];
+const state = { view: 'data', sort: 'name', markets: new Set(), q: '', sel: null };
+(function readHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (['data', 'index'].includes(p.get('view'))) state.view = p.get('view');
+  if (OPTS.some(o => o.k === p.get('sort'))) state.sort = p.get('sort');
+  (p.get('market') || '').split(',').filter(m => ['Developed', 'Emerging'].includes(m)).forEach(m => state.markets.add(m));
+  state.q = p.get('q') || '';
+  if (p.has('view') || p.has('sort') || p.has('c')) requestAnimationFrame(() => $('#explorer').scrollIntoView());
+  state.selFromHash = p.get('c');
+})();
+function writeHash(){
+  const p = new URLSearchParams();
+  if (state.view !== 'data') p.set('view', state.view);
+  if (state.sort !== 'name') p.set('sort', state.sort);
+  if (state.markets.size) p.set('market', [...state.markets].join(','));
+  if (state.q) p.set('q', state.q);
+  if (state.sel) p.set('c', state.sel);
+  history.replaceState(null, '', p.toString() ? '#' + p : location.pathname + location.search);
+}
+function list(){
+  const o = OPTS.find(x => x.k === state.sort), q = state.q.toLowerCase();
+  return C.filter(c => (!state.markets.size || state.markets.has(c.market)) && (!q || c.name.toLowerCase().includes(q) || c.label.toLowerCase().includes(q)))
+    .sort((a, b) => {
+      const va = o.val(a), vb = o.val(b);
+      if (va == null && vb == null) return a.label.localeCompare(b.label);
+      if (va == null) return 1; if (vb == null) return -1;
+      return o.k === 'name' ? va.localeCompare(vb) : (o.dir * (va - vb) || a.label.localeCompare(b.label));
+    });
+}
+
+/* Order-by menu (M3 menu with radio items) */
+const orderBtn = $('#order-btn'), menu = $('#order-menu');
+menu.innerHTML = OPTS.map(o => `<li role="none"><button role="menuitemradio" class="sl" aria-checked="false" data-k="${o.k}">${o.label}<svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></li>`).join('');
+function openMenu(open){
+  orderBtn.setAttribute('aria-expanded', open);
+  if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('on')); (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus(); }
+  else { menu.classList.remove('on'); setTimeout(() => { if (!menu.classList.contains('on')) menu.hidden = true; }, 200); }
+}
+orderBtn.addEventListener('click', () => openMenu(menu.hidden));
+menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.sort = b.dataset.k; openMenu(false); orderBtn.focus(); render(true); });
+menu.addEventListener('keydown', e => {
+  const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+  else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+  else if (e.key === 'Escape' || e.key === 'Tab') { openMenu(false); if (e.key === 'Escape') { e.stopPropagation(); orderBtn.focus(); } }
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu-wrap')) openMenu(false); });
+
+/* Market chips, search */
+document.querySelectorAll('[data-market]').forEach(b => b.addEventListener('click', () => {
+  const m = b.dataset.market; state.markets.has(m) ? state.markets.delete(m) : state.markets.add(m); render(true);
+}));
+const qIn = $('#q'); let qt;
+qIn.value = state.q;
+qIn.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { state.q = qIn.value.trim(); render(true); }, 250); });
+
+/* Tabs: shared-axis X transition between Data and Index */
+const tabs = [...document.querySelectorAll('.tab')], viewEl = $('#view');
+function setView(v, focus){
+  if (v === state.view) return;
+  const dir = v === 'index' ? 'out-l' : 'out-r', back = v === 'index' ? 'out-r' : 'out-l';
+  closeSheet(true);
+  state.view = v;
+  if (RM.matches) { render(false); }
+  else {
+    viewEl.classList.add(dir);
+    setTimeout(() => { render(false); viewEl.classList.remove(dir); viewEl.classList.add(back); requestAnimationFrame(() => requestAnimationFrame(() => viewEl.classList.remove(back))); }, 160);
+  }
+  tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + v);
+}
+tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+$('.seg').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setView(state.view === 'data' ? 'index' : 'data', true); } });
+
+/* Data view: bubbles */
+let field = null; const bubs = new Map();
+const R_MAX = 58, PITCH = 118, ROW = 205;
+const rad = c => Math.max(5, Math.sqrt(c.gdp_bn / maxGdp) * R_MAX);
+function buildField(){
+  field = document.createElement('div'); field.className = 'field'; field.setAttribute('role', 'list'); field.style.setProperty('--pitch', PITCH + 'px');
+  for (const c of C) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bub ' + (c.dev ? 'dev' : 'emg'); b.dataset.id = c.id; b.setAttribute('role', 'listitem');
+    const r = rad(c);
+    b.innerHTML = `<span class="disc"><i class="c" style="width:${2 * r}px;height:${2 * r}px"></i></span><span class="nm">${c.label}</span><span class="v"></span>`;
+    bubs.set(c.id, b); field.appendChild(b);
+  }
+  field.addEventListener('click', e => { const b = e.target.closest('.bub'); if (b) openSheet(b.dataset.id, b); });
+  field.addEventListener('pointerover', e => { const b = e.target.closest('.bub'); if (b && e.pointerType === 'mouse') showTip(b); });
+  field.addEventListener('pointerout', e => { if (e.target.closest('.bub')) hideTip(); });
+  field.addEventListener('focusin', e => { const b = e.target.closest('.bub'); if (b && b.matches(':focus-visible')) showTip(b); });
+  field.addEventListener('focusout', hideTip);
+  new ResizeObserver(() => { if (state.view === 'data') layoutField(list(), false); }).observe(viewEl);
+}
+function layoutField(L, animate){
+  const w = viewEl.clientWidth || 1000, cols = Math.max(2, Math.floor(w / PITCH)), pitch = w / cols;
+  const o = OPTS.find(x => x.k === state.sort), show = o.k === 'name' ? OPTS[1] : o;
+  bubs.forEach(b => { b.style.display = 'none'; });
+  L.forEach((c, i) => {
+    const b = bubs.get(c.id); b.style.display = '';
+    b.querySelector('.v').textContent = show.fmt(c);
+    b.style.transitionDelay = animate && !RM.matches ? Math.min(i * 10, 500) + 'ms' : '0ms';
+    b.style.transform = `translate(${(i % cols) * pitch + (pitch - PITCH) / 2}px,${Math.floor(i / cols) * ROW}px)`;
+    b.classList.toggle('active', state.sel === c.id);
+    b.setAttribute('aria-label', `${c.label}, ${c.dev ? 'developed' : 'developing'}. ${show.label}: ${show.fmt(c)}. Open details`);
+    field.appendChild(b);
+  });
+  field.style.height = Math.ceil(L.length / cols) * ROW + 'px';
+}
+
+/* Rich tooltip with the 4-year pattern */
+const tip = $('#tip');
+function showTip(b){
+  const c = C.find(x => x.id === b.dataset.id), m = Math.max(...c.gdp_by_year) || 1;
+  tip.innerHTML = `<b>${c.label}</b><div class="s">${nf(2).format(c.gdp_pct)}% of GDP a year · +${bn(c.gdp_bn)}</div>
+    <div class="mini">${c.gdp_by_year.map(v => `<div>$${nf(2).format(v)}<i style="height:${Math.max(1, v / m * 48)}px"></i></div>`).join('')}</div>
+    <div class="yrs">${YEARS.map(y => `<span>${y}</span>`).join('')}</div><div class="hint">Select for full details</div>`;
+  const r = b.querySelector('.c').getBoundingClientRect();
+  tip.classList.add('on');
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = r.right + 14; if (x + tw > innerWidth - 12) x = r.left - tw - 14;
+  let y = r.top + r.height / 2 - th / 2; y = Math.max(12, Math.min(innerHeight - th - 12, y));
+  tip.style.left = Math.max(12, x) + 'px'; tip.style.top = y + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+
+/* Index view: ranked list */
+function renderList(L, animate){
+  const o = OPTS.find(x => x.k === state.sort), show = o.k === 'name' ? OPTS[1] : o;
+  let rank = 0;
+  viewEl.innerHTML = `<ol class="list${animate ? ' anim' : ''}" aria-label="Countries, ${o.title.toLowerCase()}">${L.map((c, i) => {
+    const v = o.val(c); if (v != null) rank++;
+    const r = Math.max(4, Math.sqrt(c.gdp_bn / maxGdp) * 27);
+    const sup = `${c.dev ? 'Developed' : 'Developing'} · ${bn(c.gdp_bn)} · ${nf(2).format(c.gdp_pct)}% of GDP a year · ${nf(0).format(Math.round(c.jobs_k * 1000))} jobs a year`;
+    const vv = show.fmt(c), na = vv === 'n/a';
+    return `<li><button type="button" class="row sl${state.sel === c.id ? ' active' : ''}" data-id="${c.id}" style="animation-delay:${Math.min(i * 14, 420)}ms">
+      <span class="rk">${o.k === 'name' ? '' : (v == null ? '–' : rank)}</span>
+      <span class="av"><i style="width:${2 * r}px;height:${2 * r}px;${c.dev ? 'background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .5)' : 'background:rgb(255 255 255 / .3);border:1px solid #fff'}"></i></span>
+      <span class="t"><b>${c.label}</b><span>${sup}</span></span>
+      <span class="track" aria-hidden="true"><i style="--w:${Math.max(0.004, Math.min(1, show.bar(c)))}"></i></span>
+      <span class="val${na ? ' na' : ''}">${vv}</span></button></li>`;
+  }).join('')}</ol><p class="list-note">Bars compare each country with the highest value on the current measure. Jobs are the source’s yearly average, read as thousands.</p>`;
+  viewEl.querySelector('.list').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) openSheet(b.dataset.id, b); });
+}
+
+/* Render */
+function render(animate){
+  hideTip();
+  const L = list(), o = OPTS.find(x => x.k === state.sort);
+  $('#order-label').textContent = 'Order by: ' + o.label;
+  menu.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.k === state.sort));
+  document.querySelectorAll('[data-market]').forEach(b => b.setAttribute('aria-pressed', state.markets.has(b.dataset.market)));
+  $('#sort-title').textContent = o.title;
+  $('#showing').textContent = `${L.length} of ${C.length} countries`;
+  if (!L.length) { field = field && field; viewEl.innerHTML = `<div class="empty">No countries match “${state.q.replace(/[<>&"]/g, '')}”. <button type="button" class="btn-text sl" id="clear">Clear filters</button></div>`; $('#clear').addEventListener('click', () => { state.q = ''; qIn.value = ''; state.markets.clear(); render(true); }); writeHash(); return; }
+  if (state.view === 'data') {
+    if (!field) buildField();
+    if (field.parentNode !== viewEl) { viewEl.replaceChildren(field); animate = false; }
+    layoutField(L, animate);
+  } else renderList(L, animate);
+  writeHash();
+}
+
+/* ═════════ Bottom sheet ═════════ */
+const sheet = $('#sheet'), scrim = $('#scrim');
+let lastTrigger = null;
+function niceMax(v, steps){ for (const s of steps) if (v <= s) return s; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; }
+function chart(vals, kind){
+  const max = kind === 'gdp' ? niceMax(Math.max(...vals), [0.5, 1, 2, 3]) : niceMax(Math.max(...vals), [5, 10, 25, 50]);
+  const W = innerWidth < 900 ? 380 : 560, H = 230, base = 190, top = 26, x0 = 60, bw = 54, step = (W - x0 - 10) / 4, y = v => base - (base - top) * v / max;
+  const f = kind === 'gdp' ? v => '$' + nf(2).format(v) : v => nf(1).format(v);
+  const lab = v => v === 0 ? '0' : kind === 'gdp' ? '$' + (Math.round(v * 100) / 100) + 'bn' : String(Math.round(v * 10) / 10);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind === 'gdp' ? 'Contribution to GDP, US$bn' : 'Jobs supported, thousands'}: ${vals.map((v, i) => YEARS[i] + ' ' + f(v)).join(', ')}">`;
+  [max, max / 2].forEach(v => s += `<line x1="${x0}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#EEEEEE" stroke-opacity=".2"/><text x="${x0 - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#B9B9B9">${lab(v)}</text>`);
+  s += `<text x="${x0 - 8}" y="${base + 4}" text-anchor="end" font-size="12" fill="#B9B9B9">0</text>`;
+  vals.forEach((v, i) => { const x = x0 + 10 + i * step + (step - bw) / 2 - 5, h = Math.max(0, base - y(v));
+    s += `<rect class="b" x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="${Math.min(1.5, h / 2)}" style="transition-delay:${i * 60}ms"/>`;
+    s += `<text x="${x + bw / 2}" y="${base - h - 8}" text-anchor="middle" font-size="14" font-weight="600" fill="#E3E5F7">${f(v)}</text>`;
+    s += `<text x="${x + bw / 2}" y="${H - 14}" text-anchor="middle" font-size="13" fill="#C4C8E6">${YEARS[i]}</text>`; });
+  return s + `<line x1="${x0}" x2="${W}" y1="${base}" y2="${base}" stroke="#EEEEEE" stroke-width="2"/></svg>`;
+}
+const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+const poss = n => /s$/.test(n) ? n + '’' : n + '’s';
+function people(p){ return p >= 1e9 ? nf(2).format(p / 1e9) + ' billion' : p >= 1e6 ? nf(1).format(p / 1e6) + ' million' : nf(0).format(p); }
+function sentence(c){
+  const pct = c.gdp_pct > 0 ? `about <b>${nf(2).format(c.gdp_pct)}%</b> a year` : `<b>under 0.01%</b> a year`;
+  const jobs = Math.round(c.jobs_k * 1000), name = c.label === 'United States' || c.label === 'United Kingdom' || c.label === 'Netherlands' || c.label === 'Philippines' || c.label === 'United Arab Emirates' || c.label === 'Czech Republic' ? 'the ' + c.label : c.label;
+  const happy = c.happiness_score != null ? `scores <b>${nf(2).format(c.happiness_score)}</b> for happiness, ${ord(c.happiness_rank)} in the world` : c.happiness_rank ? `ranks ${ord(c.happiness_rank)} in the world for happiness (score not published)` : `has no happiness score in the 2021 report`;
+  const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  return `Card payments added <b class="g">${bn(c.gdp_bn)}</b> to ${poss(name)} GDP over ${Y0}–${Y1}, ${pct}, and supported some <b>${nf(0).format(jobs)} jobs</b> a year. ${Name} has <b>${people(c.population)}</b> people and ${happy}.`;
+}
+function navBtn(n, dir){
+  const arrow = dir === 'prev' ? '<path d="M19 12H5m6-6-6 6 6 6"/>' : '<path d="M5 12h14m-6-6 6 6-6 6"/>';
+  if (!n) return `<button class="nb ${dir}" type="button" disabled aria-label="No ${dir === 'prev' ? 'previous' : 'next'} country"><span class="o emg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${arrow}</svg></span><span class="lbl"><small>${dir === 'prev' ? 'PREVIOUS' : 'NEXT'}</small><b>—</b></span></button>`;
+  const o = `<span class="o ${n.dev ? 'dev' : 'emg'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${arrow}</svg></span>`;
+  const lbl = `<span class="lbl"><small>${dir === 'prev' ? 'PREVIOUS' : 'NEXT'}</small><b>${n.label}</b></span>`;
+  const num = `<span class="num"><b>+${bn(n.gdp_bn)}</b><span>${n.dev ? 'Developed' : 'Developing'}</span></span>`;
+  const label = `${dir === 'prev' ? 'Previous' : 'Next'} country: ${n.label}, +${bn(n.gdp_bn)}, ${n.dev ? 'developed' : 'developing'}`;
+  return `<button class="nb ${dir} sl" type="button" data-go="${n.id}" aria-label="${label}">${dir === 'prev' ? o + lbl + '<span class="vl" aria-hidden="true"></span>' + num : num + '<span class="vl" aria-hidden="true"></span>' + lbl + o}</button>`;
+}
+function openSheet(id, trigger){
+  hideTip(); closeDialog(true);
+  const c = C.find(x => x.id === id), L = list(), i = L.findIndex(x => x.id === id);
+  const prev = L[i - 1], next = L[i + 1], gRank = [...C].sort((a, b) => b.gdp_bn - a.gdp_bn).findIndex(x => x.id === id) + 1;
+  state.sel = id; lastTrigger = trigger || lastTrigger;
+  document.querySelectorAll('.bub.active,.row.active').forEach(e => e.classList.remove('active'));
+  bubs.get(id)?.classList.add('active'); viewEl.querySelector(`.row[data-id="${id}"]`)?.classList.add('active');
+  sheet.innerHTML = `<button class="handle" type="button" aria-label="Expand or collapse details"></button>
+    <div class="sh-top"><div><p class="k" style="margin:0;font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--primary)">RANK ${gRank} OF ${C.length} · ${c.dev ? 'DEVELOPED' : 'DEVELOPING'}</p>
+      <h2 id="sh-name" tabindex="-1" style="outline:none;margin:6px 0 0;font-size:40px;font-weight:400;line-height:1.1;color:var(--gold)">${c.label}</h2></div>
+      <button class="icon-btn sl sh-close" type="button" aria-label="Close details"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="sh-sentence">${sentence(c)}</p>
+    <div class="sh-charts">
+      <figure class="chartcard"><figcaption>Contribution to GDP <span>· US$bn</span></figcaption>${chart(c.gdp_by_year, 'gdp')}</figure>
+      <figure class="chartcard"><figcaption>Jobs supported <span>· thousands</span></figcaption>${chart(c.jobs_by_year, 'jobs')}</figure>
+    </div>
+    <nav class="sh-nav" aria-label="Other countries">
+      ${navBtn(prev, 'prev')}
+      <span class="sh-pos">${i + 1} of ${L.length} · ${OPTS.find(o => o.k === state.sort).label}<br>← → to move between countries</span>
+      ${navBtn(next, 'next')}
+    </nav>`;
+  const wasOpen = sheet.classList.contains('on');
+  sheet.setAttribute('aria-hidden', 'false'); scrim.classList.add('on');
+  if (!wasOpen) sheet.classList.remove('full');
+  requestAnimationFrame(() => sheet.classList.add('on'));
+  sheet.querySelector('.sh-close').addEventListener('click', () => closeSheet());
+  sheet.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => b.dataset.go && openSheet(b.dataset.go, null)));
+  bindHandle(sheet.querySelector('.handle'));
+  $('#sh-name').focus({ preventScroll: true });
+  writeHash();
+}
+function closeSheet(silent){
+  if (!sheet.classList.contains('on')) return;
+  sheet.classList.remove('on', 'full'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true');
+  document.querySelectorAll('.bub.active,.row.active').forEach(e => e.classList.remove('active'));
+  const id = state.sel; state.sel = null; writeHash();
+  if (!silent) { const t = (lastTrigger && lastTrigger.isConnected) ? lastTrigger : (bubs.get(id)?.isConnected ? bubs.get(id) : viewEl.querySelector(`.row[data-id="${id}"]`)); t?.focus({ preventScroll: true }); }
+}
+function bindHandle(h){
+  h.addEventListener('click', e => { if (!h._dragged) sheet.classList.toggle('full'); h._dragged = false; });
+  h.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); sheet.classList.add('full'); } if (e.key === 'ArrowDown') { e.preventDefault(); sheet.classList.contains('full') ? sheet.classList.remove('full') : closeSheet(); } });
+  h.addEventListener('pointerdown', e => {
+    const y0 = e.clientY, h0 = sheet.getBoundingClientRect().height; let dy = 0;
+    h.setPointerCapture(e.pointerId); sheet.classList.add('dragging');
+    const move = ev => { dy = ev.clientY - y0; if (Math.abs(dy) > 4) h._dragged = true; sheet.style.height = Math.max(120, Math.min(innerHeight * .88, h0 - dy)) + 'px'; };
+    const up = () => { h.removeEventListener('pointermove', move); sheet.classList.remove('dragging'); sheet.style.height = '';
+      if (dy > 120 && !sheet.classList.contains('full')) closeSheet(); else if (dy > 80) sheet.classList.remove('full'); else if (dy < -60) sheet.classList.add('full'); };
+    h.addEventListener('pointermove', move); h.addEventListener('pointerup', up, { once: true }); h.addEventListener('pointercancel', up, { once: true });
+  });
+}
+scrim.addEventListener('click', () => { closeSheet(); closeDialog(); });
+
+/* ═════════ Sources dialog ═════════ */
+const dlg = $('#dialog');
+dlg.innerHTML = `<h2 id="dlg-title" tabindex="-1" style="outline:none">Sources and methodology</h2>
+  <h3>SOURCES</h3><p>Moody’s Analytics, ‘The Impact of Electronic Payments on Economic Growth’ (2021), a study sponsored by Visa. Sustainable Development Solutions Network, ‘World Happiness Report’ (2021). International Monetary Fund, ‘Fiscal Monitor: A Fair Shot’ (2021); countries classified as ‘in transition’ are shown as developing. World Bank, total population (2019); Index Mundi, Taiwan demographics profile (2019).</p>
+  <h3>STUDY METHODOLOGY</h3><p>The study looked at the effect of increased card penetration (card spending as a share of all consumer spending) on private consumption in 70 countries and regions over five years, 2015–2019. Real private consumption was modelled as a function of real disposable income, real interest rates and card penetration. The data were pooled into a set of over 360 observations and estimated with pooled cross-section time-series regression; the model then isolates the effect of card use on consumption, labour and GDP.</p>
+  <p>Certain economic impact information in this report was provided by Moody’s Analytics, Inc. (Moody’s). Moody’s makes no representations and warranties to any party about the acceptability, accuracy, fitness, utility, or application of the information presented in this report, even if Moody’s has been informed of such purpose. Moody’s further disclaims any and all representations and warranties arising from course of performance, course of dealing, or usage of trade.</p>
+  <h3>DATA NOTES</h3><p>Country GDP figures sum to ${bn(total)}. Job figures are yearly averages with no unit in the source; read as thousands they sum to about ${nf(1).format(C.reduce((a, c) => a + c.jobs_k, 0) / 1000)} million a year, against Visa’s stated ${HEAD_JOBS} million. Values are rounded to two decimals in the source; missing happiness scores are shown as n/a, never zero.</p>
+  <div class="foot"><button type="button" class="btn-text sl" id="dlg-close">Close</button></div>`;
+let dlgTrigger = null;
+function openDialog(){ closeSheet(true); dlgTrigger = document.activeElement; dlg.classList.add('on'); dlg.setAttribute('aria-hidden', 'false'); scrim.classList.add('on'); dlg.scrollTop = 0; $('#dlg-title').focus({ preventScroll: true }); }
+function closeDialog(silent){ if (!dlg.classList.contains('on')) return; dlg.classList.remove('on'); dlg.setAttribute('aria-hidden', 'true'); if (!sheet.classList.contains('on')) scrim.classList.remove('on'); if (!silent) dlgTrigger?.focus(); }
+$('#src-btn').addEventListener('click', openDialog);
+$('#dlg-close').addEventListener('click', () => closeDialog());
+
+/* Keyboard: Esc closes the top layer; Tab stays inside an open dialog or sheet */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (dlg.classList.contains('on')) closeDialog(); else if (sheet.classList.contains('on')) closeSheet(); }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && sheet.classList.contains('on') && !dlg.classList.contains('on') && !e.target.closest('input')) {
+    const b = sheet.querySelector(`.nb.${e.key === 'ArrowLeft' ? 'prev' : 'next'}:not([disabled])`); if (b) { e.preventDefault(); openSheet(b.dataset.go, null); sheet.querySelector(`.nb.${e.key === 'ArrowLeft' ? 'prev' : 'next'}`)?.focus(); }
+  }
+  if (e.key !== 'Tab') return;
+  const layer = dlg.classList.contains('on') ? dlg : sheet.classList.contains('on') ? sheet : null; if (!layer) return;
+  const f = [...layer.querySelectorAll('button:not([disabled]),[tabindex="0"]')]; if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+});
+
+/* Header locks in: subtle divider + smaller title once the bar sticks */
+const barEl = $('#bar'), sentinel = document.createElement('div'); sentinel.style.height = '1px'; barEl.before(sentinel);
+new IntersectionObserver(([e]) => barEl.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(sentinel);
+
+/* Init */
+tabs.forEach(t => { const on = t.dataset.view === state.view; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+render(false);
+if (state.selFromHash && C.some(c => c.id === state.selFromHash)) setTimeout(() => openSheet(state.selFromHash, null), 300);
+})();
+</script>
+</body>
+</html>
