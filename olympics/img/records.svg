@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 3.8.3 (29802) - http://www.bohemiancoding.com/sketch -->
+    <title>records</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="linearGradient-1">
+            <stop stop-color="#F26800" offset="0%"></stop>
+            <stop stop-color="#F57900" offset="36.4149306%"></stop>
+            <stop stop-color="#FA9800" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="records" fill="url(#linearGradient-1)">
+            <path d="M12.5322597,2.81433855 L10.0350369,1 L7.53781412,2.81433855 L4.45107701,2.81433855 L3.49722278,5.75 L1,7.56433855 L1.95385423,10.5 L1,13.4356614 L3.49722278,15.25 L4.45107701,18.1856614 L7.53781412,18.1856614 L10.0350369,20 L12.5322597,18.1856614 L15.6189968,18.1856614 L16.572851,15.25 L19.0700738,13.4356614 L18.1162196,10.5 L19.0700738,7.56433855 L16.572851,5.75 L15.6189968,2.81433855 L12.5322597,2.81433855 Z" id="Combined-Shape"></path>
+        </g>
+    </g>
+</svg>
