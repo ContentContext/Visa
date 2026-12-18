@@ -372,7 +372,20 @@ body.duo .sheet .handle{cursor:default;height:20px}
 body.duo .sh-charts{grid-template-columns:1fr}
 body.duo .row .track{display:none}
 body.duo .row{grid-template-columns:28px 44px minmax(0,1fr) auto}
-body.duo .sh-nav{flex-wrap:wrap}body.duo .sh-pos{order:3;width:100%}
+/* Duo detail pane: previous / next side by side, figures stacked under the name */
+body.duo .sh-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+body.duo .sh-pos{grid-column:1 / -1;order:3}
+body.duo .nb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"o lbl" "o num";column-gap:12px;row-gap:2px;align-items:center;height:auto;min-height:72px;padding:10px 12px;width:100%}
+body.duo .nb.next{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lbl o" "num o";padding:10px 12px}
+body.duo .nb .o{grid-area:o}
+body.duo .nb .lbl{grid-area:lbl;min-width:0;align-self:end}
+body.duo .nb .num{grid-area:num;flex-direction:row;flex-wrap:wrap;gap:0 8px;align-self:start;display:flex}
+body.duo .nb .num > *{white-space:nowrap}
+body.duo .nb.next .num{justify-content:flex-end}
+body.duo .nb.next .lbl{align-items:flex-end}
+body.duo .nb .lbl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.duo .nb .num b{font-size:13px}body.duo .nb .num span{font-size:13px}
+body.duo .nb .vl{display:none}
 body.duo .scrim.on:not(.dlg){opacity:0;pointer-events:none}
 .duo-empty{display:none}
 body.duo.in-ex .duo-empty{display:flex;flex-direction:column;justify-content:center;position:fixed;z-index:5;top:0;bottom:0;left:var(--seg1l);width:var(--seg1w);padding:0 40px;box-sizing:border-box;border-left:1px solid var(--outline-var);color:var(--on-surface-var);font-size:18px;font-weight:300}
