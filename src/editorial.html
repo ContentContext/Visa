@@ -32,7 +32,8 @@
   --shadow-2:0 6px 18px rgb(0 0 0 / .4); --shadow-3:0 12px 36px rgb(0 0 0 / .5);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h,0px) + var(--key-h,0px) + 12px)}
+:root{--vw:100vw}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;overflow-x:hidden;background:linear-gradient(90deg,var(--bg-from),var(--bg-to)) fixed;color:var(--on-surface);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
@@ -66,10 +67,10 @@ button,input{font:inherit;color:inherit}
 .story-top{display:flex;justify-content:space-between;align-items:center;padding-top:24px}
 .story-top p{margin:0;font-size:22px;font-weight:300;color:var(--gold)}
 .story{position:relative;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.chapters{position:fixed;left:clamp(8px,2.4vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;transition:opacity var(--d-med)}
+.chapters{position:fixed;left:max(clamp(8px,2.4vw,40px), calc((100vw - 1440px) / 2 + 24px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;transition:opacity var(--d-med)}
 .chapters.gone{opacity:0;pointer-events:none}
 .chapters button{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center}
-.chapters button span{display:block;width:10px;height:10px;border-radius:1px;background:#46558F;transition:height var(--d-med) var(--ease-dec),background var(--d-med)}
+.chapters button span{display:block;width:10px;height:10px;border-radius:1px;background:#8E93B8;transition:height var(--d-med) var(--ease-dec),background var(--d-med)}
 .chapters button.done span{background:var(--primary)}
 .chapters button[aria-current="step"] span{height:36px;width:12px;border-radius:1px;background:var(--gold)}
 .chapters button:focus-visible{outline:2px solid var(--gold);border-radius:2px}
@@ -84,7 +85,14 @@ button,input{font:inherit;color:inherit}
 .fact small{display:block;font-size:13px;color:var(--on-surface-var)}
 .fact b{font-size:24px;font-weight:600}
 .stage-col{position:relative}
-.stage{position:sticky;top:12vh;height:76vh;min-height:460px;border-radius:4px;background:var(--card);border:1px solid var(--outline-var);overflow:hidden}
+.stage{position:sticky;top:12vh;height:76vh;min-height:460px;overflow:hidden}
+.stage svg{position:absolute;inset:56px 0 0;width:100%;height:calc(100% - 56px)}
+.stage .cap{position:absolute;top:24px;left:0;right:0;margin:0;text-align:center;font-size:16px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity var(--d-long) var(--ease-std),transform var(--d-long) var(--ease-dec)}
+.stage .cap span{font-weight:400;color:var(--on-surface-var)}
+.stage .cap.on{opacity:1;transform:none}
+#flock text{font-family:var(--font)}
+#fl-n g{opacity:0;transition:opacity .5s var(--ease-std)}
+#fl-n g.on{opacity:1;transition:opacity .7s var(--ease-std) .55s}
 .scene{position:absolute;inset:0;padding:28px 32px;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);transition:opacity var(--d-long) var(--ease-std),transform var(--d-long) var(--ease-dec);pointer-events:none}
 .scene.on{opacity:1;transform:none;pointer-events:auto}
 .scene figcaption{font-size:16px;font-weight:600}
@@ -107,14 +115,21 @@ button,input{font:inherit;color:inherit}
 
 /* ═════════════ Explorer ═════════════ */
 .explorer{padding-top:24px;scroll-margin-top:0}
-.key{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--on-surface-var);padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgb(184 196 255 / .14)}
+.key{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--on-surface-var);padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgb(184 196 255 / .14)}
+/* Stepped lock: header (shadow) → key + section title (shadow on its rule) → data scrolls underneath */
+.keybar{position:sticky;top:var(--bar-h,150px);z-index:15;margin:-22px calc(-1 * clamp(14px,2vw,28px)) 18px;padding:22px clamp(14px,2vw,28px) 14px;border-radius:4px 4px 0 0;border-bottom:1px solid rgb(184 196 255 / .14);
+  background:linear-gradient(rgb(5 18 52 / .5),rgb(5 18 52 / .5)),linear-gradient(90deg,var(--bg-from),var(--bg-to)) fixed;transition:box-shadow var(--d-med) var(--ease-std),border-radius var(--d-med)}
+.keybar .key{border-bottom:0;padding-bottom:0;margin-bottom:12px}
+.keybar.stuck{border-radius:0;box-shadow:0 12px 20px -12px rgb(0 0 0 / .55)}
+.keybar::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;opacity:0;transition:opacity var(--d-med);background:linear-gradient(rgb(10 26 78 / .85),rgb(10 26 78 / 0))}
+.keybar.stuck::after{opacity:1}
 .key .sw{display:inline-block;width:14px;height:14px;border-radius:7px;vertical-align:-2px;margin-right:8px}
 .key .kc{display:inline-flex;align-items:center;gap:10px}
 .key .kb{display:inline-flex;align-items:center;gap:4px}
 .key .kb i{display:block;border-radius:50%;border:1px solid var(--on-surface-var)}
 .sw.dev{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .5)}
 .sw.emg{background:rgb(255 255 255 / .3);border:1px solid #fff}
-.bar{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,rgb(3 29 64 / .96),rgb(18 45 152 / .96));backdrop-filter:blur(8px);margin-inline:calc(50% - 50vw);padding:18px calc(max(0px, (100vw - 1440px) / 2) + clamp(20px,6.5vw,96px)) 0;border-bottom:1px solid transparent;transition:border-color var(--d-med),box-shadow var(--d-med)}
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,rgb(3 29 64 / .96),rgb(18 45 152 / .96));backdrop-filter:blur(8px);margin-inline:calc(50% - var(--vw) / 2);padding:18px calc(max(0px, (var(--vw) - 1440px) / 2) + clamp(20px,6.5vw,96px)) 0;border-bottom:1px solid transparent;transition:border-color var(--d-med),box-shadow var(--d-med)}
 .bar.stuck{border-bottom-color:rgb(184 196 255 / .14);box-shadow:0 8px 24px rgb(0 0 0 / .25)}
 h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);line-height:1.15;transition:font-size var(--d-med) var(--ease-std)}
 .bar.stuck h1{font-size:clamp(22px,1.8vw,26px)}
@@ -125,13 +140,13 @@ h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);l
 .tab[aria-selected="true"]{background:var(--gold);color:#2A1B00}
 .tab:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .vr{width:1px;height:24px;background:var(--outline-var);margin:0 6px}
-.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(300px,100%);height:44px;padding:0 16px;border-radius:3px;background:rgb(184 196 255 / .12);color:var(--on-surface-var)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:170px;max-width:320px;box-sizing:border-box;height:44px;padding:0 16px;border-radius:3px;background:rgb(184 196 255 / .12);color:var(--on-surface-var)}
 .search input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--on-surface);font-size:15px}
 .search input::placeholder{color:var(--on-surface-var)}
 .search:focus-within{outline:2px solid var(--gold)}
 
 .menu-wrap{position:relative}
-.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:280px;padding:8px;border-radius:3px;background:var(--menu);box-shadow:var(--shadow-3);list-style:none;margin:0;transform-origin:top left;opacity:0;transform:scale(.92) translateY(-4px);transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:280px;max-width:calc(100vw - 32px);max-height:calc(100dvh - var(--bar-h,140px) + 40px);overflow:auto;box-sizing:border-box;padding:8px;border-radius:3px;background:var(--menu);box-shadow:var(--shadow-3);list-style:none;margin:0;transform-origin:top left;opacity:0;transform:scale(.92) translateY(-4px);transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--ease-dec)}
 .menu.on{opacity:1;transform:none}
 .menu[hidden]{display:none}
 .menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 14px;border-radius:2px;font-size:15px}
@@ -141,17 +156,17 @@ h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);l
 .menu button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 
 .panel{border-radius:4px;background:var(--card);border:1px solid var(--outline-var);padding:22px clamp(14px,2vw,28px) 28px;margin:6px 0 80px}
-.panel-head{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
 .panel{margin-top:10px}
 .panel-head b{font-weight:600}
 .panel-head span{color:var(--on-surface-var)}
-.view{transition:opacity var(--d-med) var(--ease-std),transform var(--d-med) var(--ease-dec)}
+.view{min-height:calc(100dvh - var(--bar-h,140px) - var(--key-h,80px) - 40px);transition:opacity var(--d-med) var(--ease-std),transform var(--d-med) var(--ease-dec)}
 .view.out-l{opacity:0;transform:translateX(-30px)}.view.out-r{opacity:0;transform:translateX(30px)}
 
 /* Bubble field */
 .field{position:relative;margin-top:10px}
 .bub{all:unset;cursor:pointer;position:absolute;left:0;top:0;width:var(--pitch);display:flex;flex-direction:column;align-items:center;transition:transform var(--d-long) var(--ease-std),opacity var(--d-med)}
-.bub .disc{display:grid;place-items:center;height:130px}
+.bub .disc{display:grid;place-items:center;height:130px;transition:height var(--d-long) var(--ease-std)}
 .bub .c{display:grid;place-items:center;border-radius:50%;transition:transform var(--d-short) var(--ease-std),box-shadow var(--d-short)}
 .bub.emg .c{background:rgb(255 255 255 / .3);border:1px solid #fff}
 .bub.dev .c{background:rgb(0 0 0 / .3);border:1px solid rgb(255 255 255 / .45)}
@@ -162,7 +177,7 @@ h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);l
 .bub .c::after{content:"";width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
 .row .av i{display:grid;place-items:center}
 .row .av i::after{content:"";width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
-.bub .nm{font-size:15px;text-align:center;line-height:1.2;max-width:100%;padding:0 4px}
+.bub .nm{font-size:var(--nm,15px);text-align:center;line-height:1.2;max-width:100%;padding:0 4px}
 .bub .v{font-size:14px;color:var(--on-surface-var)}
 .bub:hover .nm,.bub:focus-visible .nm,.bub.active .nm{font-weight:700}
 .bub:focus-visible{outline:none}
@@ -237,7 +252,7 @@ h1{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:300;color:var(--gold);l
 .chartcard{margin:0;padding:18px 20px;border-radius:3px;background:var(--sheet-inner)}
 .chartcard figcaption{font-size:15px;font-weight:600}
 .chartcard figcaption span{font-weight:400;color:var(--on-surface-var)}
-.chartcard svg{display:block;width:100%;height:auto;margin-top:8px}
+.chartcard svg{display:block;width:100%;height:auto;max-width:100%;margin-top:8px}
 .chartcard text{font-family:var(--font)}
 .chartcard .b{fill:var(--primary);transition:transform var(--d-long) var(--ease-dec);transform-box:fill-box;transform-origin:bottom}
 .sheet:not(.on) .chartcard .b{transform:scaleY(0)}
@@ -260,7 +275,9 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
 @media (max-width:900px){
   .story{grid-template-columns:1fr}
   .stage-col{order:-1;position:sticky;top:0;z-index:2;height:52vh}
-  .stage{top:8px;height:calc(52vh - 16px);min-height:0}
+  .stage{top:0;height:52vh;min-height:0;background:linear-gradient(90deg,var(--bg-from),var(--bg-to)) fixed;box-shadow:0 12px 20px -12px rgb(0 0 0 / .55)}
+  .stage-col{top:0}
+  #flock .rt{display:none}
   .chapter{min-height:80vh;padding:6vh 0}
   .chapters{display:none}
   .sh-charts{grid-template-columns:1fr}
@@ -269,9 +286,98 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
   .row{grid-template-columns:22px 36px minmax(0,1fr) auto;gap:10px;padding:8px 6px}
   .row .av{width:36px;height:36px}.row .av i{max-width:36px;max-height:36px}
   .row .track{display:none}
+  .row .t span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .search{margin-left:0;width:100%}
+  .keybar{margin-bottom:12px;padding-top:16px;padding-bottom:10px}
+  .key{font-size:13px;gap:6px 16px;margin-bottom:8px}
+  .panel-head{font-size:14px}
   .vr{display:none}
 }
+/* Mid widths (small laptops, tablets in landscape): everything stays on one row; the search shrinks first, then the labels tighten */
+@media (min-width:901px) and (max-width:1240px){
+  .controls{flex-wrap:nowrap;gap:8px}
+  #order-label .pre{display:none}
+  .tab{padding:0 12px}
+  .chip{padding:0 12px}
+  .vr{margin:0 2px}
+  .search{min-width:140px;height:40px;padding:0 12px}
+}
+@media (min-width:901px) and (max-width:1020px){
+  .vr{display:none}
+  .tab svg{display:none}
+  .search{min-width:120px}
+}
+
+/* Touch screens: every control at least 44px tall */
+@media (pointer:coarse){ .seg,.chip,.search,body.compact .search,#order-btn{min-height:44px} .tab{min-height:42px} .icon-btn{min-width:44px;min-height:44px} .menu button{height:48px} }
+
+/* Compact header: phones, the iPhone Duo outer display, and each page of the opened Duo.
+   Two control rows (view + order / filters + search), the title folds away once the header locks. */
+.kt-s{display:none}
+body.compact .kt-l{display:none}body.compact .kt-s{display:inline}
+body.compact .bar{padding-top:12px;transition:transform var(--d-med) var(--ease-std),box-shadow var(--d-med)}
+body.compact.bar-away .bar{transform:translateY(-100%);box-shadow:none}
+body.compact .keybar{transition:top var(--d-med) var(--ease-std),box-shadow var(--d-med)}
+body.compact.bar-away .keybar{top:0}
+@media (max-width:900px){.bar{background:linear-gradient(90deg,var(--bg-from),var(--bg-to))}}
+body.compact .bar h1{transition:font-size var(--d-med) var(--ease-std),max-height var(--d-med) var(--ease-std),opacity var(--d-short);max-height:80px;overflow:hidden}
+body.compact .bar.stuck h1{max-height:0;opacity:0;margin:0}
+body.compact .controls{flex-wrap:wrap;gap:8px;padding:10px 0 12px}
+body.compact .seg{order:1;flex:none}
+body.compact .tab{padding:0 12px}
+body.compact .menu-wrap{order:2;flex:1 1 0;min-width:0}
+body.compact #order-btn{box-sizing:border-box;max-width:100%;width:100%;justify-content:space-between}
+body.compact #order-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.compact #order-label .pre{display:none}
+#order-label .ls{display:none}
+body.compact #order-label .lf{display:none}body.compact #order-label .ls{display:inline}
+body.compact .vr{display:block;order:3;flex-basis:100%;width:auto;height:0;margin:0;border:0;background:none}
+body.compact .chip[data-market]{order:4;padding:0 12px}
+body.compact .search{order:5;flex:1 1 0;min-width:0;width:auto;height:36px;margin-left:0;padding:0 12px;gap:8px}
+body.compact .search input{font-size:16px}
+body.compact .menu{min-width:min(280px,calc(100vw - 40px))}
+body.compact .keybar{padding-top:12px;padding-bottom:8px;margin-bottom:12px}
+body.compact .key{font-size:12px;gap:4px 12px;margin-bottom:6px;flex-wrap:wrap;white-space:nowrap}
+body.compact .key .sw{width:12px;height:12px;margin-right:6px}
+body.compact .key .kc{gap:6px}
+body.compact .panel-head{font-size:14px}
+body.compact:not(.duo) .field{--nm:13px}
+body.compact:not(.duo) .bub .v{font-size:12px}
+
+/* Very short screens (phones in landscape): only the header locks, the key scrolls with the data */
+@media (max-height:560px){.keybar{position:static;box-shadow:none}
+  .sheet{height:96vh}
+  .sheet .sh-sentence{font-size:16px;margin:8px 0 14px}
+  .sheet .sh-charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sheet .chartcard{padding:12px 14px}
+  .sheet #sh-name{font-size:30px!important}
+}
+@media (max-height:560px) and (max-width:900px){.stage-col{height:45vh!important}.stage{height:45vh!important}}
+
+/* ═════════ Duo: iPhone Duo inner display, opened (≈951×585–620 in Safari) ═════════
+   The open device reads like a passport: two pages split at the fold. Explorer on the left page,
+   country detail docked as a sidebar on the right page. Also used on true dual-screen devices
+   (viewport segments: nothing crosses the hinge) and other wide-but-short touch screens.
+   ?duo in the URL previews it on an ordinary screen. */
+body.duo{--seg0:50vw;--seg1l:50vw;--seg1w:50vw;--vw:var(--seg0)}
+@media (horizontal-viewport-segments:2){body.duo{--seg0:env(viewport-segment-width 0 0);--seg1l:env(viewport-segment-left 1 0);--seg1w:env(viewport-segment-width 1 0)}}
+body.duo .wrap{max-width:none;padding:0 20px}
+body.duo .explorer{max-width:calc(var(--seg0) - 40px)}
+body.duo .story{grid-template-columns:calc(var(--seg0) - 40px) calc(var(--seg1w) - 40px);column-gap:calc(var(--seg1l) - var(--seg0) + 40px)}
+body.duo .story-top{max-width:calc(var(--seg0) - 40px)}
+body.duo .chapters{display:none}
+body.duo .sheet{left:var(--seg1l);width:var(--seg1w);top:0;bottom:0;height:auto;border-radius:0;transform:translateX(105%);box-shadow:none;border-left:1px solid var(--outline-var)}
+body.duo .sheet.on,body.duo .sheet.on.full{transform:none;height:auto}
+body.duo .sheet .handle{cursor:default;height:20px}
+body.duo .sh-charts{grid-template-columns:1fr}
+body.duo .row .track{display:none}
+body.duo .row{grid-template-columns:28px 44px minmax(0,1fr) auto}
+body.duo .sh-nav{flex-wrap:wrap}body.duo .sh-pos{order:3;width:100%}
+body.duo .scrim.on:not(.dlg){opacity:0;pointer-events:none}
+.duo-empty{display:none}
+body.duo.in-ex .duo-empty{display:flex;flex-direction:column;justify-content:center;position:fixed;z-index:5;top:0;bottom:0;left:var(--seg1l);width:var(--seg1w);padding:0 40px;box-sizing:border-box;border-left:1px solid var(--outline-var);color:var(--on-surface-var);font-size:18px;font-weight:300}
+.duo-empty .k{font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--primary);margin:0 0 8px}
+.duo-empty p{margin:0;max-width:34ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:150ms!important;transition-delay:0s!important;animation:none!important}.bub,.row{transition:none!important}}
 </style>
 </head>
@@ -304,7 +410,7 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
       <article class="chapter" data-scene="2">
         <p class="k">CHAPTER 03 OF 05</p>
         <h2>That growth is equivalent to <em>2.1 million</em> jobs a year</h2>
-        <p class="body">Each circle is a million jobs, the figure Visa publishes for the study. China, India, the United States and Russia account for most of them.</p>
+        <p class="body">The same economies, now sized by the jobs that growth supported each year. China, India, the United States and Russia account for most of them.</p>
         <p class="note" id="c3-note"></p>
       </article>
       <article class="chapter" data-scene="3">
@@ -315,16 +421,16 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
       <article class="chapter" data-scene="4">
         <p class="k">CHAPTER 05 OF 05</p>
         <h2>Now explore all <em>70 economies</em></h2>
-        <p class="body">Compare them as circles sized by their gain, or as a ranked index. Order by GDP, jobs, population or happiness, and open any country for its year-by-year figures.</p>
+        <p class="body">Every economy in the study, placed roughly where it sits on the globe and sized by its gain. Below, compare them as circles or as a ranked index, order them by GDP, jobs, population or happiness, and open any country for its year-by-year figures.</p>
       </article>
     </div>
     <div class="stage-col">
       <div class="stage" aria-hidden="true">
-        <figure class="scene" data-scene="0"><svg viewBox="0 0 600 440" class="dotfield" id="sc0"></svg></figure>
-        <figure class="scene" data-scene="1"><figcaption>GDP added, cumulative <span>· US$bn, sum of the 70 economies</span></figcaption><svg viewBox="0 0 600 440" id="sc1"></svg></figure>
-        <figure class="scene" data-scene="2"><figcaption>Jobs a year <span>· one circle = 1 million</span></figcaption><svg viewBox="0 0 600 440" id="sc2"></svg></figure>
-        <figure class="scene" data-scene="3"><figcaption>GDP added by market <span>· circle area = US$bn, 2016–2019</span></figcaption><svg viewBox="0 0 600 440" id="sc3"></svg></figure>
-        <figure class="scene cta-scene" data-scene="4"><svg viewBox="0 0 600 220" class="dotfield" id="sc4" style="flex:none;height:auto;max-height:46%"></svg><p>Every country and region in the study, sized by what card payments added.</p><a class="btn-filled" href="#explorer" tabindex="-1">Explore the data</a></figure>
+        <p class="cap" data-scene="1">GDP added by the 70 economies <span>· circle area = US$bn, 2016–2019</span></p>
+        <p class="cap" data-scene="2">Jobs a year, by economy <span>· circle area = jobs</span></p>
+        <p class="cap" data-scene="3">GDP added by market <span>· circle area = US$bn, 2016–2019</span></p>
+        <p class="cap" data-scene="4">All 70 economies, by location <span>· circle area = US$bn, 2016–2019</span></p>
+        <svg viewBox="0 0 600 440" id="flock"><g id="fl-b"></g><g id="fl-n"></g></svg>
       </div>
     </div>
   </section>
@@ -349,8 +455,10 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
       </div>
     </div>
     <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-data">
-      <div class="key" aria-label="Key"><span><span class="sw dev" aria-hidden="true"></span>Developed</span><span><span class="sw emg" aria-hidden="true"></span>Developing</span><span class="kc"><span class="kb" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:14px;height:14px"></i><i style="width:22px;height:22px"></i></span>Circle area = GDP gain, 2016–19</span></div>
+      <div class="keybar" id="keybar">
+      <div class="key" aria-label="Key"><span><span class="sw dev" aria-hidden="true"></span>Developed</span><span><span class="sw emg" aria-hidden="true"></span>Developing</span><span class="kc"><span class="kb" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:14px;height:14px"></i><i style="width:22px;height:22px"></i></span><span class="kt-l">Circle area = GDP gain, 2016–19</span><span class="kt-s">Area = GDP gain</span></span></div>
       <div class="panel-head"><b id="sort-title">A – Z</b><span id="showing" aria-live="polite"></span></div>
+      </div>
       <div class="view" id="view"></div>
     </div>
   </section>
@@ -360,6 +468,7 @@ footer button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underli
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name" aria-hidden="true"></section>
+<aside class="duo-empty" id="duo-empty" aria-hidden="true"><p class="k">COUNTRY DETAIL</p><p>Select a country to see what card payments added there, year by year.</p></aside>
 <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-hidden="true"></section>
 
 <script type="application/json" id="dataset">__DATA__</script>
@@ -371,9 +480,14 @@ const YEARS = DATA.meta.years, Y0 = YEARS[0], Y1 = YEARS[YEARS.length - 1];
 const short = n => n.replace('China Mainland', 'China').replace('Hong Kong, China', 'Hong Kong');
 const C = DATA.countries.map(c => ({ ...c, id: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label: short(c.name), dev: c.market === 'Developed' }));
 const $ = s => document.querySelector(s);
+const duoMQ = matchMedia('(horizontal-viewport-segments: 2), (min-width: 880px) and (max-width: 1100px) and (max-height: 700px) and (pointer: coarse)'), duoHint = new URLSearchParams(location.search).has('duo');
+const isDuo = () => duoMQ.matches || duoHint;
+const compactMQ = matchMedia('(max-width: 900px)');
+function applyDuo(){ document.body.classList.toggle('duo', isDuo()); document.body.classList.toggle('compact', isDuo() || compactMQ.matches); const qi = $('#q'); if (qi) qi.placeholder = document.body.classList.contains('compact') ? 'Search' : 'Find a country'; if (isDuo()) $('#scrim')?.classList.remove('on'); }
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const nf = d => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-const bn = v => '$' + nf(2).format(v) + 'bn';
+const bn = v => v < .005 ? 'under $0.01bn' : '$' + nf(2).format(v) + 'bn';
+const pctF = v => v < .005 ? 'under 0.01%' : nf(2).format(v) + '%';
 const total = C.reduce((a, c) => a + c.gdp_bn, 0);
 const devT = C.filter(c => c.dev).reduce((a, c) => a + c.gdp_bn, 0), emgT = total - devT;
 const yearTotals = YEARS.map((_, i) => C.reduce((a, c) => a + c.gdp_by_year[i], 0));
@@ -385,6 +499,7 @@ $('#retrieved').textContent = new Date(DATA.meta.retrieved + 'T12:00:00').toLoca
 const HEAD_BN = DATA.meta.headline_claims.gdp_bn, HEAD_JOBS = DATA.meta.headline_claims.jobs_per_year_m;
 const big = yearTotals.indexOf(Math.max(...yearTotals));
 $('#c2-body').textContent = `Adding up the 70 country figures gives ${bn(total)}, in line with Visa’s headline of $${HEAD_BN}bn. The gain grew each year to ${YEARS[big]}, then eased in ${Y1}.`;
+$('#c3-note').textContent = `The 70 country figures, read as thousands, add up to about ${nf(1).format(C.reduce((a, c) => a + c.jobs_k, 0) / 1000)} million jobs a year; Visa publishes ${HEAD_JOBS} million.`;
 $('#c2-facts').innerHTML = `<div class="fact"><small>Biggest year</small><b>${YEARS[big]} · $${nf(1).format(yearTotals[big])}bn</b></div><div class="fact"><small>Largest share</small><b>US · ${Math.round(C.find(c => c.name === 'United States').gdp_bn / total * 100)}%</b></div>`;
 $('#c3-note').textContent = `Note: the per-country job figures in the published data add up to about ${nf(1).format(C.reduce((a, c) => a + c.jobs_k, 0) / 1000)} million a year (read as thousands; the source gives no unit).`;
 const nDev = C.filter(c => c.dev).length;
@@ -392,63 +507,123 @@ $('#c4-body').textContent = `${nDev} developed economies took ${bn(devT)}, ${Mat
 
 function el(tag, attrs, parent){ const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
 function txt(x, y, s, attrs, parent){ const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
-// scene 0 & 4: all 70 bubbles, packed loosely by a seeded spiral
-function dotField(svg, w, h, scale){
-  const list = [...C].sort((a, b) => b.gdp_bn - a.gdp_bn);
-  list.forEach((c, i) => {
-    const r = Math.max(2.5, Math.sqrt(c.gdp_bn / maxGdp) * 46 * scale), a = i * 2.39996, d = Math.sqrt(i) * 25 * scale;
-    const cx = w / 2 + Math.cos(a) * d * 1.5, cy = h / 2 + Math.sin(a) * d, st = `transition-delay:${Math.min(i * 12, 700)}ms`;
-    el('circle', { cx, cy, r, fill: c.dev ? 'rgb(0 0 0 / .3)' : 'rgb(255 255 255 / .3)', stroke: '#fff', 'stroke-opacity': c.dev ? .45 : 1, style: st }, svg);
-    if (r > 4) el('circle', { cx, cy, r: 1, fill: '#fff', 'fill-opacity': .5, style: st }, svg);
+/* The story's one continuous element: the 70 economies as bubbles, carried from scene to scene.
+   0 loose cloud · 1 gathered into one sum · 2 resized by jobs · 3 split by market · 4 a spiral from largest to smallest */
+const nDevC = nDev, byGdp = [...C].sort((a, b) => b.gdp_bn - a.gdp_bn);
+function packLayout(items, cx, cy, maxW, maxH){
+  // items: [{c, r}] → greedy spiral packing, then scaled to fit the box
+  const placed = [];
+  [...items].sort((a, b) => b.r - a.r).forEach((it, k) => {
+    if (!k) { placed.push({ ...it, x: 0, y: 0 }); return; }
+    for (let t = 0; t < 4000; t += .12) {
+      const d = 1.1 * t, x = Math.cos(t) * d, y = Math.sin(t) * d * .86;
+      if (placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + it.r + 1.6)) { placed.push({ ...it, x, y }); return; }
+    }
   });
+  const x0 = Math.min(...placed.map(p => p.x - p.r)), x1 = Math.max(...placed.map(p => p.x + p.r));
+  const y0 = Math.min(...placed.map(p => p.y - p.r)), y1 = Math.max(...placed.map(p => p.y + p.r));
+  const k = Math.min(1.8, maxW / (x1 - x0), maxH / (y1 - y0)), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const out = {}; placed.forEach(p => { out[p.c.id] = { x: cx + (p.x - mx) * k, y: cy + (p.y - my) * k, r: p.r * k }; }); return out;
 }
-dotField($('#sc0'), 600, 440, 1);
-dotField($('#sc4'), 600, 220, .55);
-// scene 1: cumulative line
-(function(){
-  const s = $('#sc1'); let cum = 0;
-  const pts = yearTotals.map((v, i) => (cum += v, { v: cum, yr: YEARS[i] }));
-  const x = i => 110 + i * 150, y = v => 380 - v / 300 * 330;
-  [0, 100, 200, 300].forEach(v => { el('line', { x1: 56, x2: 590, y1: y(v), y2: y(v), stroke: '#EEEEEE', 'stroke-opacity': v ? .2 : 1, 'stroke-width': v ? 1 : 2 }, s); txt(44, y(v) + 4, v ? '$' + v + 'bn' : '0', { 'text-anchor': 'end', 'font-size': 13, fill: '#B9B9B9' }, s); });
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(p.v)).join(' ');
-  el('path', { d: d + ` L${x(3)} 380 L${x(0)} 380 Z`, fill: '#B8C4FF', 'fill-opacity': .14 }, s);
-  el('path', { d, fill: 'none', stroke: '#B8C4FF', 'stroke-width': 3, class: 'draw' }, s);
-  pts.forEach((p, i) => { const g = el('g', { class: 'pt' }, s); el('circle', { cx: x(i), cy: y(p.v), r: 6, fill: '#031D40', stroke: '#B8C4FF', 'stroke-width': 3 }, g); txt(x(i), y(p.v) - 16, '$' + nf(1).format(p.v) + 'bn', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#E3E5F7' }, g); txt(x(i), 412, p.yr, { 'text-anchor': 'middle', 'font-size': 14, fill: '#C4C8E6' }, s); });
-})();
-// scene 2: one circle per million jobs, last one partial
-(function(){
-  const s = $('#sc2'), n = Math.ceil(HEAD_JOBS), R = 70, gap = 180, x0 = 300 - (n - 1) * gap / 2;
-  for (let i = 0; i < n; i++) {
-    const f = Math.min(1, HEAD_JOBS - i), cx = x0 + i * gap, g = el('g', { class: 'grow d' + i }, s);
-    if (f < 1) {
-      const cp = el('clipPath', { id: 'jp' }, el('defs', {}, s)); el('rect', { x: cx - R, y: 200 - R, width: 2 * R * f, height: 2 * R }, cp);
-      el('circle', { cx, cy: 200, r: R, fill: 'none', stroke: '#fff', 'stroke-dasharray': '3 5', 'stroke-opacity': .8 }, g);
-      el('circle', { cx, cy: 200, r: R, fill: 'rgb(255 255 255 / .3)', stroke: '#fff', 'clip-path': 'url(#jp)' }, g);
-    } else el('circle', { cx, cy: 200, r: R, fill: 'rgb(255 255 255 / .3)', stroke: '#fff' }, g);
-    if (f >= 1) el('circle', { cx, cy: 200, r: 1.25, fill: '#fff', 'fill-opacity': .5 }, g);
-    txt(cx, 310, f < 1 ? '+' + nf(1).format(f) + ' million' : (i + 1) + ' million', { 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#E3E5F7' }, s);
+const rG = (c, m) => Math.max(3, Math.sqrt(c.gdp_bn / maxGdp) * m);
+const maxJobs = Math.max(...C.map(c => c.jobs_k));
+const L = [];
+// 0 · cloud (seeded sunflower spiral)
+L[0] = {}; byGdp.forEach((c, i) => { const a = i * 2.39996, d = Math.sqrt(i) * 25; L[0][c.id] = { x: 300 + Math.cos(a) * d * 1.5, y: 200 + Math.sin(a) * d, r: rG(c, 46) }; });
+// 1 · one sum
+L[1] = packLayout(C.map(c => ({ c, r: rG(c, 60) })), 300, 165, 460, 300);
+// 2 · jobs
+L[2] = packLayout(C.map(c => ({ c, r: Math.max(2.5, Math.sqrt(c.jobs_k / maxJobs) * 60) })), 300, 200, 480, 370);
+// 3 · developed | developing, both on one area scale
+{ const d = packLayout(C.filter(c => c.dev).map(c => ({ c, r: rG(c, 60) })), 0, 0, 1e4, 1e4), e = packLayout(C.filter(c => !c.dev).map(c => ({ c, r: rG(c, 60) })), 0, 0, 1e4, 1e4);
+  const ext = o => { const v = Object.values(o); return [Math.min(...v.map(p => p.x - p.r)), Math.max(...v.map(p => p.x + p.r)), Math.min(...v.map(p => p.y - p.r)), Math.max(...v.map(p => p.y + p.r))]; };
+  const [a0, a1, b0, b1] = ext(d), [c0, c1, e0, e1] = ext(e);
+  const k = Math.min(1.8, 540 / ((a1 - a0) + (c1 - c0) + 40), 290 / Math.max(b1 - b0, e1 - e0));
+  const wD = (a1 - a0) * k, wE = (c1 - c0) * k, xs = 300 - (wD + wE + 40 * k) / 2, base = 330;
+  L[3] = {};
+  for (const [id, p] of Object.entries(d)) L[3][id] = { x: xs + (p.x - a0) * k, y: base - (b1 - p.y) * k, r: p.r * k };
+  for (const [id, p] of Object.entries(e)) L[3][id] = { x: xs + wD + 40 * k + (p.x - c0) * k, y: base - (e1 - p.y) * k, r: p.r * k };
+  L[3]._lab = { dx: xs + wD / 2, ex: xs + wD + 40 * k + wE / 2, y: base };
+}
+// 4 · the world without a map: each economy at its place on the globe, nudged apart so none overlap (a Dorling layout)
+const GEO = { 'Argentina': [-34.6, -60], 'Australia': [-30, 145], 'Austria': [47.5, 14.5], 'Azerbaijan': [40.4, 49.8], 'Belgium': [50.8, 4.4], 'Brazil': [-15, -48],
+  'Cambodia': [12, 105], 'Canada': [50, -88], 'Chile': [-33.4, -70.6], 'China Mainland': [33, 112], 'Colombia': [4.6, -74], 'Czech Republic': [49.8, 15.5], 'Denmark': [56, 10],
+  'Egypt': [28, 31], 'Finland': [62, 25], 'France': [46.5, 2.5], 'Germany': [51, 10], 'Ghana': [7, -1], 'Greece': [39, 22], 'Hong Kong, China': [22.3, 114.2], 'Hungary': [47.2, 19.5],
+  'India': [22, 79], 'Indonesia': [-4, 113], 'Ireland': [53.3, -8], 'Israel': [31.5, 35], 'Italy': [42.5, 12.5], 'Japan': [36, 138], 'Jordan': [31, 36.5], 'Kazakhstan': [48, 67],
+  'Kenya': [0, 38], 'Kuwait': [29.3, 47.8], 'Lebanon': [33.9, 35.8], 'Malaysia': [3.5, 102], 'Mexico': [22, -102], 'Morocco': [32, -6], 'Myanmar': [20, 96], 'Netherlands': [52.2, 5.3],
+  'New Zealand': [-41, 174], 'Nigeria': [9, 8], 'Norway': [61, 9], 'Oman': [21, 57], 'Peru': [-10, -76], 'Philippines': [12, 122], 'Poland': [52, 19.5], 'Portugal': [39.5, -8],
+  'Puerto Rico': [18.2, -66.5], 'Qatar': [25.3, 51.2], 'Russia': [56, 50], 'Rwanda': [-2, 30], 'Saudi Arabia': [24, 45], 'Serbia': [44, 21], 'Singapore': [1.35, 103.8],
+  'Slovakia': [48.7, 19.7], 'South Africa': [-29, 25], 'South Korea': [36.5, 127.8], 'Spain': [40, -3.7], 'Sri Lanka': [7.8, 80.7], 'Sweden': [60, 15], 'Switzerland': [46.8, 8.2],
+  'Taiwan': [23.7, 121], 'Thailand': [15, 101], 'Tunisia': [34, 9.5], 'Turkey': [39, 35], 'Uganda': [1.3, 32.3], 'Ukraine': [49, 32], 'United Arab Emirates': [24, 54],
+  'United Kingdom': [53, -1.5], 'United States': [39, -97], 'Uruguay': [-32.8, -56], 'Vietnam': [16, 107] };
+{ const pX = lon => 24 + (lon + 125) / 305 * 552, pY = lat => 34 + (68 - lat) / 118 * 350;
+  const ns = C.map(c => { const g = GEO[c.name] || [0, 0], ax = pX(g[1]), ay = pY(g[0]); return { c, ax, ay, x: ax, y: ay, r: rG(c, 50) * 1.0 }; });
+  for (let it = 0; it < 600; it++) {
+    const pull = it < 300 ? .06 : .02;
+    ns.forEach(n => { n.x += (n.ax - n.x) * pull; n.y += (n.ay - n.y) * pull; });
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+      const a = ns[i], b = ns[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01; const min = a.r + b.r + 2;
+      if (d < min) { const push = (min - d) / d / 2; const wa = b.r / (a.r + b.r), wb = a.r / (a.r + b.r); a.x -= dx * push * wa * 2; a.y -= dy * push * wa * 2; b.x += dx * push * wb * 2; b.y += dy * push * wb * 2; }
+    }
+    ns.forEach(n => { n.x = Math.max(n.r + 4, Math.min(596 - n.r, n.x)); n.y = Math.max(n.r + 4, Math.min(424 - n.r, n.y)); });
   }
-})();
-// scene 3: developed vs developing, area ∝ $bn
-(function(){
-  const s = $('#sc3'), R = 150, rD = R, rE = R * Math.sqrt(emgT / devT);
-  const gd = el('g', { class: 'grow' }, s); el('circle', { cx: 210, cy: 200, r: rD, fill: 'rgb(0 0 0 / .3)', stroke: '#fff', 'stroke-opacity': .45 }, gd);
-  const ge = el('g', { class: 'grow d1' }, s); el('circle', { cx: 470, cy: 200 + rD - rE, r: rE, fill: 'rgb(255 255 255 / .3)', stroke: '#fff' }, ge);
-  txt(210, 196, bn(devT), { 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 600, fill: '#F2A900' }, s);
-  txt(210, 222, `Developed · ${nDev}`, { 'text-anchor': 'middle', 'font-size': 15, fill: '#E3E5F7' }, s);
-  txt(470, 200 + rD - rE - 4, bn(emgT), { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 600, fill: '#E3E5F7' }, s);
-  txt(470, 200 + rD - rE + 20, `Developing · ${C.length - nDev}`, { 'text-anchor': 'middle', 'font-size': 14, fill: '#E3E5F7' }, s);
-})();
+  L[4] = {}; ns.forEach(n => { L[4][n.c.id] = { x: n.x, y: n.y, r: n.r }; }); }
+
+// draw the bubbles once; scenes only move them
+const flB = $('#fl-b'), flN = $('#fl-n'), nodes = new Map();
+byGdp.forEach(c => {
+  const g = el('g', {}, flB), p = L[0][c.id];
+  const o = el('circle', { r: p.r, fill: c.dev ? 'rgb(0 0 0 / .3)' : 'rgb(255 255 255 / .3)', stroke: '#fff', 'stroke-opacity': c.dev ? .45 : 1 }, g);
+  const dot = el('circle', { r: 1, fill: '#fff', 'fill-opacity': .5 }, g);
+  g.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  nodes.set(c.id, { g, o, dot, cur: { ...p } });
+});
+// annotations per scene
+const nG = i => { const g = el('g', { 'data-scene': i }, flN); return g; };
+{ const g = nG(1), v = Object.values(L[1]), yb = Math.max(...v.map(p => p.y + p.r));
+  txt(300, yb + 40, bn(total), { 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 600, fill: '#F2A900' }, g);
+  let cum = 0; const steps = yearTotals.map((t, i) => (cum += t, `${YEARS[i]} $${nf(1).format(cum)}bn`));
+  txt(300, yb + 66, 'Running total · ' + steps.join('  →  '), { 'text-anchor': 'middle', 'font-size': 13, fill: '#C4C8E6', class: 'rt' }, g); }
+{ const g = nG(2); [...C].sort((a, b) => b.jobs_k - a.jobs_k).slice(0, 4).forEach(c => { const p = L[2][c.id];
+    txt(p.x, p.y - 3, c.label, { 'text-anchor': 'middle', 'font-size': p.r > 34 ? 14 : 12, 'font-weight': 600, fill: '#fff' }, g);
+    txt(p.x, p.y + 14, nf(0).format(Math.round(c.jobs_k * 1000)), { 'text-anchor': 'middle', 'font-size': 12, fill: '#E3E5F7' }, g); }); }
+{ const g = nG(3), l = L[3]._lab;
+  txt(l.dx, l.y + 30, bn(devT), { 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 600, fill: '#F2A900' }, g);
+  txt(l.dx, l.y + 52, `Developed · ${nDevC}`, { 'text-anchor': 'middle', 'font-size': 14, fill: '#E3E5F7' }, g);
+  txt(l.ex, l.y + 30, bn(emgT), { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600, fill: '#E3E5F7' }, g);
+  txt(l.ex, l.y + 52, `Developing · ${C.length - nDevC}`, { 'text-anchor': 'middle', 'font-size': 14, fill: '#E3E5F7' }, g); }
+{ const g = nG(4); const SHORT = { 'United States': 'US', 'United Kingdom': 'UK', 'China': 'China', 'Japan': 'Japan', 'South Korea': 'Korea', 'Russia': 'Russia' };
+  byGdp.slice(0, 6).forEach(c => { const p = L[4][c.id], t = SHORT[c.label] || c.label, fs = p.r > 30 ? 13 : 11; if (t.length * fs * .58 < p.r * 1.7) txt(p.x, p.y + 4, t, { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: '#fff' }, g); }); }
+
+// move every bubble to scene i's layout
+let tweenId = 0;
+function flyTo(i){
+  const id = ++tweenId, T = RM.matches ? 0 : 1100, t0 = performance.now(), from = new Map([...nodes].map(([k, n]) => [k, { ...n.cur }]));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  flN.querySelectorAll('g').forEach(g => g.classList.toggle('on', +g.dataset.scene === i));
+  const step = now => {
+    if (id !== tweenId) return; let done = true;
+    byGdp.forEach((c, j) => {
+      const n = nodes.get(c.id), a = from.get(c.id), b = L[i][c.id], delay = RM.matches ? 0 : Math.min(j * 4, 280);
+      const t = T ? Math.min(1, Math.max(0, (now - t0 - delay) / T)) : 1; if (t < 1) done = false; const e = ease(t);
+      n.cur = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, r: a.r + (b.r - a.r) * e };
+      n.g.setAttribute('transform', `translate(${n.cur.x.toFixed(2)} ${n.cur.y.toFixed(2)})`); n.o.setAttribute('r', n.cur.r.toFixed(2));
+      n.dot.style.opacity = n.cur.r > 4 ? 1 : 0;
+    });
+    if (!done) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 // scroll-driven: the chapter nearest the viewport centre drives the stage
-const chapters = [...document.querySelectorAll('.chapter')], scenes = [...document.querySelectorAll('.scene')];
+const chapters = [...document.querySelectorAll('.chapter')], caps = [...document.querySelectorAll('.stage .cap')];
 const dots = $('#dots');
 dots.innerHTML = chapters.map((c, i) => `<button type="button" aria-label="Chapter ${i + 1}"><span></span></button>`).join('');
 dots.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => chapters[i].scrollIntoView({ block: 'center' })));
 let cur = -1;
 function setScene(i){
   if (i === cur) return; cur = i;
-  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
+  caps.forEach(s => s.classList.toggle('on', +s.dataset.scene === i)); flyTo(i);
   dots.querySelectorAll('button').forEach((b, j) => { b.toggleAttribute('aria-current', j === i); if (j === i) b.setAttribute('aria-current', 'step'); b.classList.toggle('done', j < i); });
 }
 const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setScene(+e.target.dataset.scene); }); }, { rootMargin: '-45% 0px -45% 0px' });
@@ -459,19 +634,19 @@ $('#skip').addEventListener('click', () => setTimeout(() => $('#ex-title').focus
 
 /* ═════════ Explorer ═════════ */
 const OPTS = [
-  { k: 'name', label: 'A – Z', title: 'A – Z', val: c => c.label, dir: 1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
-  { k: 'gdp_bn', label: 'Contribution to GDP ($)', title: 'Highest contribution to GDP ($)', val: c => c.gdp_bn, dir: -1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
-  { k: 'gdp_pct', label: 'Contribution to GDP (%)', title: 'Highest contribution to GDP (%)', val: c => c.gdp_pct, dir: -1, fmt: c => nf(2).format(c.gdp_pct) + '%', bar: c => c.gdp_pct / 0.31 },
-  { k: 'jobs_k', label: 'Employment', title: 'Highest number of jobs added', val: c => c.jobs_k, dir: -1, fmt: c => nf(0).format(Math.round(c.jobs_k * 1000)), bar: c => c.jobs_k / 398.37 },
-  { k: 'population', label: 'Population', title: 'Highest population', val: c => c.population, dir: -1, fmt: c => c.population >= 1e9 ? nf(2).format(c.population / 1e9) + 'bn' : nf(1).format(c.population / 1e6) + 'm', bar: c => c.population / 1397715000 },
-  { k: 'happiness', label: 'Happiness', title: 'Highest ranked for happiness', val: c => c.happiness_rank, dir: 1, fmt: c => c.happiness_score == null ? 'n/a' : nf(2).format(c.happiness_score), bar: c => (c.happiness_score || 0) / 8 },
+  { k: 'name', label: 'A – Z', short: 'A – Z', title: 'A – Z', val: c => c.label, dir: 1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
+  { k: 'gdp_bn', label: 'Contribution to GDP ($)', short: 'GDP gain ($)', title: 'Highest contribution to GDP ($)', val: c => c.gdp_bn, dir: -1, fmt: c => bn(c.gdp_bn), bar: c => c.gdp_bn / maxGdp },
+  { k: 'gdp_pct', label: 'Contribution to GDP (%)', short: 'GDP gain (%)', title: 'Highest contribution to GDP (%)', val: c => c.gdp_pct, dir: -1, fmt: c => pctF(c.gdp_pct), bar: c => c.gdp_pct / 0.31 },
+  { k: 'jobs_k', label: 'Employment', short: 'Jobs', title: 'Highest number of jobs added', val: c => c.jobs_k, dir: -1, fmt: c => nf(0).format(Math.round(c.jobs_k * 1000)), bar: c => c.jobs_k / 398.37 },
+  { k: 'population', label: 'Population', short: 'Population', title: 'Highest population', val: c => c.population, dir: -1, fmt: c => c.population >= 1e9 ? nf(2).format(c.population / 1e9) + 'bn' : nf(1).format(c.population / 1e6) + 'm', bar: c => c.population / 1397715000 },
+  { k: 'happiness', label: 'Happiness', short: 'Happiness', title: 'Highest ranked for happiness', val: c => c.happiness_rank, dir: 1, fmt: c => c.happiness_score == null ? 'n/a' : nf(2).format(c.happiness_score), bar: c => (c.happiness_score || 0) / 8 },
 ];
-const state = { view: 'data', sort: 'name', markets: new Set(), q: '', sel: null };
+const state = { view: 'data', sort: 'gdp_bn', markets: new Set(), q: '', sel: null };
 (function readHash(){
   const p = new URLSearchParams(location.hash.slice(1));
   if (['data', 'index'].includes(p.get('view'))) state.view = p.get('view');
   if (OPTS.some(o => o.k === p.get('sort'))) state.sort = p.get('sort');
-  (p.get('market') || '').split(',').filter(m => ['Developed', 'Emerging'].includes(m)).forEach(m => state.markets.add(m));
+  (p.get('market') || '').split(',').map(m => m === 'Developing' ? 'Emerging' : m).filter(m => ['Developed', 'Emerging'].includes(m)).forEach(m => state.markets.add(m));
   state.q = p.get('q') || '';
   if (p.has('view') || p.has('sort') || p.has('c')) requestAnimationFrame(() => $('#explorer').scrollIntoView());
   state.selFromHash = p.get('c');
@@ -479,8 +654,8 @@ const state = { view: 'data', sort: 'name', markets: new Set(), q: '', sel: null
 function writeHash(){
   const p = new URLSearchParams();
   if (state.view !== 'data') p.set('view', state.view);
-  if (state.sort !== 'name') p.set('sort', state.sort);
-  if (state.markets.size) p.set('market', [...state.markets].join(','));
+  if (state.sort !== 'gdp_bn') p.set('sort', state.sort);
+  if (state.markets.size) p.set('market', [...state.markets].map(m => m === 'Emerging' ? 'Developing' : m).join(','));
   if (state.q) p.set('q', state.q);
   if (state.sel) p.set('c', state.sel);
   history.replaceState(null, '', p.toString() ? '#' + p : location.pathname + location.search);
@@ -501,18 +676,24 @@ const orderBtn = $('#order-btn'), menu = $('#order-menu');
 menu.innerHTML = OPTS.map(o => `<li role="none"><button role="menuitemradio" class="sl" aria-checked="false" data-k="${o.k}">${o.label}<svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></li>`).join('');
 function openMenu(open){
   orderBtn.setAttribute('aria-expanded', open);
-  if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('on')); (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus(); }
+  if (open) {
+    const bar = $('#bar'), bt = bar.getBoundingClientRect().top;
+    if (bt > 0 && innerHeight - orderBtn.getBoundingClientRect().bottom < 300) scrollBy({ top: bt, behavior: 'instant' });
+    menu.hidden = false; menu.style.left = '';
+    const br = bar.getBoundingClientRect(), edge = br.right - 16, wl = menu.parentElement.getBoundingClientRect().left;
+    menu.style.maxWidth = (br.width - 32) + 'px'; menu.style.maxHeight = Math.max(160, innerHeight - orderBtn.getBoundingClientRect().bottom - 16) + 'px';
+    if (wl + menu.offsetWidth > edge) menu.style.left = (edge - wl - menu.offsetWidth) + 'px'; requestAnimationFrame(() => menu.classList.add('on')); (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus({ preventScroll: true }); }
   else { menu.classList.remove('on'); setTimeout(() => { if (!menu.classList.contains('on')) menu.hidden = true; }, 200); }
 }
 orderBtn.addEventListener('click', () => openMenu(menu.hidden));
-menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.sort = b.dataset.k; openMenu(false); orderBtn.focus(); render(true); });
+menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.sort = b.dataset.k; openMenu(false); orderBtn.focus({ preventScroll: true }); render(true); });
 menu.addEventListener('keydown', e => {
   const items = [...menu.querySelectorAll('button')], i = items.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-  else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
-  else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
-  else if (e.key === 'Escape' || e.key === 'Tab') { openMenu(false); if (e.key === 'Escape') { e.stopPropagation(); orderBtn.focus(); } }
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus({ preventScroll: true }); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus({ preventScroll: true }); }
+  else if (e.key === 'Home') { e.preventDefault(); items[0].focus({ preventScroll: true }); }
+  else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus({ preventScroll: true }); }
+  else if (e.key === 'Escape' || e.key === 'Tab') { openMenu(false); if (e.key === 'Escape') { e.stopPropagation(); orderBtn.focus({ preventScroll: true }); } }
 });
 document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu-wrap')) openMenu(false); });
 
@@ -544,7 +725,7 @@ $('.seg').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key
 
 /* Data view: bubbles */
 let field = null; const bubs = new Map();
-const R_MAX = 58, PITCH = 118, ROW = 205;
+let R_MAX = 58, PITCH = 118;
 const rad = c => Math.max(5, Math.sqrt(c.gdp_bn / maxGdp) * R_MAX);
 function buildField(){
   field = document.createElement('div'); field.className = 'field'; field.setAttribute('role', 'list'); field.style.setProperty('--pitch', PITCH + 'px');
@@ -562,26 +743,32 @@ function buildField(){
   new ResizeObserver(() => { if (state.view === 'data') layoutField(list(), false); }).observe(viewEl);
 }
 function layoutField(L, animate){
+  const cmp = document.body.classList.contains('compact') && !isDuo();
+  if ((cmp ? 96 : 118) !== PITCH) { PITCH = cmp ? 96 : 118; R_MAX = cmp ? 44 : 58; field.style.setProperty('--pitch', PITCH + 'px');
+    bubs.forEach((b, id) => { const r = rad(C.find(c => c.id === id)); const i = b.querySelector('.c'); i.style.width = i.style.height = 2 * r + 'px'; }); }
   const w = viewEl.clientWidth || 1000, cols = Math.max(2, Math.floor(w / PITCH)), pitch = w / cols;
   const o = OPTS.find(x => x.k === state.sort), show = o.k === 'name' ? OPTS[1] : o;
+  const nRows = Math.ceil(L.length / cols), rowDisc = [], rowY = [0];
+  for (let r = 0; r < nRows; r++) { const m = Math.max(...L.slice(r * cols, r * cols + cols).map(rad)); rowDisc[r] = Math.max(44, 2 * m + 16); rowY[r + 1] = rowY[r] + rowDisc[r] + 74; }
   bubs.forEach(b => { b.style.display = 'none'; });
   L.forEach((c, i) => {
     const b = bubs.get(c.id); b.style.display = '';
     b.querySelector('.v').textContent = show.fmt(c);
     b.style.transitionDelay = animate && !RM.matches ? Math.min(i * 10, 500) + 'ms' : '0ms';
-    b.style.transform = `translate(${(i % cols) * pitch + (pitch - PITCH) / 2}px,${Math.floor(i / cols) * ROW}px)`;
+    const row = Math.floor(i / cols); b.querySelector('.disc').style.height = rowDisc[row] + 'px';
+    b.style.transform = `translate(${(i % cols) * pitch + (pitch - PITCH) / 2}px,${rowY[row]}px)`;
     b.classList.toggle('active', state.sel === c.id);
     b.setAttribute('aria-label', `${c.label}, ${c.dev ? 'developed' : 'developing'}. ${show.label}: ${show.fmt(c)}. Open details`);
     field.appendChild(b);
   });
-  field.style.height = Math.ceil(L.length / cols) * ROW + 'px';
+  field.style.height = rowY[nRows] + 'px';
 }
 
 /* Rich tooltip with the 4-year pattern */
 const tip = $('#tip');
 function showTip(b){
   const c = C.find(x => x.id === b.dataset.id), m = Math.max(...c.gdp_by_year) || 1;
-  tip.innerHTML = `<b>${c.label}</b><div class="s">${nf(2).format(c.gdp_pct)}% of GDP a year · +${bn(c.gdp_bn)}</div>
+  tip.innerHTML = `<b>${c.label}</b><div class="s">${pctF(c.gdp_pct)} of GDP a year · +${bn(c.gdp_bn)}</div>
     <div class="mini">${c.gdp_by_year.map(v => `<div>$${nf(2).format(v)}<i style="height:${Math.max(1, v / m * 48)}px"></i></div>`).join('')}</div>
     <div class="yrs">${YEARS.map(y => `<span>${y}</span>`).join('')}</div><div class="hint">Select for full details</div>`;
   const r = b.querySelector('.c').getBoundingClientRect();
@@ -600,7 +787,7 @@ function renderList(L, animate){
   viewEl.innerHTML = `<ol class="list${animate ? ' anim' : ''}" aria-label="Countries, ${o.title.toLowerCase()}">${L.map((c, i) => {
     const v = o.val(c); if (v != null) rank++;
     const r = Math.max(4, Math.sqrt(c.gdp_bn / maxGdp) * 27);
-    const sup = `${c.dev ? 'Developed' : 'Developing'} · ${bn(c.gdp_bn)} · ${nf(2).format(c.gdp_pct)}% of GDP a year · ${nf(0).format(Math.round(c.jobs_k * 1000))} jobs a year`;
+    const sup = `${c.dev ? 'Developed' : 'Developing'} · ${bn(c.gdp_bn)} · ${pctF(c.gdp_pct)} of GDP a year · ${nf(0).format(Math.round(c.jobs_k * 1000))} jobs a year`;
     const vv = show.fmt(c), na = vv === 'n/a';
     return `<li><button type="button" class="row sl${state.sel === c.id ? ' active' : ''}" data-id="${c.id}" style="animation-delay:${Math.min(i * 14, 420)}ms">
       <span class="rk">${o.k === 'name' ? '' : (v == null ? '–' : rank)}</span>
@@ -616,7 +803,7 @@ function renderList(L, animate){
 function render(animate){
   hideTip();
   const L = list(), o = OPTS.find(x => x.k === state.sort);
-  $('#order-label').textContent = 'Order by: ' + o.label;
+  $('#order-label').innerHTML = '<span class="pre">Order by: </span><span class="lf">' + o.label + '</span><span class="ls">' + (o.short || o.label) + '</span>';
   menu.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.k === state.sort));
   document.querySelectorAll('[data-market]').forEach(b => b.setAttribute('aria-pressed', state.markets.has(b.dataset.market)));
   $('#sort-title').textContent = o.title;
@@ -634,9 +821,15 @@ function render(animate){
 const sheet = $('#sheet'), scrim = $('#scrim');
 let lastTrigger = null;
 function niceMax(v, steps){ for (const s of steps) if (v <= s) return s; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; }
+function chartW(){
+  const sw = sheet.clientWidth || Math.min(innerWidth, 1248), pad = parseFloat(getComputedStyle(sheet).paddingLeft) * 2 || 48;
+  const two = (innerWidth > 900 && !isDuo()) || (innerHeight <= 560 && innerWidth > 560);
+  const inner = sw - pad - (two ? 20 : 0), card = (two ? inner / 2 : inner) - 40;
+  return Math.max(240, Math.min(620, Math.round(card)));
+}
 function chart(vals, kind){
   const max = kind === 'gdp' ? niceMax(Math.max(...vals), [0.5, 1, 2, 3]) : niceMax(Math.max(...vals), [5, 10, 25, 50]);
-  const W = innerWidth < 900 ? 380 : 560, H = 230, base = 190, top = 26, x0 = 60, bw = 54, step = (W - x0 - 10) / 4, y = v => base - (base - top) * v / max;
+  const W = chartW(), H = 230, base = 190, top = 26, x0 = 52, bw = Math.min(54, (W - 70) / 4 - 14), step = (W - x0 - 10) / 4, y = v => base - (base - top) * v / max;
   const f = kind === 'gdp' ? v => '$' + nf(2).format(v) : v => nf(1).format(v);
   const lab = v => v === 0 ? '0' : kind === 'gdp' ? '$' + (Math.round(v * 100) / 100) + 'bn' : String(Math.round(v * 10) / 10);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind === 'gdp' ? 'Contribution to GDP, US$bn' : 'Jobs supported, thousands'}: ${vals.map((v, i) => YEARS[i] + ' ' + f(v)).join(', ')}">`;
@@ -674,8 +867,8 @@ function openSheet(id, trigger){
   state.sel = id; lastTrigger = trigger || lastTrigger;
   document.querySelectorAll('.bub.active,.row.active').forEach(e => e.classList.remove('active'));
   bubs.get(id)?.classList.add('active'); viewEl.querySelector(`.row[data-id="${id}"]`)?.classList.add('active');
-  sheet.innerHTML = `<button class="handle" type="button" aria-label="Expand or collapse details"></button>
-    <div class="sh-top"><div><p class="k" style="margin:0;font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--primary)">RANK ${gRank} OF ${C.length} · ${c.dev ? 'DEVELOPED' : 'DEVELOPING'}</p>
+  sheet.innerHTML = `<button class="handle" type="button" aria-label="Expand details" aria-expanded="false"></button>
+    <div class="sh-top"><div><p class="k" style="margin:0;font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--primary)">#${gRank} OF ${C.length} BY GDP GAIN · ${c.dev ? 'DEVELOPED' : 'DEVELOPING'}</p>
       <h2 id="sh-name" tabindex="-1" style="outline:none;margin:6px 0 0;font-size:40px;font-weight:400;line-height:1.1;color:var(--gold)">${c.label}</h2></div>
       <button class="icon-btn sl sh-close" type="button" aria-label="Close details"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="sh-sentence">${sentence(c)}</p>
@@ -688,8 +881,8 @@ function openSheet(id, trigger){
       <span class="sh-pos">${i + 1} of ${L.length} · ${OPTS.find(o => o.k === state.sort).label}<br>← → to move between countries</span>
       ${navBtn(next, 'next')}
     </nav>`;
-  const wasOpen = sheet.classList.contains('on');
-  sheet.setAttribute('aria-hidden', 'false'); scrim.classList.add('on');
+  const wasOpen = sheet.classList.contains('on'); sheet.scrollTop = 0;
+  sheet.setAttribute('aria-hidden', 'false'); sheet.setAttribute('aria-modal', String(!isDuo())); if (!isDuo()) scrim.classList.add('on');
   if (!wasOpen) sheet.classList.remove('full');
   requestAnimationFrame(() => sheet.classList.add('on'));
   sheet.querySelector('.sh-close').addEventListener('click', () => closeSheet());
@@ -703,9 +896,11 @@ function closeSheet(silent){
   sheet.classList.remove('on', 'full'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true');
   document.querySelectorAll('.bub.active,.row.active').forEach(e => e.classList.remove('active'));
   const id = state.sel; state.sel = null; writeHash();
-  if (!silent) { const t = (lastTrigger && lastTrigger.isConnected) ? lastTrigger : (bubs.get(id)?.isConnected ? bubs.get(id) : viewEl.querySelector(`.row[data-id="${id}"]`)); t?.focus({ preventScroll: true }); }
+  if (!silent) { const t = (lastTrigger && lastTrigger.isConnected && lastTrigger.dataset.id === id) ? lastTrigger : (bubs.get(id)?.isConnected ? bubs.get(id) : viewEl.querySelector(`.row[data-id="${id}"]`)); t?.focus({ preventScroll: true }); }
 }
 function bindHandle(h){
+  const sync = () => { const f = sheet.classList.contains('full'); h.setAttribute('aria-expanded', f); h.setAttribute('aria-label', f ? 'Collapse details' : 'Expand details'); };
+  new MutationObserver(sync).observe(sheet, { attributes: true, attributeFilter: ['class'] });
   h.addEventListener('click', e => { if (!h._dragged) sheet.classList.toggle('full'); h._dragged = false; });
   h.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); sheet.classList.add('full'); } if (e.key === 'ArrowDown') { e.preventDefault(); sheet.classList.contains('full') ? sheet.classList.remove('full') : closeSheet(); } });
   h.addEventListener('pointerdown', e => {
@@ -728,8 +923,8 @@ dlg.innerHTML = `<h2 id="dlg-title" tabindex="-1" style="outline:none">Sources a
   <h3>DATA NOTES</h3><p>Country GDP figures sum to ${bn(total)}. Job figures are yearly averages with no unit in the source; read as thousands they sum to about ${nf(1).format(C.reduce((a, c) => a + c.jobs_k, 0) / 1000)} million a year, against Visa’s stated ${HEAD_JOBS} million. Values are rounded to two decimals in the source; missing happiness scores are shown as n/a, never zero.</p>
   <div class="foot"><button type="button" class="btn-text sl" id="dlg-close">Close</button></div>`;
 let dlgTrigger = null;
-function openDialog(){ closeSheet(true); dlgTrigger = document.activeElement; dlg.classList.add('on'); dlg.setAttribute('aria-hidden', 'false'); scrim.classList.add('on'); dlg.scrollTop = 0; $('#dlg-title').focus({ preventScroll: true }); }
-function closeDialog(silent){ if (!dlg.classList.contains('on')) return; dlg.classList.remove('on'); dlg.setAttribute('aria-hidden', 'true'); if (!sheet.classList.contains('on')) scrim.classList.remove('on'); if (!silent) dlgTrigger?.focus(); }
+function openDialog(){ closeSheet(true); dlgTrigger = document.activeElement; dlg.classList.add('on'); dlg.setAttribute('aria-hidden', 'false'); scrim.classList.add('on', 'dlg'); dlg.scrollTop = 0; $('#dlg-title').focus({ preventScroll: true }); }
+function closeDialog(silent){ if (!dlg.classList.contains('on')) return; dlg.classList.remove('on'); dlg.setAttribute('aria-hidden', 'true'); scrim.classList.remove('dlg'); if (!sheet.classList.contains('on') || isDuo()) scrim.classList.remove('on'); if (!silent) dlgTrigger?.focus(); }
 $('#src-btn').addEventListener('click', openDialog);
 $('#dlg-close').addEventListener('click', () => closeDialog());
 
@@ -740,7 +935,7 @@ document.addEventListener('keydown', e => {
     const b = sheet.querySelector(`.nb.${e.key === 'ArrowLeft' ? 'prev' : 'next'}:not([disabled])`); if (b) { e.preventDefault(); openSheet(b.dataset.go, null); sheet.querySelector(`.nb.${e.key === 'ArrowLeft' ? 'prev' : 'next'}`)?.focus(); }
   }
   if (e.key !== 'Tab') return;
-  const layer = dlg.classList.contains('on') ? dlg : sheet.classList.contains('on') ? sheet : null; if (!layer) return;
+  const layer = dlg.classList.contains('on') ? dlg : (sheet.classList.contains('on') && !isDuo()) ? sheet : null; if (!layer) return;
   const f = [...layer.querySelectorAll('button:not([disabled]),[tabindex="0"]')]; if (!f.length) return;
   const i = f.indexOf(document.activeElement);
   if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
@@ -748,7 +943,37 @@ document.addEventListener('keydown', e => {
 
 /* Header locks in: subtle divider + smaller title once the bar sticks */
 const barEl = $('#bar'), sentinel = document.createElement('div'); sentinel.style.height = '1px'; barEl.before(sentinel);
-new IntersectionObserver(([e]) => barEl.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(sentinel);
+
+
+/* Second step: the key and section title lock under the header; heights are measured so nothing overlaps at any width */
+const keyEl = $('#keybar'), root = document.documentElement;
+new ResizeObserver(() => { root.style.setProperty('--bar-h', barEl.offsetHeight + 'px'); root.style.setProperty('--key-h', (getComputedStyle(keyEl).position === 'sticky' ? keyEl.offsetHeight : 0) + 'px'); }).observe(barEl);
+new ResizeObserver(() => root.style.setProperty('--key-h', (getComputedStyle(keyEl).position === 'sticky' ? keyEl.offsetHeight : 0) + 'px')).observe(keyEl);
+const keySentinel = document.createElement('div'); keySentinel.style.cssText = 'height:1px;margin-top:-1px'; keyEl.before(keySentinel);
+// Stuck states read from layout on every frame of scrolling (observers miss long jumps such as deep links)
+let stuckRAF = 0;
+const syncStuck = () => { stuckRAF = 0;
+  const st = sentinel.getBoundingClientRect().top, was = barEl.classList.contains('stuck');
+  barEl.classList.toggle('stuck', was ? st < 12 : st < 0);
+  const kt = keySentinel.getBoundingClientRect().top, lim = document.body.classList.contains('bar-away') ? 1 : barEl.offsetHeight + 1;
+  keyEl.classList.toggle('stuck', kt < lim && keyEl.getBoundingClientRect().bottom > 0); };
+addEventListener('scroll', () => { stuckRAF ||= requestAnimationFrame(syncStuck); }, { passive: true });
+addEventListener('resize', syncStuck); syncStuck();
+
+/* Compact screens: the header slides away while reading down and comes back on any scroll up */
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY, dy = y - lastY, b = document.body;
+  if (!b.classList.contains('compact') || !barEl.classList.contains('stuck') || !menu.hidden || document.activeElement === $('#q')) b.classList.remove('bar-away');
+  else if (dy > 8) b.classList.add('bar-away'); else if (dy < -8) b.classList.remove('bar-away');
+  if (Math.abs(dy) > 8) lastY = y;
+}, { passive: true });
+
+/* Duo: dual-screen devices get a docked, non-modal detail pane on the second screen */
+new IntersectionObserver(([e]) => document.body.classList.toggle('in-ex', e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe($('#explorer'));
+duoMQ.addEventListener?.('change', () => { applyDuo(); render(false); });
+compactMQ.addEventListener?.('change', applyDuo);
+applyDuo();
 
 /* Init */
 tabs.forEach(t => { const on = t.dataset.view === state.view; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
