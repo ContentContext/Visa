@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="21px" height="21px" viewBox="0 0 21 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 3.8.3 (29802) - http://www.bohemiancoding.com/sketch -->
+    <title>summer</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="summer" stroke="#FFD700">
+            <path d="M10.5,17 C14.0898509,17 17,14.0898509 17,10.5 C17,6.91014913 14.0898509,4 10.5,4 C6.91014913,4 4,6.91014913 4,10.5 C4,14.0898509 6.91014913,17 10.5,17 Z" id="Oval-1"></path>
+            <path d="M10.5,0.5 L10.5,3.6622777" id="Line" stroke-linecap="square"></path>
+            <path d="M14.71,1.62806609 L14.71,4.78806618" id="Line" stroke-linecap="square" transform="translate(14.710000, 3.208066) rotate(-330.000000) translate(-14.710000, -3.208066) "></path>
+            <path d="M17.7909476,4.70943058 L17.7909476,7.87170827" id="Line" stroke-linecap="square" transform="translate(17.790948, 6.290569) rotate(-300.000000) translate(-17.790948, -6.290569) "></path>
+            <path d="M18.9188612,8.91886115 L18.9188612,12.0811388" id="Line" stroke-linecap="square" transform="translate(18.918861, 10.500000) rotate(-270.000000) translate(-18.918861, -10.500000) "></path>
+            <path d="M17.7909476,13.1282917 L17.7909476,16.2905694" id="Line" stroke-linecap="square" transform="translate(17.790948, 14.709431) rotate(-240.000000) translate(-17.790948, -14.709431) "></path>
+            <path d="M14.7094306,16.2098088 L14.7094306,19.3720865" id="Line" stroke-linecap="square" transform="translate(14.709431, 17.790948) rotate(-210.000000) translate(-14.709431, -17.790948) "></path>
+            <path d="M10.5,17.3377223 L10.5,20.5" id="Line" stroke-linecap="square" transform="translate(10.500000, 18.918861) rotate(-180.000000) translate(-10.500000, -18.918861) "></path>
+            <path d="M6.29056942,16.2098088 L6.29056942,19.3720865" id="Line" stroke-linecap="square" transform="translate(6.290569, 17.790948) rotate(-150.000000) translate(-6.290569, -17.790948) "></path>
+            <path d="M3.20905237,13.1282917 L3.20905237,16.2905694" id="Line" stroke-linecap="square" transform="translate(3.209052, 14.709431) rotate(-120.000000) translate(-3.209052, -14.709431) "></path>
+            <path d="M2.08113885,8.91886115 L2.08113885,12.0811388" id="Line" stroke-linecap="square" transform="translate(2.081139, 10.500000) rotate(-90.000000) translate(-2.081139, -10.500000) "></path>
+            <path d="M3.20905237,4.70943058 L3.20905237,7.87170827" id="Line" stroke-linecap="square" transform="translate(3.209052, 6.290569) rotate(-60.000000) translate(-3.209052, -6.290569) "></path>
+            <path d="M6.29056942,1.62791352 L6.29056942,4.79019122" id="Line" stroke-linecap="square" transform="translate(6.290569, 3.209052) rotate(-30.000000) translate(-6.290569, -3.209052) "></path>
+        </g>
+    </g>
+</svg>

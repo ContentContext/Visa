@@ -1,0 +1,1229 @@
+{
+ "meta": {
+  "title": "The Gold Standard: Visa and the Olympic Games",
+  "original_url": "https://www.visa.com/visa-olympics-30-years-interactive-graphic/index.html",
+  "archived_url": "https://web.archive.org/web/20180228002115/https://www.visa.com/visa-olympics-30-years-interactive-graphic/index.html",
+  "extracted_from": "dist/javascript/bundle.js, module 6 (data object)",
+  "sources": [
+   "Olympic.org",
+   "Paralympic.org",
+   "rio2016.com",
+   "World Bank",
+   "Guinness World Records",
+   "USA.visa.com"
+  ],
+  "notes": [
+   "Temperature is the host country's average for the months in which the Games took place (World Bank data, available to 2012).",
+   "Sochi 2014 has no temperature data.",
+   "Rio 2016 had no statistics in the original; only milestones.",
+   "change_pct compares athletes with the previous Games of the same season and type.",
+   "In 1988 the Paralympic Winter Games were held in Innsbruck, separately from the Olympic Winter Games in Calgary.",
+   "The original summary panel gave slightly different Paralympic athlete counts (Seoul 3,057; London 4,237; Sochi 547) from its own timeline (3,059; 4,302; 538). This rebuild uses the timeline figures throughout."
+  ]
+ },
+ "categories": [
+  {
+   "id": "visa",
+   "name": "Visa landmarks"
+  },
+  {
+   "id": "events",
+   "name": "Events"
+  },
+  {
+   "id": "firsts",
+   "name": "Firsts"
+  },
+  {
+   "id": "records",
+   "name": "Records"
+  }
+ ],
+ "years": [
+  {
+   "year": 1986,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 1987,
+   "context": "Earth's closest supernova reappears after 383 years",
+   "games": []
+  },
+  {
+   "year": 1988,
+   "context": null,
+   "games": [
+    "seoul-1988",
+    "innsbruck-1988",
+    "calgary-1988"
+   ]
+  },
+  {
+   "year": 1989,
+   "context": "Berlin Wall falls",
+   "games": []
+  },
+  {
+   "year": 1990,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 1991,
+   "context": "Soviet Union dissolves",
+   "games": []
+  },
+  {
+   "year": 1992,
+   "context": null,
+   "games": [
+    "albertville-1992",
+    "barcelona-1992"
+   ]
+  },
+  {
+   "year": 1993,
+   "context": "Jurassic Park releases",
+   "games": []
+  },
+  {
+   "year": 1994,
+   "context": null,
+   "games": [
+    "lillehammer-1994"
+   ]
+  },
+  {
+   "year": 1995,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 1996,
+   "context": null,
+   "games": [
+    "atlanta-1996"
+   ]
+  },
+  {
+   "year": 1997,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 1998,
+   "context": null,
+   "games": [
+    "nagano-1998"
+   ]
+  },
+  {
+   "year": 1999,
+   "context": "Euro becomes official currency for 11 EU countries",
+   "games": []
+  },
+  {
+   "year": 2000,
+   "context": null,
+   "games": [
+    "sydney-2000"
+   ]
+  },
+  {
+   "year": 2001,
+   "context": "Same-sex marriage is legalized in the Netherlands, the first country to do so",
+   "games": []
+  },
+  {
+   "year": 2002,
+   "context": null,
+   "games": [
+    "salt-lake-city-2002"
+   ]
+  },
+  {
+   "year": 2003,
+   "context": "The Human Genome Project is completed",
+   "games": []
+  },
+  {
+   "year": 2004,
+   "context": null,
+   "games": [
+    "athens-2004"
+   ]
+  },
+  {
+   "year": 2005,
+   "context": "YouTube launches",
+   "games": []
+  },
+  {
+   "year": 2006,
+   "context": null,
+   "games": [
+    "torino-2006"
+   ]
+  },
+  {
+   "year": 2007,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 2008,
+   "context": null,
+   "games": [
+    "beijing-2008"
+   ]
+  },
+  {
+   "year": 2009,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 2010,
+   "context": null,
+   "games": [
+    "vancouver-2010"
+   ]
+  },
+  {
+   "year": 2011,
+   "context": "Prince William and Catherine Middleton marry",
+   "games": []
+  },
+  {
+   "year": 2012,
+   "context": null,
+   "games": [
+    "london-2012"
+   ]
+  },
+  {
+   "year": 2013,
+   "context": null,
+   "games": []
+  },
+  {
+   "year": 2014,
+   "context": null,
+   "games": [
+    "sochi-2014"
+   ]
+  },
+  {
+   "year": 2015,
+   "context": "First universal climate deal is signed",
+   "games": []
+  },
+  {
+   "year": 2016,
+   "context": null,
+   "games": [
+    "rio-2016"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "id": "seoul-1988",
+   "year": 1988,
+   "city": "Seoul",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 8397,
+    "change_pct": null,
+    "male_pct": 74,
+    "female_pct": 26,
+    "temp_f": 68,
+    "countries": 159,
+    "events": 237,
+    "tickets_sold_pct": 75,
+    "tickets_label": "3.3m of 4.4m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 3059,
+    "change_pct": null,
+    "male_pct": 78,
+    "female_pct": 22,
+    "temp_f": 58,
+    "countries": 61
+   }
+  },
+  {
+   "id": "innsbruck-1988",
+   "year": 1988,
+   "city": "Innsbruck",
+   "season": "winter",
+   "olympic": {
+    "held_here": false,
+    "athletes": null,
+    "change_pct": null,
+    "male_pct": null,
+    "female_pct": null,
+    "temp_f": null,
+    "countries": null,
+    "events": null,
+    "tickets_sold_pct": null,
+    "tickets_label": null
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 377,
+    "change_pct": null,
+    "male_pct": 80,
+    "female_pct": 20,
+    "temp_f": 32,
+    "countries": 22
+   }
+  },
+  {
+   "id": "calgary-1988",
+   "year": 1988,
+   "city": "Calgary",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 1423,
+    "change_pct": null,
+    "male_pct": 79,
+    "female_pct": 21,
+    "temp_f": -9,
+    "countries": 57,
+    "events": 46,
+    "tickets_sold_pct": 84,
+    "tickets_label": "1.6m of 1.9m tickets sold"
+   },
+   "paralympic": {
+    "held_here": false,
+    "athletes": null,
+    "change_pct": null,
+    "male_pct": null,
+    "female_pct": null,
+    "temp_f": null,
+    "countries": null
+   }
+  },
+  {
+   "id": "albertville-1992",
+   "year": 1992,
+   "city": "Albertville",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 1801,
+    "change_pct": 26.56,
+    "male_pct": 73,
+    "female_pct": 27,
+    "temp_f": 40,
+    "countries": 64,
+    "events": null,
+    "tickets_sold_pct": 75,
+    "tickets_label": "900k of 1.2m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 365,
+    "change_pct": -3.18,
+    "male_pct": 79,
+    "female_pct": 21,
+    "temp_f": 45,
+    "countries": 24
+   }
+  },
+  {
+   "id": "barcelona-1992",
+   "year": 1992,
+   "city": "Barcelona",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 9356,
+    "change_pct": 11.42,
+    "male_pct": 71,
+    "female_pct": 29,
+    "temp_f": 73,
+    "countries": 169,
+    "events": null,
+    "tickets_sold_pct": 77,
+    "tickets_label": "3.021m of 3.9m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 3001,
+    "change_pct": -1.9,
+    "male_pct": 77,
+    "female_pct": 23,
+    "temp_f": 67,
+    "countries": 83
+   }
+  },
+  {
+   "id": "lillehammer-1994",
+   "year": 1994,
+   "city": "Lillehammer",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 1737,
+    "change_pct": -3.55,
+    "male_pct": 70,
+    "female_pct": 30,
+    "temp_f": 14,
+    "countries": 67,
+    "events": null,
+    "tickets_sold_pct": 93,
+    "tickets_label": "1.207m of 1.3m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 471,
+    "change_pct": 29.04,
+    "male_pct": 81,
+    "female_pct": 19,
+    "temp_f": 24,
+    "countries": 31
+   }
+  },
+  {
+   "id": "atlanta-1996",
+   "year": 1996,
+   "city": "Atlanta",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 10318,
+    "change_pct": 10.28,
+    "male_pct": 66,
+    "female_pct": 34,
+    "temp_f": 67,
+    "countries": 197,
+    "events": null,
+    "tickets_sold_pct": 76,
+    "tickets_label": "8.318m of 11m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 3259,
+    "change_pct": 8.6,
+    "male_pct": 76,
+    "female_pct": 24,
+    "temp_f": 66,
+    "countries": 104
+   }
+  },
+  {
+   "id": "nagano-1998",
+   "year": 1998,
+   "city": "Nagano",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 2176,
+    "change_pct": 25.27,
+    "male_pct": 64,
+    "female_pct": 36,
+    "temp_f": 36,
+    "countries": 72,
+    "events": null,
+    "tickets_sold_pct": 89,
+    "tickets_label": "1.275m of 1.434m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 562,
+    "change_pct": 19.32,
+    "male_pct": 78,
+    "female_pct": 22,
+    "temp_f": 42,
+    "countries": 31
+   }
+  },
+  {
+   "id": "sydney-2000",
+   "year": 2000,
+   "city": "Sydney",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 10651,
+    "change_pct": 3.23,
+    "male_pct": 62,
+    "female_pct": 38,
+    "temp_f": 68,
+    "countries": 199,
+    "events": null,
+    "tickets_sold_pct": 88,
+    "tickets_label": "6.7m of 7.6m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 3881,
+    "change_pct": 19.09,
+    "male_pct": 74,
+    "female_pct": 26,
+    "temp_f": 71,
+    "countries": 122
+   }
+  },
+  {
+   "id": "salt-lake-city-2002",
+   "year": 2002,
+   "city": "Salt Lake City",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 2399,
+    "change_pct": 10.25,
+    "male_pct": 63,
+    "female_pct": 37,
+    "temp_f": 27,
+    "countries": 77,
+    "events": null,
+    "tickets_sold_pct": 95,
+    "tickets_label": "1.525m of 1.605m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 416,
+    "change_pct": -25.98,
+    "male_pct": 79,
+    "female_pct": 21,
+    "temp_f": 31,
+    "countries": 36
+   }
+  },
+  {
+   "id": "athens-2004",
+   "year": 2004,
+   "city": "Athens",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 10625,
+    "change_pct": -0.24,
+    "male_pct": 59,
+    "female_pct": 41,
+    "temp_f": 76,
+    "countries": 201,
+    "events": null,
+    "tickets_sold_pct": 72,
+    "tickets_label": "3.8m of 5.3m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 3810,
+    "change_pct": -1.83,
+    "male_pct": 69,
+    "female_pct": 31,
+    "temp_f": 67,
+    "countries": 135
+   }
+  },
+  {
+   "id": "torino-2006",
+   "year": 2006,
+   "city": "Torino",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 2508,
+    "change_pct": 4.54,
+    "male_pct": 62,
+    "female_pct": 38,
+    "temp_f": 41,
+    "countries": 80,
+    "events": null,
+    "tickets_sold_pct": 82,
+    "tickets_label": "900k of 1.1m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 474,
+    "change_pct": 13.94,
+    "male_pct": 79,
+    "female_pct": 21,
+    "temp_f": 45,
+    "countries": 38
+   }
+  },
+  {
+   "id": "beijing-2008",
+   "year": 2008,
+   "city": "Beijing",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 10942,
+    "change_pct": 2.98,
+    "male_pct": 58,
+    "female_pct": 42,
+    "temp_f": 66,
+    "countries": 204,
+    "events": null,
+    "tickets_sold_pct": 96,
+    "tickets_label": "6.5m of 6.8m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 4011,
+    "change_pct": 5.28,
+    "male_pct": 66,
+    "female_pct": 34,
+    "temp_f": 58,
+    "countries": 146
+   }
+  },
+  {
+   "id": "vancouver-2010",
+   "year": 2010,
+   "city": "Vancouver",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 2566,
+    "change_pct": 2.31,
+    "male_pct": 59,
+    "female_pct": 41,
+    "temp_f": 0,
+    "countries": 82,
+    "events": null,
+    "tickets_sold_pct": 97,
+    "tickets_label": "1.49m of 1.54m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 502,
+    "change_pct": 5.91,
+    "male_pct": 76,
+    "female_pct": 24,
+    "temp_f": 6,
+    "countries": 44
+   }
+  },
+  {
+   "id": "london-2012",
+   "year": 2012,
+   "city": "London",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": 10568,
+    "change_pct": -3.42,
+    "male_pct": 56,
+    "female_pct": 44,
+    "temp_f": 58,
+    "countries": 204,
+    "events": 302,
+    "tickets_sold_pct": 96,
+    "tickets_label": "8.2m of 8.5m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 4302,
+    "change_pct": 7.26,
+    "male_pct": 65,
+    "female_pct": 35,
+    "temp_f": 54,
+    "countries": 164
+   }
+  },
+  {
+   "id": "sochi-2014",
+   "year": 2014,
+   "city": "Sochi",
+   "season": "winter",
+   "olympic": {
+    "held_here": true,
+    "athletes": 2780,
+    "change_pct": 8.34,
+    "male_pct": 60,
+    "female_pct": 40,
+    "temp_f": null,
+    "countries": 88,
+    "events": 98,
+    "tickets_sold_pct": 89,
+    "tickets_label": "1.02m of 1.14m tickets sold"
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": 538,
+    "change_pct": 7.17,
+    "male_pct": 76,
+    "female_pct": 24,
+    "temp_f": null,
+    "countries": 45
+   }
+  },
+  {
+   "id": "rio-2016",
+   "year": 2016,
+   "city": "Rio",
+   "season": "summer",
+   "olympic": {
+    "held_here": true,
+    "athletes": null,
+    "change_pct": null,
+    "male_pct": null,
+    "female_pct": null,
+    "temp_f": null,
+    "countries": null,
+    "events": null,
+    "tickets_sold_pct": null,
+    "tickets_label": null
+   },
+   "paralympic": {
+    "held_here": true,
+    "athletes": null,
+    "change_pct": null,
+    "male_pct": null,
+    "female_pct": null,
+    "temp_f": null,
+    "countries": null
+   }
+  }
+ ],
+ "milestones": [
+  {
+   "id": "visa-1",
+   "category": "visa",
+   "year": 1986,
+   "game": null,
+   "headline": "TOP sponsor",
+   "copy": "Visa becomes a TOP (The Olympic Partner) sponsor of the Olympic Games and the only card accepted at Olympic Games venues"
+  },
+  {
+   "id": "visa-2",
+   "category": "visa",
+   "year": 1988,
+   "game": "calgary-1988",
+   "headline": "Inaugural year",
+   "copy": "Visa sponsors its first Olympic Winter Games in Calgary, Alberta and its first Olympic Games in Seoul, South Korea"
+  },
+  {
+   "id": "visa-3",
+   "category": "visa",
+   "year": 1995,
+   "game": null,
+   "headline": "Check card debut",
+   "copy": "The Visa check card launches around the world"
+  },
+  {
+   "id": "visa-4",
+   "category": "visa",
+   "year": 1995,
+   "game": null,
+   "headline": "Partners in security",
+   "copy": "Visa joins industry partners to create chip and pin, and chip and signature technology"
+  },
+  {
+   "id": "visa-5",
+   "category": "visa",
+   "year": 1996,
+   "game": "atlanta-1996",
+   "headline": "Smart savings",
+   "copy": "Visa’s first financial literacy program launches to help people manage their own money"
+  },
+  {
+   "id": "visa-6",
+   "category": "visa",
+   "year": 1997,
+   "game": null,
+   "headline": "Visa spending",
+   "copy": "Visa’s global payment volume reaches US$1 trillion"
+  },
+  {
+   "id": "visa-7",
+   "category": "visa",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Landmark issue",
+   "copy": "Visa issued its one billionth card"
+  },
+  {
+   "id": "visa-8",
+   "category": "visa",
+   "year": 2004,
+   "game": "athens-2004",
+   "headline": "Debit overtakes credit",
+   "copy": "Payments made with Visa debit cards surpass the volume of all credit card payments"
+  },
+  {
+   "id": "visa-9",
+   "category": "visa",
+   "year": 2004,
+   "game": "athens-2004",
+   "headline": "Rising stars",
+   "copy": "Visa establishes Team Visa, which supports select Olympic and Paralympic Games hopefuls with financial and marketing support"
+  },
+  {
+   "id": "visa-10",
+   "category": "visa",
+   "year": 2006,
+   "game": "torino-2006",
+   "headline": "Paying with Visa",
+   "copy": "Visa’s global payment volume reaches US$4.4 trillion"
+  },
+  {
+   "id": "visa-11",
+   "category": "visa",
+   "year": 2007,
+   "game": null,
+   "headline": "Mobile launches",
+   "copy": "Visa launches the Visa mobile platform and Visa payWave (contactless payments)"
+  },
+  {
+   "id": "visa-12",
+   "category": "visa",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "Public statement",
+   "copy": "Visa becomes the largest initial public offering in U.S. history, with the ‘V’ ticker symbol appearing on the New York Stock Exchange"
+  },
+  {
+   "id": "visa-13",
+   "category": "visa",
+   "year": 2009,
+   "game": null,
+   "headline": "Global awareness",
+   "copy": "Visa launches its first global advertising campaign: ‘More people go with Visa’"
+  },
+  {
+   "id": "visa-14",
+   "category": "visa",
+   "year": 2014,
+   "game": "sochi-2014",
+   "headline": "Easy checkout",
+   "copy": "Visa Checkout launches, allowing an easier way for shoppers to pay online"
+  },
+  {
+   "id": "visa-15",
+   "category": "visa",
+   "year": 2015,
+   "game": null,
+   "headline": "Champion security",
+   "copy": "Visa Token Service supports Samsung Pay"
+  },
+  {
+   "id": "visa-16",
+   "category": "visa",
+   "year": 2016,
+   "game": "rio-2016",
+   "headline": "A new era",
+   "copy": "Visa Inc. acquires Visa Europe to become one global company"
+  },
+  {
+   "id": "events-17",
+   "category": "events",
+   "year": 1988,
+   "game": "seoul-1988",
+   "headline": "Make waves",
+   "copy": "Women’s sailing makes its first appearance as an event in the Seoul 1988 Olympic Games"
+  },
+  {
+   "id": "events-18",
+   "category": "events",
+   "year": 1988,
+   "game": "seoul-1988",
+   "headline": "Courtside advantage",
+   "copy": "Tennis bounces back as an Olympic event, having been withdrawn in 1924"
+  },
+  {
+   "id": "events-19",
+   "category": "events",
+   "year": 1988,
+   "game": "seoul-1988",
+   "headline": "Go for a spin",
+   "copy": "The most popular hand racquet sport in the world, table tennis, becomes a recognized event at the Olympic Games"
+  },
+  {
+   "id": "events-20",
+   "category": "events",
+   "year": 1992,
+   "game": "albertville-1992",
+   "headline": "Women hit the mark",
+   "copy": "Women show their cross-country skiing and rifle shooting skills when the biathlon becomes a women’s event in Albertville"
+  },
+  {
+   "id": "events-21",
+   "category": "events",
+   "year": 1992,
+   "game": "albertville-1992",
+   "headline": "Speed racer",
+   "copy": "Short-track speed skating makes its debut as an official discipline in Canada"
+  },
+  {
+   "id": "events-22",
+   "category": "events",
+   "year": 1992,
+   "game": "barcelona-1992",
+   "headline": "Women’s judo kicks off",
+   "copy": "Women’s judo becomes an official Olympic event, nearly 30 years after the first event took place between male Olympian judokas"
+  },
+  {
+   "id": "events-23",
+   "category": "events",
+   "year": 1992,
+   "game": "barcelona-1992",
+   "headline": "Shuttle service",
+   "copy": "Singles and doubles badminton are welcomed as Olympic Games sports in Barcelona"
+  },
+  {
+   "id": "events-24",
+   "category": "events",
+   "year": 1996,
+   "game": "atlanta-1996",
+   "headline": "Goal!",
+   "copy": "Eight teams enter the first-ever women’s football (soccer) event, with Team USA taking home gold"
+  },
+  {
+   "id": "events-25",
+   "category": "events",
+   "year": 1996,
+   "game": "atlanta-1996",
+   "headline": "Over the net",
+   "copy": "Beach volleyball is recognized as an Olympic Games sport"
+  },
+  {
+   "id": "events-26",
+   "category": "events",
+   "year": 1996,
+   "game": "atlanta-1996",
+   "headline": "Pedal to the medal",
+   "copy": "Mountain biking blazes into the Atlanta 1996 Olympic Games"
+  },
+  {
+   "id": "events-27",
+   "category": "events",
+   "year": 1998,
+   "game": "nagano-1998",
+   "headline": "Women face off",
+   "copy": "Women’s ice hockey makes its entrance in Japan, with Team USA winning gold"
+  },
+  {
+   "id": "events-28",
+   "category": "events",
+   "year": 1998,
+   "game": "nagano-1998",
+   "headline": "Peak performance",
+   "copy": "A defining moment for snowboarding, which is recognized as an Olympic event for the first time during the Nagano 1998 Olympic Games"
+  },
+  {
+   "id": "events-29",
+   "category": "events",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Lift off",
+   "copy": "Female weightlifters make their debut in Australia, with 85 athletes competing from 47 countries"
+  },
+  {
+   "id": "events-30",
+   "category": "events",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Take five",
+   "copy": "Women’s modern pentathlon becomes an event, with fencing, swimming, horseback riding, shooting and running events to complete in a single day"
+  },
+  {
+   "id": "events-31",
+   "category": "events",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Fine art",
+   "copy": "The Korean martial art, taekwondo, premieres at the Sydney 2000 Olympic Games"
+  },
+  {
+   "id": "events-32",
+   "category": "events",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Catch some air",
+   "copy": "Men’s and women’s trampoline gymnastics somersault into the Olympic Games"
+  },
+  {
+   "id": "events-33",
+   "category": "events",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Triple threat",
+   "copy": "Originally conceived as a workout, triathlon makes its debut as an official event"
+  },
+  {
+   "id": "events-34",
+   "category": "events",
+   "year": 2002,
+   "game": "salt-lake-city-2002",
+   "headline": "Bobsleigh breakthrough",
+   "copy": "Team USA clinches the first-ever Olympic gold medal for women’s bobsleigh, when the sport is introduced at the Salt Lake City 2002 Olympic Games"
+  },
+  {
+   "id": "events-35",
+   "category": "events",
+   "year": 2002,
+   "game": "salt-lake-city-2002",
+   "headline": "Full speed ahead",
+   "copy": "After early appearances in 1928 and 1948, skeleton sled racing returns for good, in 2002"
+  },
+  {
+   "id": "events-36",
+   "category": "events",
+   "year": 2004,
+   "game": "athens-2004",
+   "headline": "Wrestle with it",
+   "copy": "Women’s wrestling arrives at the Athens 2004 Olympic Games with four freestyle events"
+  },
+  {
+   "id": "events-37",
+   "category": "events",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "New cycle",
+   "copy": "From its early origins in California to an Olympic Games sport in Beijing, BMX events make their first appearance in 2008"
+  },
+  {
+   "id": "events-38",
+   "category": "events",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Boxing clever",
+   "copy": "Women first enter an Olympic Games boxing ring in London, with host Team Great Britain taking home a gold"
+  },
+  {
+   "id": "events-39",
+   "category": "events",
+   "year": 2014,
+   "game": "sochi-2014",
+   "headline": "Jump for joy",
+   "copy": "Women’s ski-jumping is included for the first time at the Sochi 2014 Olympic Games; Visa-sponsored Sarah Hendrickson is first to jump"
+  },
+  {
+   "id": "events-40",
+   "category": "events",
+   "year": 2016,
+   "game": "rio-2016",
+   "headline": "Putt back in",
+   "copy": "Golf finally returns as an Olympic event, more than a century after it last appeared"
+  },
+  {
+   "id": "events-41",
+   "category": "events",
+   "year": 2016,
+   "game": "rio-2016",
+   "headline": "Eye on the ball",
+   "copy": "Rugby Sevens, a variant of Rugby Union with seven players on each team, joins the list of events at the Rio 2016 Olympic Games"
+  },
+  {
+   "id": "firsts-42",
+   "category": "firsts",
+   "year": 1988,
+   "game": "seoul-1988",
+   "headline": "A summer first",
+   "copy": "The Paralympic Games are held in the same location as the Olympic Games for the first time"
+  },
+  {
+   "id": "firsts-43",
+   "category": "firsts",
+   "year": 1992,
+   "game": "albertville-1992",
+   "headline": "A winter first",
+   "copy": "The Paralympic Winter Games are held in the same location as the Olympic Winter Games"
+  },
+  {
+   "id": "firsts-44",
+   "category": "firsts",
+   "year": 1994,
+   "game": "lillehammer-1994",
+   "headline": "Split timing",
+   "copy": "For the first time in history, the Olympic Games and Olympic Winter Games are held on different years"
+  },
+  {
+   "id": "firsts-45",
+   "category": "firsts",
+   "year": 1994,
+   "game": "lillehammer-1994",
+   "headline": "Ice program heats up",
+   "copy": "At the Olympic Winter Games in Lillehammer, the ladies short program in figure skating becomes one of the most watched events in U.S. television history"
+  },
+  {
+   "id": "firsts-46",
+   "category": "firsts",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "United as one",
+   "copy": "North and South Korea march under the same flag at the Sydney Opening Ceremony for the first time, and continue to do so until the Beijing 2008 Olympic Games"
+  },
+  {
+   "id": "firsts-47",
+   "category": "firsts",
+   "year": 2006,
+   "game": "torino-2006",
+   "headline": "Watching on the go",
+   "copy": "Torino 2006 gives audiences a chance to watch live videos of the Olympic Games on their mobile phones"
+  },
+  {
+   "id": "firsts-48",
+   "category": "firsts",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "All in the details",
+   "copy": "Beijing 2008 is the first Olympic Games to be broadcast entirely in HD format"
+  },
+  {
+   "id": "firsts-49",
+   "category": "firsts",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "Podium glory",
+   "copy": "Athletes from Bahrain, Afghanistan, Mauritius, Tajikistan and Togo pick up their countries’ first medals"
+  },
+  {
+   "id": "firsts-50",
+   "category": "firsts",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "New money",
+   "copy": "Beijing 2008 is the first host country to circulate an Olympic Games-themed banknote, to coincide with the Olympic Games"
+  },
+  {
+   "id": "firsts-51",
+   "category": "firsts",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Female firsts",
+   "copy": "Brunei Darussalam, Saudi Arabia and Qatar send female athletes to the Olympic Games for the first time"
+  },
+  {
+   "id": "firsts-52",
+   "category": "firsts",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "YouTube first",
+   "copy": "London 2012 is the first Olympic Games to be broadcast live on YouTube"
+  },
+  {
+   "id": "firsts-53",
+   "category": "firsts",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Sworn in",
+   "copy": "For the first time, coaches join athletes and officials in swearing an Olympic Games oath at the Opening Ceremony"
+  },
+  {
+   "id": "firsts-54",
+   "category": "firsts",
+   "year": 2016,
+   "game": "rio-2016",
+   "headline": "Getting ready for Rio",
+   "copy": "Rio de Janeiro becomes the first South American city to host the Olympic Games"
+  },
+  {
+   "id": "records-55",
+   "category": "records",
+   "year": 1996,
+   "game": "atlanta-1996",
+   "headline": "Most attended",
+   "copy": "The largest attendance at an Olympic Games, a record 8.3 million tickets are sold for the 100th anniversary Atlanta 1996 Olympic Games"
+  },
+  {
+   "id": "records-56",
+   "category": "records",
+   "year": 2000,
+   "game": "sydney-2000",
+   "headline": "Gold rush",
+   "copy": "Gold medals are won by all Visa-sponsored athletes in what marks a bumper year at the Sydney 2000 Olympic Games"
+  },
+  {
+   "id": "records-57",
+   "category": "records",
+   "year": 2004,
+   "game": "athens-2004",
+   "headline": "Heart of gold",
+   "copy": "American wheelchair racer Cheri Blauwet becomes the first Visa-sponsored Paralympic Games athlete to win gold"
+  },
+  {
+   "id": "records-58",
+   "category": "records",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "Most viewed",
+   "copy": "The largest TV audience for an Olympic Games is estimated at 4.3 billion during the Beijing 2008 Olympic Games"
+  },
+  {
+   "id": "records-59",
+   "category": "records",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "Host with the most",
+   "copy": "Beijing hosts a record 10,942 athletes during its Olympic Games"
+  },
+  {
+   "id": "records-60",
+   "category": "records",
+   "year": 2008,
+   "game": "beijing-2008",
+   "headline": "Track record",
+   "copy": "Team Visa athlete So Wa Wai sets a new world record for the 200m T36, taking home gold for Hong Kong"
+  },
+  {
+   "id": "records-61",
+   "category": "records",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Golden girl",
+   "copy": "Team Visa athlete Missy Franklin (USA, Swimming) wins four gold medals in her first Olympic Games"
+  },
+  {
+   "id": "records-62",
+   "category": "records",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Pass, set, hit",
+   "copy": "Team Visa athlete Kerri Walsh Jennings wins her third consecutive gold medal in women’s beach volleyball at the London 2012 Olympic Games"
+  },
+  {
+   "id": "records-63",
+   "category": "records",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "Swim winnings",
+   "copy": "Olesya Vladykina, a Team Visa Paralympian, breaks the world record for the 100m breaststroke SB8"
+  },
+  {
+   "id": "records-64",
+   "category": "records",
+   "year": 2012,
+   "game": "london-2012",
+   "headline": "London’s calling",
+   "copy": "Team Visa athletes achieve their biggest success yet, leaving London 2012 with a record 48 medals"
+  },
+  {
+   "id": "records-65",
+   "category": "records",
+   "year": 2014,
+   "game": "sochi-2014",
+   "headline": "Winter welcome",
+   "copy": "A record 2,780 athletes are welcomed at Sochi, the most to ever compete in an Olympic Winter Games"
+  },
+  {
+   "id": "records-66",
+   "category": "records",
+   "year": 2014,
+   "game": "sochi-2014",
+   "headline": "Shall we dance?",
+   "copy": "Team Visa athletes Meryl Davis and Charlie White become the first U.S. pair to win a gold medal in ice dancing"
+  },
+  {
+   "id": "records-67",
+   "category": "records",
+   "year": 2016,
+   "game": "rio-2016",
+   "headline": "On the rise",
+   "copy": "Four new competitions will enter the Rio 2016 Olympic Games, raising the total number of events to a record 306"
+  }
+ ]
+}
